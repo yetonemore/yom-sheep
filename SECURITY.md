@@ -8,12 +8,12 @@ Do not send passwords, API keys, full database dumps, or customer contact lists.
 
 ## Supported scope
 
-This policy covers the current **Free 1.0 Developer Preview (plugin 1.0.0)** source and its documented WordPress/standalone components. Test against the current preview before reporting. Older alpha builds are not a supported production line; migration compatibility is not a security-maintenance promise. Dependencies, WordPress, PHP, and form plugins must also be kept current by the operator.
+This policy covers the current **Developer Preview · Free 1.0** (plugin 1.0.0) source and its documented WordPress/standalone components. Test against the current preview before reporting. Older alpha builds are not a supported production line; migration compatibility is not a security-maintenance promise. Dependencies, WordPress, PHP, and form plugins must also be kept current by the operator.
 
 ## Trust boundaries and limitations
 
-- **Published data is public.** The front end receives complete catalog rows. Hidden columns, Search Only roles, filters, and quote inclusion switches are not authorization controls. Remove confidential data before import; do not rely on hiding fields. Cache purges are needed when withdrawing previously public content.
-- **Staged is not a secret vault.** The normal renderer and quote loader reject unpublished datasets, but administrators, backups, other plugins, and hosting access can still expose database content. Use staging sites and non-sensitive fixtures for evaluation.
+- **Published data is public.** Data is stored in WordPress. Published catalog rows are delivered to visitors' browsers, including hidden columns. Search Only roles, filters, and quote inclusion switches are not authorization controls. Remove confidential data before import; do not rely on hiding fields. Cache purges are needed when withdrawing previously public content.
+- **Staged is not published to visitors, and it is not a secret vault.** The normal renderer and quote loader reject unpublished datasets, but administrators, backups, other plugins, and hosting access can still expose database content. Use staging sites and non-sensitive fixtures for evaluation.
 - **Quote reconstruction is not a signature.** WordPress rebuilds recognized quote fields from stored rows/maps. Visitor notes/contact information remain untrusted. Quotes have no version lock: replacing/reordering rows can change what an old row-index selection refers to. No price guarantee, stock reservation, or customer authentication is supplied.
 - **Native abuse controls are limited.** The native handler checks a nonce, honeypot, and transient-based IP rate limit. Public nonces do not authenticate buyers, and the rate limiter is not a transactional/distributed protection system. Configure infrastructure-level request limits and mail abuse controls as needed.
 - **Third-party forms own their boundary.** GF/CF7 use their own validation, anti-spam, retention, consent, and mail systems. The native handler's controls do not automatically apply. Test notifications and add-ons to ensure they consume rebuilt fields rather than raw request data.
@@ -37,3 +37,5 @@ Yom SheeP has no built-in telemetry. Configured remote images/links and other si
 - Do not expose test directories, source tooling, development servers, or imported temporary files as production endpoints. Ship the plugin distribution, not the whole repository.
 - For standalone inline JSON, use HTML-safe serialization or a separate JSON file to prevent script-element termination by untrusted text.
 - Run the checks in [CONTRIBUTING.md](CONTRIBUTING.md), then test the actual WordPress/forms deployment. Passing unit tests alone is not a production security assessment.
+
+YOM names and logos are brand marks of Nikita Yu and are separate from the GPL-2.0-or-later code license.

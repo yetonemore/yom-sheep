@@ -1476,6 +1476,7 @@
 					updateRowControls(row);
 					updateBar();
 					renderDrawer();
+					(drawerLines.querySelector('[data-role="qty-input"]') || drawerPanel.querySelector('[data-action="close-quote"]')).focus();
 					break;
 				case 'qty-dec':
 				case 'qty-inc': {
@@ -1535,6 +1536,8 @@
 				if (line) node.value = String(line.qty);
 				updateBar();
 				renderDrawer();
+				var nextInput = drawerLines.querySelector('[data-role="qty-input"][data-row="' + qrow + '"]');
+				if (nextInput) nextInput.focus();
 			}
 		});
 

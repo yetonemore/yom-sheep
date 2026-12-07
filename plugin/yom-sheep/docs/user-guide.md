@@ -1,6 +1,6 @@
 # Yom SheeP user guide
 
-**Developer Preview (Free 1.0, plugin 1.0.0).** Yom SheeP turns a spreadsheet into a filterable catalog. The WordPress quote paths rebuild catalog fields from stored rows before mailing them. Evaluate on a staging site; preview status does not imply a WordPress.org listing.
+**Developer Preview · Free 1.0** (plugin 1.0.0). Yom SheeP turns a spreadsheet into a searchable, filterable catalog with keyboard controls. The WordPress quote paths rebuild catalog fields from stored rows before mailing them. Evaluate on a staging site; preview status does not imply a WordPress.org listing. YOM names and logos are brand marks of Nikita Yu.
 
 Product page: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
 
@@ -17,6 +17,8 @@ Free applies these limits:
 | Upload size | 8 MiB |
 | Data rows | 15,000 (not counting the header) |
 | Columns | 100 |
+| Processed cells | 500,000 |
+| Cell or header check | 4,000 bytes |
 
 XLSX and ODS require the scoped PhpSpreadsheet bundle from a built distribution and its PHP extensions, including `ext-zip` and `ext-xml`. Source checkouts do not bundle vendor dependencies; a plain Composer install is not sufficient. CSV, TSV, and TXT use the native importer.
 
@@ -24,7 +26,7 @@ XLSX and ODS require the scoped PhpSpreadsheet bundle from a built distribution 
 
 Free stores up to **3 datasets** in total. At most **1** of them can be **Published** at a time.
 
-- A new import is **Staged**. Staged datasets stay private. Visitors cannot see them.
+- A new import is **Staged**. Staged datasets are not published to visitors.
 - **Published** is the catalog visitors see. Publishing another dataset returns the previous one to Staged when the one-published cap is already full.
 - Replacing a dataset updates its rows in place and keeps its current Staged or Published status.
 - At the 3-dataset cap, replace an existing dataset or delete one before importing another.
@@ -41,7 +43,7 @@ Open **Configure** on a dataset. For each column you can set:
 - **Include in Quote** — the column is copied into the quote from the stored cell, not from what the browser sends.
 - **Grid vs Table** — the dataset display setting. Card Grid is the visual layout. Sortable Table is the data layout.
 
-**Show in Output** controls table presentation; grid roles can still show fields, and the table falls back to all headers if none are visible. All Published rows reach the browser, including hidden columns. Remove private columns before import. **Full bleed** is off by default and is an optional theme-width override.
+**Show in Output** controls table presentation; grid roles can still show fields, and the table falls back to all headers if none are visible. Data is stored in WordPress. Published catalog rows are delivered to visitors' browsers, including hidden columns. Remove private columns before import. **Full bleed** is off by default and is an optional theme-width override.
 
 ## Show the catalog
 
@@ -68,9 +70,9 @@ Older alpha tags still work: `[nyu_sfs]`, `[nyu_sfs_grid]`, and `[nyu_sfs_table]
 
 Turn quotes on in **Configure** and choose one provider. Every provider mails lines rebuilt on the server from the Published dataset. A price or name typed in the browser is not copied into the email.
 
-### Native Free Quote Form
+### Native email form
 
-Choose **Native email form**. The catalog opens a built-in request modal. No extra form plugin is required.
+Choose **Native email form**. That is the label on the dataset screen. The catalog opens a built-in request modal. No extra form plugin is required.
 
 - Recipient defaults to the WordPress `admin_email` when the recipient field is left empty.
 - The form uses a nonce, a honeypot, and a limit of 5 requests per IP every 10 minutes.

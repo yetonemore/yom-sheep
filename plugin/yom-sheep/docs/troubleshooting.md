@@ -1,12 +1,12 @@
 # Yom SheeP troubleshooting
 
-These checks are for Yom SheeP 1.0.0 Developer Preview. Product page: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
+These checks are for Yom SheeP **Developer Preview · Free 1.0** (plugin 1.0.0). Product page: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
 
 The WordPress UI, PHP syntax, and distribution build were not runtime-verified in this export review. Workbook import still needs the scoped vendor bundle and its PHP extensions.
 
 ## Catalog not appearing
 
-Visitors only see a dataset whose status is **Published**. A **Staged** dataset stays private, including when the shortcode or block names its ID.
+Visitors only see a dataset whose status is **Published**. A **Staged** dataset is not published to visitors, including when the shortcode or block names its ID.
 
 1. Open **Yom SheeP → Datasets** and confirm the status is **Published**, not **Staged**.
 2. Confirm the page uses `[yom_sheep]`, `[yom_sheep id="123"]`, or the **Yom SheeP Catalog** block.
@@ -14,7 +14,7 @@ Visitors only see a dataset whose status is **Published**. A **Staged** dataset 
 
 ## Native quote emails not arriving
 
-The Native Free Quote Form sends with WordPress `wp_mail()`. Yom SheeP does not run its own mail server.
+The Native email form sends with WordPress `wp_mail()`. Yom SheeP does not run its own mail server.
 
 1. Confirm quotes are enabled and the provider is **Native email form** on the Published dataset.
 2. If the recipient box is empty, mail goes to the site `admin_email`. Check that address and the spam folder.
@@ -41,7 +41,7 @@ The mailed body is still rebuilt on the server. Prefill only carries row numbers
 
 CSV, TSV, and TXT use the native importer. XLSX and ODS need the scoped PhpSpreadsheet vendor bundle from a built distribution and its PHP extensions, including `ext-zip` and `ext-xml`. Source-only checkouts lack this bundle. Follow the repository build instructions; a plain Composer install is not sufficient.
 
-Also stay inside the Free limits: 8 MiB per file, 15,000 data rows, and 100 columns. The first row must be the headers.
+Also stay inside the Free limits: 8 MiB per file, 15,000 data rows, 100 columns, 500,000 processed cells, and a 4,000-byte cell/header check. The first row must be the headers.
 
 The Quick start **Copy system info** button reports whether `ext-zip` and `ext-xml` are loaded, without including paths or account details.
 

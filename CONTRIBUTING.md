@@ -1,6 +1,6 @@
 # Contributing to Yom SheeP
 
-This is the **Free 1.0 Developer Preview**. Focus contributions on reproducible bugs, documentation accuracy, accessibility, interoperability, and focused tests. Discuss significant behavior changes before implementation.
+This is **Developer Preview · Free 1.0**. Focus contributions on reproducible bugs, documentation accuracy, accessibility, interoperability, and focused tests. Discuss significant behavior changes before implementation.
 
 ## Reports and changes
 

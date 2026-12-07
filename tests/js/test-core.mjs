@@ -595,6 +595,23 @@ test('CSS has [dir="rtl"] drawer support and zero physical directional leaks', (
 	assert.ok(hp.includes('height: 1px'));
 });
 
+test('hidden catalog overlays and WP modals override author display rules', () => {
+	const css = cssSource.replace(/\/\*[\s\S]*?\*\//g, '');
+	assert.ok(/:where\(\.yom-sheep\)\s+\[hidden\]\s*,\s*\.ys-wp-modal\[hidden\]\s*\{\s*display:\s*none\s*!important\s*;?\s*\}/.test(css),
+		'hidden catalog descendants and body-level WP modals must not paint or intercept clicks');
+});
+
+test('standalone navigation stays below the backdrop, drawer and lightbox layers', () => {
+	const demo = readFileSync(new URL('../../packages/standalone-demo/index.html', import.meta.url), 'utf8');
+	const navRule = demo.match(/\.topnav\s*\{([^}]+)\}/);
+	assert.ok(navRule, 'standalone navigation rule missing');
+	const navZ = Number(navRule[1].match(/z-index:\s*(\d+)\s*;/)?.[1]);
+	for (const layer of ['backdrop', 'drawer', 'lightbox']) {
+		const overlayZ = Number(cssSource.match(new RegExp(`--ys-z-${layer}:\\s*(\\d+)\\s*;`))?.[1]);
+		assert.ok(navZ < overlayZ, `navigation (${navZ}) must stay below ${layer} (${overlayZ})`);
+	}
+});
+
 /* ------------------------------------------------------------------ *
  * Hydrogen blockers: no inline admin tags, {n} formatting, table images
  * ------------------------------------------------------------------ */
@@ -720,6 +737,10 @@ class MiniEl {
 		nodes.forEach((node) => this.appendChild(node));
 	}
 	replaceChildren(...nodes) {
+		if (document.activeElement !== this && this.contains(document.activeElement)) {
+			document.activeElement = document.body;
+		}
+		this.childNodes.forEach((node) => { node.parentNode = null; });
 		this.childNodes = [];
 		this._text = null;
 		nodes.forEach((node) => this.appendChild(node));
@@ -737,7 +758,15 @@ class MiniEl {
 		(this.listeners[event.type] || []).forEach((fn) => fn(event));
 		return true;
 	}
-	focus() {}
+	focus() { document.activeElement = this; }
+	closest(sel) {
+		let current = this;
+		while (current) {
+			if (compoundMatches(current, sel)) return current;
+			current = current.parentNode;
+		}
+		return null;
+	}
 	select() {}
 	get offsetParent() {
 		return this.hidden ? null : {};
@@ -833,6 +862,66 @@ function installMiniDom() {
 	}
 	return document;
 }
+
+function mountQuoteDrawer(t, rows) {
+	const document = installMiniDom();
+	const root = new MiniEl('div');
+	document.body.appendChild(root);
+	const handle = YomSheep.mount(root, catalogConfig());
+	t.after(() => handle.unmount());
+	rows.forEach((row) => handle.engine.cartAdd(row));
+	handle.openQuote();
+	return { document, root, handle, panel: root.querySelector('.ys-drawer-panel') };
+}
+
+for (const scenario of [
+	{ name: 'first', rows: [0, 1, 2], remove: 0, next: 1 },
+	{ name: 'middle', rows: [0, 1, 2], remove: 1, next: 0 },
+	{ name: 'last', rows: [0, 1, 2], remove: 2, next: 0 },
+	{ name: 'only', rows: [1], remove: 1, next: null }
+]) {
+	test(`removing the ${scenario.name} quote row restores focus inside the drawer`, (t) => {
+		const { document, root, handle, panel } = mountQuoteDrawer(t, scenario.rows);
+		const remove = panel.querySelector(`[data-action="quote-remove"][data-row="${scenario.remove}"]`);
+		remove.focus();
+		root.dispatchEvent({ type: 'click', target: remove });
+		assert.equal(handle.engine.cartHas(scenario.remove), false);
+		assert.equal(document.contains(remove), false, 'old row controls must be detached');
+		const expected = scenario.next === null
+			? panel.querySelector('button[data-action="close-quote"]')
+			: panel.querySelector(`[data-role="qty-input"][data-row="${scenario.next}"]`);
+		assert.ok(expected);
+		assert.ok(document.activeElement === expected, 'focus must move to a remaining quantity input or Close');
+		assert.ok(panel.contains(document.activeElement), 'focus must not fall back to the page body');
+	});
+}
+
+test('editing a quote quantity restores focus to the same row after rebuilding controls', (t) => {
+	const { document, root, handle, panel } = mountQuoteDrawer(t, [0, 1]);
+	for (const [value, quantity] of [['7', 7], ['50000', 9999], ['0', 1], ['abc', 1]]) {
+		const input = panel.querySelector('[data-role="qty-input"][data-row="1"]');
+		input.focus();
+		input.value = value;
+		root.dispatchEvent({ type: 'change', target: input });
+		const replacement = panel.querySelector('[data-role="qty-input"][data-row="1"]');
+		assert.equal(document.contains(input), false);
+		assert.equal(replacement.value, String(quantity));
+		assert.ok(document.activeElement === replacement, 'edited row must keep focus after quantity normalization');
+		assert.deepEqual(handle.engine.cartLines(), [{ row: 0, qty: 1 }, { row: 1, qty: quantity }]);
+	}
+});
+
+test('quote quantity buttons keep focus in the matching row including at the lower bound', (t) => {
+	const { document, root, panel } = mountQuoteDrawer(t, [0, 1]);
+	for (const [action, quantity] of [['qty-inc', '2'], ['qty-dec', '1'], ['qty-dec', '1']]) {
+		const button = panel.querySelector(`[data-action="${action}"][data-row="1"]`);
+		button.focus();
+		root.dispatchEvent({ type: 'click', target: button });
+		const input = panel.querySelector('[data-role="qty-input"][data-row="1"]');
+		assert.equal(input.value, quantity);
+		assert.ok(document.activeElement === input, 'quantity button must restore focus to its row input');
+	}
+});
 
 test('table view renders role:image type:url as a thumbnail', () => {
 	installMiniDom();

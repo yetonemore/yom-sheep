@@ -1,4 +1,4 @@
-# Shortcodes and blocks — Free 1.0
+# Shortcodes and blocks — Developer Preview · Free 1.0
 
 [Overview](../README.md) · [Installation](QUICK-INSTALL.md) · [Quote integration](QUOTE-INTEGRATION.md)
 

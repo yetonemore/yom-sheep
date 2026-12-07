@@ -8,18 +8,18 @@ Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Turn CSV, TSV, XLSX, or ODS spreadsheets into fast, accessible, filterable catalogs with server-verified quote requests.
+Turn CSV, TSV, XLSX, or ODS spreadsheets into searchable, filterable catalogs with keyboard controls and server-verified quote requests.
 
 == Description ==
 
-Developer Preview (Free 1.0). Evaluate on a staging site with non-sensitive data. This source preview does not confirm WordPress.org availability or production readiness.
+Developer Preview · Free 1.0. Evaluate on a staging site with non-sensitive data. This preview does not confirm WordPress.org availability or production readiness. Install yom-sheep-1.0.0.zip from https://github.com/yetonemore/yom-sheep/releases/latest (Plugins → Add New → Upload Plugin → Activate). SHA-256: f9858827f969da2a266fd29038d80fbfa85c0735f958afdd18fffefdce43a30c. Size: 1,482,811 bytes.
 
 Public source: https://github.com/yetonemore/yom-sheep
 Author: https://yetonemore.com/
 
 Yom SheeP imports a spreadsheet and publishes one filterable catalog. Free stores up to 3 datasets. A new import is Staged. At most one dataset is Published at a time, and only a Published dataset is visible to visitors.
 
-Visitors can request a quote from the built-in Native Free Quote Form. The server rebuilds every mailed line from the stored dataset before WordPress sends it with `wp_mail`. Contact Form 7 and Gravity Forms can be used instead of the built-in form. Yom SheeP does not send telemetry and does not phone home.
+Visitors can request a quote from the built-in Native email form. The server rebuilds every mailed line from the stored dataset before WordPress sends it with `wp_mail`. Contact Form 7 and Gravity Forms can be used instead of the built-in form. Yom SheeP does not send telemetry and does not phone home.
 
 Product page and documentation: https://yetonemore.com/yom-sheep/
 
@@ -31,7 +31,7 @@ All Published catalog rows reach the browser, including hidden columns. Remove p
 
 1. Upload the `yom-sheep` folder to `/wp-content/plugins/`.
 2. Activate Yom SheeP.
-3. Import a spreadsheet, configure the columns, and set the dataset to Published. Staged datasets stay private.
+3. Import a spreadsheet, configure the columns, and set the dataset to Published. Staged datasets are not published to visitors.
 4. Add the shortcode `[yom_sheep]` or the Yom SheeP Catalog block to a page.
 
 Documentation: https://yetonemore.com/yom-sheep/
@@ -40,15 +40,15 @@ Documentation: https://yetonemore.com/yom-sheep/
 
 = Which file formats can I import, and what are the limits? =
 
-CSV, TSV, TXT, XLSX, and ODS. The first row must be the headers. Free accepts files up to 8 MiB, 15,000 data rows, and 100 columns. XLSX and ODS also need the PHP `ext-zip` and `ext-xml` extensions.
+CSV, TSV, TXT, XLSX, and ODS. The first row must be the headers. Free accepts files up to 8 MiB, 15,000 data rows, 100 columns, 500,000 processed cells, and a 4,000-byte cell/header check. XLSX and ODS also need the PHP `ext-zip` and `ext-xml` extensions.
 
 = What is the difference between Staged and Published? =
 
-Free stores up to 3 datasets. A new import is Staged and stays private. At most one dataset can be Published, and that is the catalog visitors see. Publishing a second dataset returns the previous one to Staged. Replacing a dataset updates its rows and keeps its current status. At the 3-dataset cap, replace or delete one before importing another.
+Free stores up to 3 datasets. A new import is Staged and is not published to visitors. Data is stored in WordPress. Published catalog rows are delivered to visitors' browsers, including hidden columns. At most one dataset can be Published, and that is the catalog visitors see. Publishing a second dataset returns the previous one to Staged. Replacing a dataset updates its rows and keeps its current status. At the 3-dataset cap, replace or delete one before importing another.
 
-= What is the difference between the Native Free Quote Form, Contact Form 7, and Gravity Forms? =
+= What is the difference between the Native email form, Contact Form 7, and Gravity Forms? =
 
-The Native Free Quote Form is built in. It opens a modal on the catalog and emails the recipient you set, or the WordPress `admin_email` when that address is empty. It uses a nonce, a honeypot, and a limit of 5 requests per IP every 10 minutes. Contact Form 7 uses a field named `yom-sheep-payload` or the class `yom-sheep-quote-data`. Gravity Forms needs the class `yom-sheep-quote-data` for browser autofill; its server hook also recognizes input name `yom_sheep_quote_payload`. Include the payload field's saved-value merge tag in form notifications. Those two providers deliver through the form plugin you chose.
+The Native email form is built in. Choose Native email form on the dataset screen. It opens a modal on the catalog and emails the recipient you set, or the WordPress `admin_email` when that address is empty. It uses a nonce, a honeypot, and a limit of 5 requests per IP every 10 minutes. Contact Form 7 uses a field named `yom-sheep-payload` or the class `yom-sheep-quote-data`. Gravity Forms needs the class `yom-sheep-quote-data` for browser autofill; its server hook also recognizes input name `yom_sheep_quote_payload`. Include the payload field's saved-value merge tag in form notifications. Those two providers deliver through the form plugin you chose.
 
 = Can a visitor change the price or name that gets emailed? =
 
@@ -77,4 +77,4 @@ Yes. Strings use the `yom-sheep` text domain and are translated on GlotPress at 
 == Changelog ==
 
 = 1.0.0 =
-* Free 1.0 Developer Preview source publication.
+* Developer Preview · Free 1.0 source publication.

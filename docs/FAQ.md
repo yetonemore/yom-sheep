@@ -4,7 +4,7 @@
 
 ## 1. Is Free 1.0 production-ready or already listed on WordPress.org?
 
-This export is a **Developer Preview**, version 1.0.0. It does not certify production readiness or a directory listing. Evaluate with staging data, test your theme/forms, and review the known boundaries in [SECURITY.md](../SECURITY.md).
+This is **Developer Preview · Free 1.0**, plugin version 1.0.0. It does not certify production readiness or a directory listing. Install [yom-sheep-1.0.0.zip](https://github.com/yetonemore/yom-sheep/releases/latest) from GitHub Releases, evaluate with staging data, test your theme and forms, and review the known boundaries in [SECURITY.md](../SECURITY.md).
 
 ## 2. Which files can I import?
 
@@ -12,7 +12,7 @@ CSV, TSV, TXT, XLSX, and ODS, with column headers in the first row. CSV/TSV/TXT 
 
 ## 3. Why does XLSX/ODS fail after downloading the source?
 
-Source does not include `vendor/`. Use the [full build procedure](QUICK-INSTALL.md#build-the-complete-distribution-from-source). A plain Composer install provides unscoped classes and is not enough; the importer expects `YomSheep\Vendor` classes. CSV/TSV-only source evaluation remains possible.
+The release ZIP from [GitHub Releases](https://github.com/yetonemore/yom-sheep/releases/latest) includes the scoped vendor bundle. A source checkout does not include `vendor/`. Use the [full build procedure](QUICK-INSTALL.md#build-the-complete-distribution-from-source) or the release ZIP. A plain Composer install provides unscoped classes and is not enough; the importer expects `YomSheep\Vendor` classes. A CSV/TSV-only source trial remains possible.
 
 ## 4. What are the Free limits?
 
@@ -20,7 +20,7 @@ Three stored datasets and one Published catalog. Default import bounds are 8 MiB
 
 ## 5. Why is my shortcode or block empty?
 
-A Staged dataset is not rendered to visitors. Publish it, verify the ID, and check the public page with JavaScript enabled. An ID of `0` uses the Published dataset. Purge page caches after publication changes. An administrator's unpublished-catalog notice does not mean visitors can see it.
+A Staged dataset is not published to visitors. Publish it, verify the ID, and check the public page with JavaScript enabled. An ID of `0` uses the Published dataset. Purge page caches after publication changes. An administrator's unpublished-catalog notice does not mean visitors can see it.
 
 ## 6. How do I replace a spreadsheet without changing the embed?
 
@@ -40,7 +40,7 @@ Enable **Add to Sidebar Filters** for a useful categorical column. Use Number ty
 
 ## 10. Do I need Contact Form 7 or Gravity Forms?
 
-No. The Native Free Quote Form uses WordPress mail. CF7/GF are optional, separately installed providers; GF licensing is separate. Their connectors need a recognized payload field, a same-origin quote page, and notification-body configuration.
+No. The Native email form uses WordPress mail. CF7/GF are optional, separately installed providers; GF licensing is separate. Their connectors need a recognized payload field, a same-origin quote page, and notification-body configuration.
 
 ## 11. Can someone edit a quote's price in browser tools?
 

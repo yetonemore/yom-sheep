@@ -1,4 +1,4 @@
-# Quote integration — Free 1.0
+# Quote integration — Developer Preview · Free 1.0
 
 [Overview](../README.md) · [Install](QUICK-INSTALL.md) · [Security](../SECURITY.md)
 
@@ -14,9 +14,9 @@ Yom SheeP collects a selection, not a checkout/payment order. The WordPress plug
 
 Visitors select **Add to quote**, open **View quote**, change quantities or remove items, then choose **Request Quote**. Quantities must be positive integers; the server caps them at 9,999. Client line notes are sanitized and limited to 200 characters with mbstring (bytes without it).
 
-## Native Free Quote Form
+## Native email form
 
-Choose **Native email form**. No extra form plugin or quote page is required.
+Choose **Native email form** in **Configure → Quote request**. That is the label on the plugin screen. No extra form plugin or quote page is required.
 
 - **Recipient email:** leave blank to use the WordPress administration email; otherwise use a mailbox you control.
 - **Email subject:** supports `{site_name}`.
@@ -96,7 +96,7 @@ The canonical browser selection is:
 
 This is **server reconstruction**, not a cryptographic signature, inventory reservation, price lock, identity check, or payment system. The selection has no dataset-version token. If you replace/reorder a Published dataset while visitors have old selections, a saved row index can refer to different current data. Clear selections/reload after updates and review quotes before accepting them.
 
-Only Include in Quote columns are mailed as catalog fields, but all Published rows are browser-accessible regardless of display/quote settings. Hidden columns are not a security boundary.
+Data is stored in WordPress. Only Include in Quote columns are mailed as catalog fields, but published catalog rows are delivered to visitors' browsers, including hidden columns. Hidden columns are not a security boundary. Staged datasets are not published to visitors.
 
 ## Standalone hosts
 

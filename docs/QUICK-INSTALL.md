@@ -1,16 +1,22 @@
-# Quick install — Developer Preview (Free 1.0)
+# Quick install — Developer Preview · Free 1.0
 
 [Overview](../README.md) · [Shortcodes and blocks](SHORTCODES-AND-BLOCKS.md) · [Quote integration](QUOTE-INTEGRATION.md)
 
-Use an isolated staging site and back it up first. This preview ships source; it does not include a prebuilt release ZIP or a dependency directory.
+Use an isolated staging site and back it up first. Requires **WordPress 6.0+** and **PHP 8.1+**.
 
 ## 1. Choose an installation path
 
-### Install a built plugin ZIP
+### WordPress release ZIP
 
-1. Obtain a trusted built distribution, or build one as described below. The ZIP must contain a top-level `yom-sheep/` directory with `yom-sheep.php`. For XLSX/ODS it must also include `vendor/autoload.php` and the namespace-isolated spreadsheet reader.
-2. In wp-admin, open **Plugins → Add New → Upload Plugin**. Choose the ZIP, select **Install Now**, then **Activate**.
-3. Open **Yom SheeP → Quick start**. Check the environment information and import instructions.
+Download [yom-sheep-1.0.0.zip](https://github.com/yetonemore/yom-sheep/releases/latest) → **Plugins → Add New → Upload Plugin → Activate**.
+
+| Check | Value |
+| --- | --- |
+| File | `yom-sheep-1.0.0.zip` |
+| Size | 1,482,811 bytes |
+| SHA-256 | `f9858827f969da2a266fd29038d80fbfa85c0735f958afdd18fffefdce43a30c` |
+
+The ZIP must contain a top-level `yom-sheep/` directory with `yom-sheep.php`. For XLSX/ODS it also includes `vendor/autoload.php` and the namespace-isolated spreadsheet reader. After activation, open **Yom SheeP → Quick start** and check the environment information.
 
 For manual deployment, unpack the built `yom-sheep/` folder into the site's `wp-content/plugins/` directory, then activate it. Do not upload the entire source repository as a plugin.
 
@@ -28,7 +34,7 @@ The output is **`dist/yom-sheep.zip`**. The builder stages the plugin, installs 
 
 **A plain `composer install` is not a substitute for the release build.** The importer expects the scoped namespace, not a global PhpOffice installation. Do not add aliases or point the plugin at a site-root Composer directory.
 
-For a dependency-free **CSV/TSV-only developer evaluation**, copy `plugin/yom-sheep/` into a staging WordPress plugins directory and activate it. Without the built scoped vendor bundle, XLSX/ODS import will report that PhpSpreadsheet is unavailable. Do not advertise this source-only copy as the full distribution.
+For a dependency-free **CSV/TSV-only source trial**, copy `plugin/yom-sheep/` into a staging WordPress plugins directory and activate it. Without the built scoped vendor bundle, XLSX/ODS import will report that PhpSpreadsheet is unavailable. Do not advertise this source-only copy as the full distribution.
 
 ## 2. Check the server
 
