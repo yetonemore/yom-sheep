@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Carabiner anchor illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eff6ff"/>
+      <stop offset="1" stop-color="#d8e6fb"/>
+    </linearGradient>
+    <linearGradient id="alu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="340" cy="230" r="90" fill="#2563eb" opacity="0.1"/>
+  <g transform="translate(200 145)">
+    <path d="M -50 -80 C 40 -110 90 -40 80 30 C 72 92 10 110 -40 88 C -92 66 -100 -10 -70 -55"
+          fill="none" stroke="url(#alu)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M -70 -55 L -46 -78" stroke="#1e3a8a" stroke-width="10" stroke-linecap="round"/>
+    <rect x="46" y="-14" width="40" height="28" rx="8" fill="#1e3a8a"/>
+  </g>
+  <text x="20" y="282" font-family="monospace" font-size="14" fill="#52606d">AL-7075 · 24 kN</text>
+</svg>

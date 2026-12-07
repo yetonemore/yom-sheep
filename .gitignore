@@ -1,0 +1,12 @@
+node_modules/
+vendor/
+plugin/yom-sheep/vendor/
+dist/
+.astro/
+.next/
+.env
+.env.*
+vault/
+research/
+media/
+client-dumps/

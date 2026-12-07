@@ -1,0 +1,1072 @@
+# Copyright (C) 2026 Yet One More. This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Yom SheeP 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yom-sheep/\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-27T12:06:49+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: yom-sheep\n"
+
+#. Plugin Name of the plugin
+#: yom-sheep.php
+#: admin/views/header.php:19
+#: includes/class-yom-sheep-admin.php:90
+#: includes/class-yom-sheep-admin.php:91
+#: blocks/catalog/editor.js:28
+msgid "Yom SheeP"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: yom-sheep.php
+msgid "https://yetonemore.com/yom-sheep/"
+msgstr ""
+
+#. Description of the plugin
+#: yom-sheep.php
+msgid "Turn CSV, TSV, XLSX, or ODS spreadsheets into fast, accessible, filterable catalogs with server-verified quote requests."
+msgstr ""
+
+#. Author of the plugin
+#: yom-sheep.php
+msgid "Yet One More"
+msgstr ""
+
+#. Author URI of the plugin
+#: yom-sheep.php
+msgid "https://yetonemore.com/"
+msgstr ""
+
+#: admin/views/datasets.php:19
+msgid "Delete this dataset? This cannot be undone."
+msgstr ""
+
+#: admin/views/datasets.php:50
+#: admin/views/header.php:21
+msgid "Datasets"
+msgstr ""
+
+#. translators: 1: stored count, 2: storage cap, 3: published cap
+#: admin/views/datasets.php:56
+#, php-format
+msgid "Free stores up to %2$d datasets total (%1$d stored now). At most %3$d can be published. Importing at the cap replaces one dataset or you delete one first."
+msgstr ""
+
+#: admin/views/datasets.php:66
+msgid "No datasets yet. Import a spreadsheet to create the first staged dataset."
+msgstr ""
+
+#: admin/views/datasets.php:71
+msgid "Stored Yom SheeP datasets"
+msgstr ""
+
+#: admin/views/datasets.php:74
+msgid "Dataset"
+msgstr ""
+
+#: admin/views/datasets.php:75
+msgid "Status"
+msgstr ""
+
+#: admin/views/datasets.php:76
+msgid "Rows"
+msgstr ""
+
+#: admin/views/datasets.php:77
+#: admin/views/quickstart.php:76
+msgid "Shortcode"
+msgstr ""
+
+#: admin/views/datasets.php:78
+msgid "Actions"
+msgstr ""
+
+#: admin/views/datasets.php:99
+msgid "Published"
+msgstr ""
+
+#: admin/views/datasets.php:99
+msgid "Staged"
+msgstr ""
+
+#: admin/views/datasets.php:103
+msgid "Copied"
+msgstr ""
+
+#: admin/views/datasets.php:103
+msgid "Copy"
+msgstr ""
+
+#: admin/views/datasets.php:107
+msgid "Unpublish"
+msgstr ""
+
+#: admin/views/datasets.php:109
+msgid "Publish"
+msgstr ""
+
+#: admin/views/datasets.php:111
+msgid "Configure"
+msgstr ""
+
+#: admin/views/datasets.php:112
+msgid "Replace"
+msgstr ""
+
+#: admin/views/datasets.php:113
+msgid "Delete"
+msgstr ""
+
+#: admin/views/header.php:20
+msgid "Yom SheeP sections"
+msgstr ""
+
+#: admin/views/header.php:22
+msgid "Import"
+msgstr ""
+
+#: admin/views/header.php:23
+#: admin/views/quickstart.php:70
+msgid "Quick start"
+msgstr ""
+
+#: admin/views/import.php:36
+msgid "Import a spreadsheet"
+msgstr ""
+
+#: admin/views/import.php:37
+msgid "Upload a CSV, TSV, TXT, XLSX, or ODS file. The first row must be the column headers."
+msgstr ""
+
+#: admin/views/import.php:40
+msgid "The Free storage cap is full. Choose a dataset to replace, or delete one on the Datasets tab."
+msgstr ""
+
+#: admin/views/import.php:48
+msgid "Replace an existing dataset"
+msgstr ""
+
+#: admin/views/import.php:51
+msgid "Create a new staged dataset"
+msgstr ""
+
+#: admin/views/import.php:60
+msgid "Spreadsheet file"
+msgstr ""
+
+#: admin/views/import.php:64
+msgid "Upload and analyze"
+msgstr ""
+
+#: admin/views/import.php:69
+msgid "Workbooks with more than one sheet ask you to choose a sheet. CSV, TSV, and TXT files import immediately. Replacing a dataset updates its rows in place and keeps its published or staged status."
+msgstr ""
+
+#: admin/views/quickstart.php:72
+msgid "Import a spreadsheet on the Import tab. Free stores up to 3 datasets. A new import is Staged."
+msgstr ""
+
+#: admin/views/quickstart.php:73
+msgid "Configure the columns, then set one dataset to Published. Staged datasets stay private. At most one dataset is Published."
+msgstr ""
+
+#: admin/views/quickstart.php:74
+msgid "Place the catalog with the shortcode or the Yom SheeP Catalog block."
+msgstr ""
+
+#: admin/views/quickstart.php:77
+msgid "shows the Published dataset."
+msgstr ""
+
+#: admin/views/quickstart.php:78
+msgid "shows that dataset only when its status is Published. Older tags [nyu_sfs], [nyu_sfs_grid], and [nyu_sfs_table] still work."
+msgstr ""
+
+#: admin/views/quickstart.php:79
+msgid "Gutenberg block"
+msgstr ""
+
+#: admin/views/quickstart.php:80
+msgid "Insert the Yom SheeP Catalog block. Dataset ID 0 uses the Published dataset. Layout and full-bleed controls are optional overrides."
+msgstr ""
+
+#: admin/views/quickstart.php:81
+msgid "Native quote"
+msgstr ""
+
+#: admin/views/quickstart.php:82
+msgid "In Configure, enable quotes and choose Native email form. The catalog opens a request form. WordPress emails the recipient you set, or the site admin when that address is empty. A nonce, an empty honeypot, and a limit of 5 requests per IP every 10 minutes protect the form."
+msgstr ""
+
+#: admin/views/quickstart.php:83
+#: includes/class-yom-sheep-config.php:207
+msgid "Contact Form 7"
+msgstr ""
+
+#: admin/views/quickstart.php:84
+msgid "Choose the Contact Form 7 provider and select the page that contains the form. Add a field named yom-sheep-payload, or give it the target class yom-sheep-quote-data. The plugin replaces that field with a quote rebuilt from the Published dataset."
+msgstr ""
+
+#: admin/views/quickstart.php:85
+#: includes/class-yom-sheep-config.php:208
+msgid "Gravity Forms"
+msgstr ""
+
+#: admin/views/quickstart.php:86
+msgid "Choose the Gravity Forms provider and select the page that contains the form. Set the field input name to yom_sheep_quote_payload, or add the target class. Legacy field names from the alpha plugin are still accepted."
+msgstr ""
+
+#: admin/views/quickstart.php:88
+#: admin/views/quickstart.php:95
+msgid "Copy system info"
+msgstr ""
+
+#: admin/views/quickstart.php:89
+msgid "Copy this summary when you ask for support. It lists versions, extension flags, dataset counts, the quote provider, and the theme name. It does not include paths, secrets, or email addresses."
+msgstr ""
+
+#: admin/views/quickstart.php:91
+msgid "System info"
+msgstr ""
+
+#: admin/views/quickstart.php:96
+msgid "Copied."
+msgstr ""
+
+#: admin/views/quickstart.php:96
+msgid "Select the summary and copy it manually."
+msgstr ""
+
+#: admin/views/quickstart.php:99
+msgid "Documentation"
+msgstr ""
+
+#: admin/views/quickstart.php:101
+msgid "Support forum"
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:105
+#: includes/security/class-yom-sheep-schema.php:479
+msgid "You do not have permission to manage datasets."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:145
+#: includes/class-yom-sheep-admin.php:318
+#: includes/class-yom-sheep-admin.php:433
+#: includes/class-yom-sheep-admin.php:447
+#: includes/class-yom-sheep-admin.php:461
+#: includes/class-yom-sheep-config.php:469
+msgid "Security check failed."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:151
+#: includes/class-yom-sheep-admin.php:239
+msgid "Free stores up to 3 datasets. Replace an existing dataset or delete one first."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:156
+msgid "No file selected."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:175
+msgid "Upload failed."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:180
+msgid "Unsupported file type. Allowed: CSV, TSV, TXT, XLSX, ODS."
+msgstr ""
+
+#. translators: %d: max megabytes
+#: includes/class-yom-sheep-admin.php:189
+#, php-format
+msgid "File exceeds maximum upload size (%d MB)."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:200
+msgid "Invalid upload."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:211
+msgid "File type not allowed."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:214
+msgid "File content does not match the expected type for this extension."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:222
+msgid "Failed to store uploaded file."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:251
+msgid "Error reading file."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:264
+msgid "Session expired or file not found. Please upload again."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:272
+msgid "Select Worksheet"
+msgstr ""
+
+#. translators: %s: filename
+#: includes/class-yom-sheep-admin.php:278
+#, php-format
+msgid "We found multiple sheets in %s. Please select the one containing your inventory data."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:306
+msgid "Import Selected Sheet"
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:327
+msgid "Session expired."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:333
+msgid "Import file missing."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:343
+msgid "Invalid sheet selection."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:356
+#: includes/class-yom-sheep-admin.php:363
+msgid "Error processing spreadsheet."
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:31
+msgid "No Dataset ID provided."
+msgstr ""
+
+#. translators: %d: column count
+#: includes/class-yom-sheep-config.php:73
+#, php-format
+msgid "%d columns"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:76
+#: includes/class-yom-sheep-config.php:83
+msgid "Missing"
+msgstr ""
+
+#. translators: %d: row count
+#: includes/class-yom-sheep-config.php:80
+#, php-format
+msgid "%d rows"
+msgstr ""
+
+#. translators: %d: byte length of the stored dataset
+#: includes/class-yom-sheep-config.php:87
+#, php-format
+msgid "%d bytes"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:90
+msgid "N/A"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:92
+msgid "Configuration Error"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:94
+msgid "No valid data found"
+msgstr ""
+
+#. translators: %d: dataset post ID
+#: includes/class-yom-sheep-config.php:99
+#, php-format
+msgid "The dataset (ID: %d) appears to be empty or corrupted."
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:104
+msgid "Debug info:"
+msgstr ""
+
+#. translators: %s: column count or Missing
+#: includes/class-yom-sheep-config.php:106
+#, php-format
+msgid "Headers: %s"
+msgstr ""
+
+#. translators: %s: row count or Missing
+#: includes/class-yom-sheep-config.php:107
+#, php-format
+msgid "Data: %s"
+msgstr ""
+
+#. translators: %s: PHP type of the stored rows
+#: includes/class-yom-sheep-config.php:108
+#, php-format
+msgid "Raw data type: %s"
+msgstr ""
+
+#. translators: %s: byte length or N/A
+#: includes/class-yom-sheep-config.php:109
+#, php-format
+msgid "Raw length: %s"
+msgstr ""
+
+#. translators: 1: JSON error message, 2: JSON error code
+#: includes/class-yom-sheep-config.php:114
+#, php-format
+msgid "JSON error: %1$s (Code: %2$s)"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:122
+msgid "Re-import sheet"
+msgstr ""
+
+#. translators: %s: dataset title
+#: includes/class-yom-sheep-config.php:149
+#, php-format
+msgid "Configure: %s"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:154
+msgid "Re-import / replace data"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:165
+msgid "Display Settings"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:168
+msgid "Default Layout:"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:170
+msgid "Card Grid (Visual)"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:171
+msgid "Sortable Table (Data)"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:175
+#: includes/class-yom-sheep-frontend.php:318
+msgid "Items per page"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:180
+#: blocks/catalog/editor.js:53
+msgid "Full bleed"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:195
+msgid "Quote request"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:199
+msgid "Enable quote requests"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:204
+msgid "Provider"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:206
+msgid "Native email form"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:213
+msgid "Recipient email"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:214
+msgid "Site admin email"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:217
+msgid "Email subject"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:221
+msgid "Quote page"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:227
+msgid "Catalog modal only"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:234
+msgid "Target field class"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:238
+msgid "Max items"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:242
+msgid "Native quotes open on the catalog and email the recipient through WordPress. Leave the recipient empty to use the site admin email. The server rebuilds every line from the published dataset."
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:243
+msgid "Contact Form 7: add a field named yom-sheep-payload, or give the field the target class. Put the form on the quote page. Legacy field name nyu-sfs-payload still works."
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:244
+msgid "Gravity Forms: set the field input name to yom_sheep_quote_payload, or add the target class. Put the form on the quote page. Legacy name nyu_sfs_quote_payload still works."
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:249
+msgid "Column Configuration"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:250
+msgid "Configure how each column appears. Scroll horizontally to see all columns."
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:279
+msgid "Label:"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:285
+msgid "Type:"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:287
+msgid "Text"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:288
+msgid "Number"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:289
+msgid "URL/Image"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:295
+msgid "Role:"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:297
+msgid "Card Detail / Table Col"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:298
+msgid "Card Title / Primary"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:299
+msgid "Image Source"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:300
+msgid "Filter / Facet"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:301
+msgid "Search Only"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:302
+msgid "Hidden"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:309
+msgid "Add to Sidebar Filters"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:317
+msgid "Show in Output"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:325
+msgid "Include in Quote"
+msgstr ""
+
+#. translators: %d: number of rows hidden from the preview
+#: includes/class-yom-sheep-config.php:353
+#, php-format
+msgid "... %d more rows"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:367
+msgid "Save configuration"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:368
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:486
+msgid "This dataset has no importable columns to map. Please re-import the sheet."
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:487
+#: includes/class-yom-sheep-config.php:508
+#: includes/class-yom-sheep-config.php:548
+msgid "Save failed"
+msgstr ""
+
+#. translators: %d: number of columns missing from the mapper submission
+#: includes/class-yom-sheep-config.php:504
+#, php-format
+msgid "Mapper submission is incomplete (%d column(s) missing). Please reload the mapper and save again."
+msgstr ""
+
+#: includes/class-yom-sheep-config.php:547
+msgid "Failed to persist the column map exactly as submitted. Please retry or contact support."
+msgstr ""
+
+#: includes/class-yom-sheep-core.php:128
+msgid "Yom SheeP Datasets"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:119
+msgid "This Yom SheeP catalog is not published."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:301
+msgid "Catalog"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:302
+msgid "Search catalog"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:303
+msgid "Search items…"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:304
+msgid "Filters"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:305
+msgid "Filter by"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:306
+msgid "Show filters"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:307
+msgid "Close filters"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:308
+msgid "Filter {column}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:309
+msgid "Clear all filters"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:310
+msgid "Results"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:311
+msgid "No items match your search."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:312
+msgid "Showing {from}–{to} of {total} items"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:313
+msgid "Showing 1 of 1 item"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:314
+msgid "Pagination"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:315
+msgid "Previous page"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:316
+msgid "Next page"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:317
+msgid "Page {n}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:319
+msgid "Layout"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:320
+msgid "Card grid"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:321
+msgid "Sortable table"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:322
+msgid "Sort ascending"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:323
+msgid "Sort descending"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:324
+msgid "Sort by {column}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:325
+msgid "Add to quote"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:326
+msgid "In quote"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:327
+msgid "Remove from quote"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:328
+msgid "Add {title} to quote"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:329
+msgid "Quote selection"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:330
+msgid "{n} items in quote"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:331
+msgid "View quote"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:332
+msgid "Your quote"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:333
+msgid "Your quote is empty. Add items from the catalog."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:334
+#: includes/class-yom-sheep-quote-mail.php:36
+msgid "Total Items: {n}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:335
+msgid "Total units: {n}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:336
+#: includes/class-yom-sheep-quote-mail.php:38
+msgid "Quantity"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:337
+msgid "Decrease quantity"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:338
+msgid "Increase quantity"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:339
+msgid "Quantity for {title}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:340
+msgid "Request Quote"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:341
+msgid "Print Quote"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:342
+msgid "Clear quote"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:343
+msgid "Quote cleared."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:344
+msgid "Added to quote."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:345
+msgid "Removed from quote."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:346
+msgid "You can request up to {n} items."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:347
+msgid "Quote request prepared ({n} items)."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:348
+msgid "Add at least one item first."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:349
+msgid "Close"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:350
+msgid "View image of {title}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:351
+msgid "Product image: {title}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:352
+msgid "Product image"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:353
+#: includes/class-yom-sheep-quote-mail.php:37
+msgid "Item {n}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:354
+msgid "Nothing found"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:355
+msgid "Try a different search term or clear some filters."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:356
+msgid "Catalog data table"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:357
+msgid "Quote drawer"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:358
+msgid "{count} item(s) selected"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:359
+msgid "Request a quote"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:360
+msgid "Name"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:361
+msgid "Email"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:362
+msgid "Phone"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:363
+msgid "Note"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:364
+msgid "Send quote request"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:365
+msgid "Sending…"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:366
+#: includes/class-yom-sheep-quote-handler.php:248
+msgid "Thanks. Your quote request was sent."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:367
+msgid "Sent"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:368
+#: includes/class-yom-sheep-quote-handler.php:242
+msgid "The quote could not be sent. Please try again."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:369
+msgid "The quote could not be sent because of a network error. Please try again."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:370
+msgid "Quote endpoint is not configured. Please contact the site owner."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:371
+msgid "Row {n}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:372
+#: includes/class-yom-sheep-quote-mail.php:35
+msgid "--- Quote Request ---"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:373
+msgid "Total Items: {count}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:374
+msgid "Item {index}:"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:375
+msgid "Quantity: {qty}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:376
+msgid "Visitor note: {note}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:377
+msgid "No catalog lines could be rebuilt. Client-supplied prices and text were not mailed."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:378
+msgid "Dataset {id}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:391
+msgid "Saved quote selection"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:392
+msgid "Your saved quote"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:393
+msgid "Dataset {dataset} · {items} items · {units} units total"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:394
+msgid "Item {n} — catalog row {row}, quantity {qty}"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:395
+msgid "The selection has been filled into the quote form below. Submit the form to send your request."
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:396
+msgid "Clear saved quote"
+msgstr ""
+
+#: includes/class-yom-sheep-frontend.php:397
+msgid "Saved quote cleared."
+msgstr ""
+
+#: includes/class-yom-sheep-quote-handler.php:142
+msgid "The quote form expired. Reload the page and try again."
+msgstr ""
+
+#: includes/class-yom-sheep-quote-handler.php:150
+msgid "Thanks. Your quote request was received."
+msgstr ""
+
+#: includes/class-yom-sheep-quote-handler.php:162
+msgid "Too many quote requests. Please wait a few minutes and try again."
+msgstr ""
+
+#: includes/class-yom-sheep-quote-handler.php:176
+msgid "Enter your name and a valid email address."
+msgstr ""
+
+#: includes/class-yom-sheep-quote-handler.php:190
+msgid "That catalog is not available for quotes."
+msgstr ""
+
+#: includes/class-yom-sheep-quote-handler.php:199
+msgid "Add at least one catalog item before requesting a quote."
+msgstr ""
+
+#: includes/class-yom-sheep-quote-handler.php:213
+msgid "Quote email is not configured."
+msgstr ""
+
+#: includes/class-yom-sheep-quote-handler.php:224
+msgid "Customer Name:"
+msgstr ""
+
+#: includes/class-yom-sheep-quote-handler.php:225
+msgid "Email:"
+msgstr ""
+
+#: includes/class-yom-sheep-quote-handler.php:226
+msgid "Phone:"
+msgstr ""
+
+#: includes/class-yom-sheep-quote-handler.php:227
+msgid "Note:"
+msgstr ""
+
+#: includes/class-yom-sheep-quote-mail.php:39
+msgid "Visitor note"
+msgstr ""
+
+#: includes/class-yom-sheep-quote-mail.php:40
+msgid ""
+"--- Quote Request ---\n"
+"No catalog lines could be rebuilt. Client-supplied prices and text were not mailed.\n"
+""
+msgstr ""
+
+#: includes/security/class-yom-sheep-schema.php:454
+msgid "Invalid dataset."
+msgstr ""
+
+#: blocks/catalog/editor.js:10
+#: blocks/catalog/editor.js:68
+msgid "Yom SheeP Catalog"
+msgstr ""
+
+#: blocks/catalog/editor.js:30
+msgid "Dataset ID"
+msgstr ""
+
+#: blocks/catalog/editor.js:31
+msgid "0 uses the published dataset."
+msgstr ""
+
+#: blocks/catalog/editor.js:41
+msgid "Layout override"
+msgstr ""
+
+#: blocks/catalog/editor.js:44
+#: blocks/catalog/editor.js:56
+msgid "Dataset setting"
+msgstr ""
+
+#: blocks/catalog/editor.js:45
+msgid "Table"
+msgstr ""
+
+#: blocks/catalog/editor.js:46
+msgid "Grid"
+msgstr ""
+
+#: blocks/catalog/editor.js:57
+msgid "On"
+msgstr ""
+
+#: blocks/catalog/editor.js:58
+msgid "Off"
+msgstr ""
+
+#: blocks/catalog/block.json
+msgctxt "block title"
+msgid "Yom SheeP Catalog"
+msgstr ""

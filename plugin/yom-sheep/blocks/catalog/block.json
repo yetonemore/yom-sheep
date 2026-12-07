@@ -1,0 +1,24 @@
+{
+	"apiVersion": 3,
+	"name": "yom-sheep/catalog",
+	"title": "Yom SheeP Catalog",
+	"category": "widgets",
+	"icon": "filter",
+	"textdomain": "yom-sheep",
+	"editorScript": "file:./editor.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"datasetId": {
+			"type": "integer",
+			"default": 0
+		},
+		"layoutOverride": {
+			"type": "string",
+			"default": ""
+		},
+		"fullBleed": {
+			"type": "string",
+			"default": ""
+		}
+	}
+}

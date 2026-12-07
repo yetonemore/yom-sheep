@@ -1,0 +1,1509 @@
+/**
+ * Yom SheeP — scoped, theme-safe CSS (Slice S3).
+ *
+ * Single root scope .yom-sheep, low-specificity :where() selectors, component
+ * custom properties (never :root), contained layout by default. The opt-in
+ * .yom-sheep--full-bleed modifier only adds an overflow-x: clip guard — no
+ * 98vw breakouts. !important is limited to print, reduced motion, and the
+ * [hidden] overlay override (author display would otherwise beat the UA rule).
+ *
+ * Palette: "ledger" — spreadsheet teal dominant, electric blue + amber + rose
+ * accents, semantic ok/warn/danger/info, cool neutrals. Inherits WP preset
+ * tokens when present.
+ */
+
+/* ------------------------------------------------------------------ *
+ * Root scope + tokens
+ * ------------------------------------------------------------------ */
+
+:where(.yom-sheep) {
+	--ys-primary: var(--wp--preset--color--primary, #0e7490);
+	--ys-primary-deep: #155e75;
+	--ys-primary-ink: #ffffff;
+	--ys-accent-blue: #2563eb;
+	--ys-accent-amber: #b45309;
+	--ys-accent-amber-bright: #f59e0b;
+	--ys-accent-rose: #e11d48;
+	--ys-ok: #15803d;
+	--ys-ok-tint: #ecfdf3;
+	--ys-warn: #b45309;
+	--ys-warn-tint: #fffbeb;
+	--ys-danger: #be123c;
+	--ys-danger-tint: #fff1f2;
+	--ys-info: #2563eb;
+	--ys-info-tint: #eff6ff;
+
+	--ys-bg: #f4f6f8;
+	--ys-surface: #ffffff;
+	--ys-overlay: #ffffff;
+	--ys-scrim: rgba(12, 25, 33, 0.55);
+	--ys-ink: #1c2733;
+	--ys-muted: #52606d;
+	--ys-line: #d9e0e7;
+	--ys-tint: #e8f1f4;
+	--ys-focus: var(--wp--preset--color--vivid-cyan-blue, #2563eb);
+
+	--ys-radius: 12px;
+	--ys-radius-sm: 8px;
+	--ys-shadow: 0 1px 2px rgba(16, 32, 43, 0.06), 0 8px 24px -12px rgba(16, 32, 43, 0.18);
+	--ys-shadow-lift: 0 2px 4px rgba(16, 32, 43, 0.08), 0 16px 32px -16px rgba(14, 116, 144, 0.35);
+	--ys-gradient: linear-gradient(120deg, var(--ys-primary) 0%, var(--ys-accent-blue) 100%);
+
+	--ys-z-bar: 40;
+	--ys-z-backdrop: 55;
+	--ys-z-drawer: 60;
+	--ys-z-lightbox: 80;
+	--ys-z-modal: 90;
+	--ys-z-toast: 100;
+
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	font-family: var(--wp--preset--font-family--body, inherit);
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--ys-ink);
+	background: var(--ys-bg);
+	border: 1px solid var(--ys-line);
+	border-radius: var(--ys-radius);
+	padding: 16px;
+	position: relative;
+}
+
+:where(.yom-sheep *, .yom-sheep *::before, .yom-sheep *::after) {
+	box-sizing: border-box;
+}
+
+:where(.yom-sheep) :where(button, input, select, textarea) {
+	font: inherit;
+	color: inherit;
+}
+
+:where(.yom-sheep) :where(button) {
+	cursor: pointer;
+}
+
+:where(.yom-sheep) :where(img) {
+	max-width: 100%;
+	display: block;
+}
+
+:where(.yom-sheep) :where(h2, h3, h4, p, ul, dl, figure) {
+	margin: 0;
+}
+
+:where(.yom-sheep) :where(ul) {
+	padding: 0;
+	list-style: none;
+}
+
+:where(.yom-sheep) :where(a) {
+	color: var(--ys-primary-deep);
+}
+
+/* Opt-in full bleed: contained width, safe clip guard only. */
+:where(.yom-sheep--full-bleed) {
+	width: 100%;
+	max-width: 100%;
+	overflow-x: clip;
+	border-radius: 0;
+	border-inline: 0;
+}
+
+/* Focus visibility — WCAG 2.4.7 */
+:where(.yom-sheep) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+:where(.ys-wp-modal, .ys-quote-card) :where(a, button, input, select, textarea):focus-visible {
+	outline: 2px solid var(--ys-focus);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.ys-sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Scrollbars in the artifact's own language
+ * ------------------------------------------------------------------ */
+
+:where(.yom-sheep) .ys-scroll,
+.yswp-summary-box,
+.ys-quote-card-list {
+	scrollbar-width: thin;
+	scrollbar-color: var(--ys-primary, #0e7490) var(--ys-tint, #e8f1f4);
+}
+
+:where(.yom-sheep) .ys-scroll::-webkit-scrollbar,
+.yswp-summary-box::-webkit-scrollbar,
+.ys-quote-card-list::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+:where(.yom-sheep) .ys-scroll::-webkit-scrollbar-track,
+.yswp-summary-box::-webkit-scrollbar-track,
+.ys-quote-card-list::-webkit-scrollbar-track {
+	background: var(--ys-tint, #e8f1f4);
+	border-radius: 8px;
+}
+
+:where(.yom-sheep) .ys-scroll::-webkit-scrollbar-thumb,
+.yswp-summary-box::-webkit-scrollbar-thumb,
+.ys-quote-card-list::-webkit-scrollbar-thumb {
+	background: var(--ys-primary, #0e7490);
+	border-radius: 8px;
+}
+
+:where(.yom-sheep) .ys-scroll::-webkit-scrollbar-thumb:hover,
+.yswp-summary-box::-webkit-scrollbar-thumb:hover,
+.ys-quote-card-list::-webkit-scrollbar-thumb:hover {
+	background: var(--ys-primary-deep, #155e75);
+}
+
+/* ------------------------------------------------------------------ *
+ * Title + toolbar
+ * ------------------------------------------------------------------ */
+
+:where(.yom-sheep) .ys-title {
+	font-size: 1.25rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	padding-bottom: 10px;
+	margin-bottom: 12px;
+	border-bottom: 2px solid transparent;
+	border-image: var(--ys-gradient) 1;
+}
+
+/* .ys-main carries the container query; fixed dialogs live outside it. */
+:where(.yom-sheep) .ys-main {
+	container-type: inline-size;
+	container-name: ysmain;
+}
+
+:where(.yom-sheep) .ys-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	margin-bottom: 14px;
+}
+
+:where(.yom-sheep) .ys-search-wrap {
+	flex: 1 1 220px;
+	min-width: 0;
+}
+
+:where(.yom-sheep) .ys-search {
+	width: 100%;
+	padding: 9px 12px;
+	border: 1px solid var(--ys-line);
+	border-radius: var(--ys-radius-sm);
+	background: var(--ys-surface);
+	color: var(--ys-ink);
+	transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+:where(.yom-sheep) .ys-search::placeholder {
+	color: var(--ys-muted);
+}
+
+:where(.yom-sheep) .ys-search:focus {
+	border-color: var(--ys-primary);
+	box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.18);
+	outline: none;
+}
+
+:where(.yom-sheep) .ys-toolbar-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+:where(.yom-sheep) .ys-layout-group {
+	display: inline-flex;
+	border: 1px solid var(--ys-line);
+	border-radius: var(--ys-radius-sm);
+	overflow: hidden;
+	background: var(--ys-surface);
+}
+
+:where(.yom-sheep) .ys-layout-btn {
+	border: 0;
+	background: transparent;
+	padding: 8px 12px;
+	color: var(--ys-muted);
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	transition: background 140ms ease, color 140ms ease;
+}
+
+:where(.yom-sheep) .ys-layout-btn[aria-pressed="true"] {
+	background: var(--ys-gradient);
+	color: var(--ys-primary-ink);
+}
+
+:where(.yom-sheep) .ys-ico {
+	font-size: 1rem;
+	line-height: 1;
+}
+
+:where(.yom-sheep) .ys-perpage {
+	padding: 8px 10px;
+	border: 1px solid var(--ys-line);
+	border-radius: var(--ys-radius-sm);
+	background: var(--ys-surface);
+	color: var(--ys-ink);
+}
+
+:where(.yom-sheep) .ys-filters-toggle {
+	display: none;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 14px;
+	border: 1px solid var(--ys-primary);
+	border-radius: var(--ys-radius-sm);
+	background: var(--ys-tint);
+	color: var(--ys-primary-deep);
+	font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ *
+ * Body layout + facets
+ * ------------------------------------------------------------------ */
+
+:where(.yom-sheep) .ys-body {
+	display: grid;
+	grid-template-columns: 250px minmax(0, 1fr);
+	gap: 16px;
+	align-items: start;
+}
+
+:where(.yom-sheep) .ys-filters {
+	background: var(--ys-surface);
+	border: 1px solid var(--ys-line);
+	border-radius: var(--ys-radius);
+	padding: 14px;
+	position: sticky;
+	top: 12px;
+	max-height: calc(100vh - 24px);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+:where(.yom-sheep) .ys-filters-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+:where(.yom-sheep) .ys-filters-heading {
+	font-size: 0.95rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--ys-primary-deep);
+}
+
+:where(.yom-sheep) .ys-filters-close {
+	display: none;
+}
+
+:where(.yom-sheep) .ys-facet-list {
+	overflow-y: auto;
+	min-height: 0;
+	flex: 1;
+}
+
+:where(.yom-sheep) .ys-facet {
+	border-bottom: 1px solid var(--ys-line);
+	padding: 6px 0;
+}
+
+:where(.yom-sheep) .ys-facet:last-child {
+	border-bottom: 0;
+}
+
+:where(.yom-sheep) .ys-facet-heading {
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+:where(.yom-sheep) .ys-facet-toggle {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 4px;
+	border: 0;
+	background: transparent;
+	text-align: start;
+	font-weight: 600;
+	color: var(--ys-ink);
+	border-radius: 6px;
+}
+
+:where(.yom-sheep) .ys-facet-toggle:hover {
+	background: var(--ys-tint);
+}
+
+:where(.yom-sheep) .ys-facet-name {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+:where(.yom-sheep) .ys-facet-badge {
+	background: var(--ys-gradient);
+	color: #fff;
+	font-size: 0.72rem;
+	font-weight: 700;
+	border-radius: 999px;
+	padding: 1px 8px;
+}
+
+:where(.yom-sheep) .ys-chevron {
+	color: var(--ys-muted);
+	font-size: 0.8rem;
+}
+
+:where(.yom-sheep) .ys-facet-panel {
+	padding: 2px 4px 8px;
+}
+
+:where(.yom-sheep) .ys-check {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 4px;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 0.9rem;
+}
+
+:where(.yom-sheep) .ys-check:hover {
+	background: var(--ys-tint);
+}
+
+:where(.yom-sheep) .ys-check input {
+	accent-color: var(--ys-primary);
+	width: 16px;
+	height: 16px;
+	flex: none;
+}
+
+:where(.yom-sheep) .ys-check-label {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--ys-ink);
+}
+
+:where(.yom-sheep) .ys-check-count {
+	color: var(--ys-muted);
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+	background: var(--ys-bg);
+	border: 1px solid var(--ys-line);
+	border-radius: 999px;
+	padding: 0 7px;
+}
+
+:where(.yom-sheep) .ys-clear-filters {
+	border: 1px dashed var(--ys-line);
+	background: transparent;
+	color: var(--ys-primary-deep);
+	border-radius: var(--ys-radius-sm);
+	padding: 7px 10px;
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+:where(.yom-sheep) .ys-clear-filters:hover {
+	border-color: var(--ys-primary);
+	background: var(--ys-tint);
+}
+
+/* ------------------------------------------------------------------ *
+ * Results, cards, table
+ * ------------------------------------------------------------------ */
+
+:where(.yom-sheep) .ys-results {
+	min-width: 0;
+}
+
+:where(.yom-sheep) .ys-count {
+	color: var(--ys-muted);
+	font-size: 0.85rem;
+	margin-bottom: 10px;
+	font-variant-numeric: tabular-nums;
+}
+
+:where(.yom-sheep) .ys-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+	gap: 14px;
+}
+
+:where(.yom-sheep) .ys-card {
+	background: var(--ys-surface);
+	border: 1px solid var(--ys-line);
+	border-radius: var(--ys-radius);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+:where(.yom-sheep) .ys-card:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--ys-shadow-lift);
+	border-color: var(--ys-primary);
+}
+
+:where(.yom-sheep) .ys-card-image-btn {
+	border: 0;
+	padding: 0;
+	background: var(--ys-tint);
+	display: block;
+	width: 100%;
+}
+
+:where(.yom-sheep) .ys-card-image {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	transition: transform 220ms ease;
+}
+
+:where(.yom-sheep) .ys-card-image-btn:hover .ys-card-image {
+	transform: scale(1.03);
+}
+
+:where(.yom-sheep) .ys-card-body {
+	padding: 12px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	flex: 1;
+}
+
+:where(.yom-sheep) .ys-card-title {
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+:where(.yom-sheep) .ys-card-detail {
+	font-size: 0.85rem;
+	color: var(--ys-ink);
+}
+
+:where(.yom-sheep) .ys-card-detail-label {
+	color: var(--ys-muted);
+	font-weight: 600;
+}
+
+:where(.yom-sheep) .ys-card-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: auto;
+	padding-top: 6px;
+}
+
+:where(.yom-sheep) .ys-chip {
+	font-size: 0.72rem;
+	font-weight: 600;
+	color: var(--ys-primary-deep);
+	background: var(--ys-tint);
+	border: 1px solid rgba(14, 116, 144, 0.25);
+	border-radius: 999px;
+	padding: 2px 9px;
+}
+
+:where(.yom-sheep) .ys-card-foot {
+	padding: 0 14px 14px;
+}
+
+:where(.yom-sheep) .ys-empty {
+	background: var(--ys-surface);
+	border: 1px dashed var(--ys-line);
+	border-radius: var(--ys-radius);
+	padding: 36px 20px;
+	text-align: center;
+}
+
+:where(.yom-sheep) .ys-empty-title {
+	font-weight: 700;
+	font-size: 1.05rem;
+	margin-bottom: 4px;
+}
+
+:where(.yom-sheep) .ys-empty-hint {
+	color: var(--ys-muted);
+	font-size: 0.9rem;
+}
+
+/* Buttons */
+:where(.yom-sheep) .ys-btn,
+:where(.ys-wp-modal, .ys-quote-card) .ys-btn {
+	border-radius: var(--ys-radius-sm);
+	padding: 8px 16px;
+	font-weight: 600;
+	font-size: 0.9rem;
+	border: 1px solid transparent;
+	transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+:where(.yom-sheep) .ys-btn:active,
+:where(.ys-wp-modal, .ys-quote-card) .ys-btn:active {
+	transform: translateY(1px);
+}
+
+:where(.yom-sheep) .ys-btn--primary,
+:where(.ys-wp-modal) .ys-btn--primary {
+	background: var(--ys-gradient);
+	color: var(--ys-primary-ink);
+	box-shadow: 0 2px 8px -2px rgba(14, 116, 144, 0.5);
+}
+
+:where(.yom-sheep) .ys-btn--primary:hover,
+:where(.ys-wp-modal) .ys-btn--primary:hover {
+	box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.55);
+}
+
+:where(.yom-sheep) .ys-btn--primary:disabled,
+:where(.ys-wp-modal) .ys-btn--primary:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+:where(.yom-sheep) .ys-btn--ghost,
+:where(.ys-wp-modal, .ys-quote-card) .ys-btn--ghost {
+	background: var(--ys-surface);
+	border-color: var(--ys-line);
+	color: var(--ys-ink);
+}
+
+:where(.yom-sheep) .ys-btn--ghost:hover,
+:where(.ys-wp-modal, .ys-quote-card) .ys-btn--ghost:hover {
+	border-color: var(--ys-primary);
+	color: var(--ys-primary-deep);
+}
+
+:where(.yom-sheep) .ys-quote-toggle {
+	width: 100%;
+	background: var(--ys-surface);
+	border: 1px solid var(--ys-primary);
+	color: var(--ys-primary-deep);
+}
+
+:where(.yom-sheep) .ys-quote-toggle:hover {
+	background: var(--ys-tint);
+}
+
+:where(.yom-sheep) .ys-quote-toggle--on {
+	background: var(--ys-ok-tint);
+	border-color: var(--ys-ok);
+	color: #14532d;
+}
+
+:where(.yom-sheep) .ys-icon-btn {
+	border: 1px solid var(--ys-line);
+	background: var(--ys-surface);
+	border-radius: 8px;
+	width: 32px;
+	height: 32px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1rem;
+	line-height: 1;
+	color: var(--ys-muted);
+	flex: none;
+}
+
+:where(.yom-sheep) .ys-icon-btn:hover {
+	border-color: var(--ys-danger);
+	color: var(--ys-danger);
+	background: var(--ys-danger-tint);
+}
+
+/* Table */
+:where(.yom-sheep) .ys-table-wrap {
+	overflow-x: auto;
+	background: var(--ys-surface);
+	border: 1px solid var(--ys-line);
+	border-radius: var(--ys-radius);
+}
+
+:where(.yom-sheep) .ys-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+}
+
+:where(.yom-sheep) .ys-table caption {
+	text-align: start;
+}
+
+:where(.yom-sheep) .ys-table thead th {
+	background: var(--ys-tint);
+	border-bottom: 2px solid var(--ys-primary);
+	text-align: start;
+	padding: 0;
+	vertical-align: top;
+	white-space: nowrap;
+}
+
+:where(.yom-sheep) .ys-th-inner {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 8px;
+}
+
+:where(.yom-sheep) .ys-th-label {
+	font-weight: 700;
+	color: var(--ys-primary-deep);
+}
+
+:where(.yom-sheep) .ys-sort-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	border: 0;
+	background: transparent;
+	padding: 8px 4px;
+	font-weight: 700;
+	color: var(--ys-primary-deep);
+	border-radius: 6px;
+}
+
+:where(.yom-sheep) .ys-sort-btn:hover {
+	background: rgba(14, 116, 144, 0.12);
+}
+
+:where(.yom-sheep) .ys-sort-arrow {
+	color: var(--ys-muted);
+	font-size: 0.8rem;
+}
+
+:where(.yom-sheep) .ys-table tbody td {
+	padding: 9px 12px;
+	border-bottom: 1px solid var(--ys-line);
+	vertical-align: middle;
+}
+
+:where(.yom-sheep) .ys-table tbody tr:nth-child(even) {
+	background: #fafbfc;
+}
+
+:where(.yom-sheep) .ys-table tbody tr:hover {
+	background: var(--ys-info-tint);
+}
+
+:where(.yom-sheep) .ys-td-num {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+:where(.yom-sheep) .ys-td-quote,
+:where(.yom-sheep) .ys-th-quote {
+	width: 36px;
+	text-align: center;
+	padding: 8px;
+}
+
+:where(.yom-sheep) .ys-td-quote input {
+	accent-color: var(--ys-primary);
+	width: 16px;
+	height: 16px;
+}
+
+:where(.yom-sheep) .ys-table-image-btn {
+	border: 0;
+	padding: 0;
+	background: transparent;
+	border-radius: 6px;
+}
+
+:where(.yom-sheep) .ys-table-image {
+	width: 56px;
+	height: 42px;
+	object-fit: cover;
+	border-radius: 6px;
+	border: 1px solid var(--ys-line);
+}
+
+:where(.yom-sheep) .ys-link {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/* Header filter popover (in-flow, never clipped by the scroll wrapper) */
+:where(.yom-sheep) .ys-thfilter {
+	position: relative;
+	padding: 0 8px 6px;
+}
+
+:where(.yom-sheep) .ys-thfilter summary {
+	list-style: none;
+	display: inline-flex;
+	align-items: center;
+	cursor: pointer;
+	color: var(--ys-muted);
+	font-size: 0.75rem;
+	border: 1px solid var(--ys-line);
+	border-radius: 6px;
+	padding: 1px 8px;
+	background: var(--ys-surface);
+}
+
+:where(.yom-sheep) .ys-thfilter summary::-webkit-details-marker {
+	display: none;
+}
+
+:where(.yom-sheep) .ys-thfilter summary:hover {
+	border-color: var(--ys-primary);
+	color: var(--ys-primary-deep);
+}
+
+:where(.yom-sheep) .ys-thfilter-box {
+	max-height: 220px;
+	overflow-y: auto;
+	background: var(--ys-surface);
+	border: 1px solid var(--ys-line);
+	border-radius: var(--ys-radius-sm);
+	box-shadow: var(--ys-shadow);
+	padding: 6px;
+	margin-top: 6px;
+	min-width: 180px;
+	white-space: normal;
+}
+
+/* Pagination */
+:where(.yom-sheep) .ys-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	justify-content: center;
+	margin-top: 16px;
+}
+
+:where(.yom-sheep) .ys-page-btn {
+	min-width: 36px;
+	height: 36px;
+	padding: 0 10px;
+	border: 1px solid var(--ys-line);
+	border-radius: var(--ys-radius-sm);
+	background: var(--ys-surface);
+	color: var(--ys-ink);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	transition: border-color 120ms ease, background 120ms ease;
+}
+
+:where(.yom-sheep) .ys-page-btn:hover:not(:disabled) {
+	border-color: var(--ys-primary);
+	background: var(--ys-tint);
+}
+
+:where(.yom-sheep) .ys-page-btn:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+:where(.yom-sheep) .ys-page-btn--current {
+	background: var(--ys-gradient);
+	border-color: transparent;
+	color: #fff;
+}
+
+:where(.yom-sheep) .ys-page-gap {
+	color: var(--ys-muted);
+	padding: 0 2px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Sticky quote bar (always below dialogs)
+ * ------------------------------------------------------------------ */
+
+:where(.yom-sheep) .ys-bar {
+	position: sticky;
+	bottom: 8px;
+	z-index: var(--ys-z-bar);
+	margin-top: 16px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	justify-content: space-between;
+	background: var(--ys-overlay);
+	border: 1px solid var(--ys-line);
+	border-top: 2px solid var(--ys-primary);
+	border-radius: var(--ys-radius);
+	box-shadow: var(--ys-shadow);
+	padding: 10px 14px;
+}
+
+:where(.yom-sheep) .ys-bar-count {
+	font-weight: 700;
+	color: var(--ys-primary-deep);
+	font-variant-numeric: tabular-nums;
+}
+
+:where(.yom-sheep) .ys-bar-actions {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+/* ------------------------------------------------------------------ *
+ * Backdrops, drawers, dialogs — z-scale above the sticky bar
+ * ------------------------------------------------------------------ */
+
+:where(.yom-sheep) .ys-backdrop,
+.ys-wp-modal .ys-backdrop {
+	position: fixed;
+	inset: 0;
+	background: var(--ys-scrim, rgba(12, 25, 33, 0.55));
+	z-index: var(--ys-z-backdrop, 55);
+	border: 0;
+	padding: 0;
+}
+
+/* Off-canvas filter drawer (reparented to root by JS while open) */
+:where(.yom-sheep) .ys-filters--open {
+	position: fixed;
+	inset-block: 0;
+	inset-inline-end: 0;
+	inset-inline-start: auto;
+	width: min(340px, 88vw);
+	max-height: none;
+	border-radius: 0;
+	border-inline-start: 2px solid var(--ys-primary);
+	z-index: var(--ys-z-drawer);
+	box-shadow: -12px 0 40px rgba(12, 25, 33, 0.3);
+	animation: ys-slide-in 200ms ease;
+}
+
+:where(.yom-sheep) .ys-filters--open .ys-filters-close {
+	display: inline-flex;
+}
+
+@keyframes ys-slide-in {
+	from { transform: translateX(24px); opacity: 0.4; }
+	to { transform: translateX(0); opacity: 1; }
+}
+
+/* Quote drawer */
+:where(.yom-sheep) .ys-drawer {
+	position: fixed;
+	inset: 0;
+	z-index: var(--ys-z-drawer);
+}
+
+:where(.yom-sheep) .ys-drawer-panel {
+	position: fixed;
+	inset-block: 0;
+	inset-inline-end: 0;
+	width: min(420px, 94vw);
+	background: var(--ys-overlay);
+	border-inline-start: 2px solid var(--ys-primary);
+	box-shadow: -16px 0 48px rgba(12, 25, 33, 0.35);
+	display: flex;
+	flex-direction: column;
+	z-index: calc(var(--ys-z-drawer) + 1);
+	animation: ys-slide-in 200ms ease;
+}
+
+:where(.yom-sheep) .ys-drawer-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 16px 18px;
+	border-bottom: 1px solid var(--ys-line);
+	background: var(--ys-tint);
+}
+
+:where(.yom-sheep) .ys-drawer-title {
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: var(--ys-primary-deep);
+}
+
+:where(.yom-sheep) .ys-quote-lines {
+	flex: 1;
+	overflow-y: auto;
+	padding: 12px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+:where(.yom-sheep) .ys-quote-empty {
+	color: var(--ys-muted);
+	padding: 20px 0;
+	text-align: center;
+}
+
+:where(.yom-sheep) .ys-quote-line {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	border: 1px solid var(--ys-line);
+	border-radius: var(--ys-radius-sm);
+	padding: 10px 12px;
+	background: var(--ys-surface);
+}
+
+:where(.yom-sheep) .ys-quote-line-info {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+:where(.yom-sheep) .ys-quote-line-title {
+	font-weight: 600;
+	font-size: 0.9rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+:where(.yom-sheep) .ys-quote-line-sub {
+	color: var(--ys-muted);
+	font-size: 0.75rem;
+}
+
+:where(.yom-sheep) .ys-qty {
+	display: inline-flex;
+	align-items: center;
+	border: 1px solid var(--ys-line);
+	border-radius: var(--ys-radius-sm);
+	overflow: hidden;
+	flex: none;
+}
+
+:where(.yom-sheep) .ys-qty-btn {
+	width: 30px;
+	height: 32px;
+	border: 0;
+	background: var(--ys-tint);
+	color: var(--ys-primary-deep);
+	font-weight: 700;
+	font-size: 1rem;
+	line-height: 1;
+}
+
+:where(.yom-sheep) .ys-qty-btn:hover {
+	background: var(--ys-primary);
+	color: #fff;
+}
+
+:where(.yom-sheep) .ys-qty-input {
+	width: 56px;
+	height: 32px;
+	border: 0;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+	background: var(--ys-surface);
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+
+:where(.yom-sheep) .ys-qty-input::-webkit-outer-spin-button,
+:where(.yom-sheep) .ys-qty-input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+:where(.yom-sheep) .ys-drawer-foot {
+	border-top: 1px solid var(--ys-line);
+	padding: 14px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	background: var(--ys-tint);
+}
+
+:where(.yom-sheep) .ys-quote-total {
+	font-weight: 700;
+	color: var(--ys-primary-deep);
+	font-variant-numeric: tabular-nums;
+}
+
+:where(.yom-sheep) .ys-drawer-actions {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+:where(.yom-sheep) .ys-drawer-actions .ys-btn {
+	flex: 1;
+}
+
+/* Lightbox — above everything except WP modal + toast */
+:where(.yom-sheep) .ys-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: var(--ys-z-lightbox);
+	display: grid;
+	place-items: center;
+	padding: 20px;
+}
+
+/* Author display:grid beats the UA [hidden] rule and would keep a full-viewport hit target. */
+:where(.yom-sheep) [hidden], .ys-wp-modal[hidden] { display: none !important; }
+
+:where(.yom-sheep) .ys-lightbox-panel {
+	position: relative;
+	z-index: calc(var(--ys-z-lightbox) + 1);
+	background: var(--ys-overlay);
+	border-radius: var(--ys-radius);
+	border-top: 3px solid var(--ys-accent-amber-bright);
+	box-shadow: 0 24px 80px rgba(12, 25, 33, 0.5);
+	max-width: min(920px, 94vw);
+	padding: 18px;
+}
+
+:where(.yom-sheep) .ys-lightbox-close {
+	position: absolute;
+	top: 10px;
+	inset-inline-end: 10px;
+	z-index: 2;
+}
+
+:where(.yom-sheep) .ys-lightbox-figure {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+:where(.yom-sheep) .ys-lightbox-img {
+	max-height: 74vh;
+	max-width: 100%;
+	object-fit: contain;
+	border-radius: var(--ys-radius-sm);
+	background: var(--ys-tint);
+	margin: 0 auto;
+}
+
+:where(.yom-sheep) .ys-lightbox-caption {
+	font-weight: 600;
+	text-align: center;
+	color: var(--ys-ink);
+	padding-inline-end: 40px;
+}
+
+/* Toast */
+:where(.yom-sheep) .ys-toast {
+	position: fixed;
+	inset-inline-end: 16px;
+	inset-block-end: 84px;
+	z-index: var(--ys-z-toast);
+	background: var(--ys-ink);
+	color: #f4f6f8;
+	border-inline-start: 3px solid var(--ys-accent-amber-bright);
+	border-radius: var(--ys-radius-sm);
+	padding: 10px 16px;
+	font-size: 0.88rem;
+	font-weight: 600;
+	box-shadow: var(--ys-shadow);
+	opacity: 0;
+	transform: translateY(8px);
+	pointer-events: none;
+	transition: opacity 180ms ease, transform 180ms ease;
+	max-width: min(340px, 86vw);
+}
+
+:where(.yom-sheep) .ys-toast--on {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* ------------------------------------------------------------------ *
+ * Container queries — narrow Elementor / sidebar columns
+ * ------------------------------------------------------------------ */
+
+@container ysmain (max-width: 700px) {
+	:where(.yom-sheep) .ys-body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:where(.yom-sheep) .ys-filters:not(.ys-filters--open) {
+		display: none;
+	}
+
+	:where(.yom-sheep) .ys-filters-toggle {
+		display: inline-flex;
+	}
+
+	:where(.yom-sheep) .ys-grid {
+		grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+		gap: 10px;
+	}
+
+	:where(.yom-sheep) .ys-toolbar {
+		gap: 8px;
+	}
+
+	:where(.yom-sheep) .ys-search-wrap {
+		flex-basis: 100%;
+	}
+}
+
+@container ysmain (max-width: 420px) {
+	:where(.yom-sheep) .ys-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:where(.yom-sheep) .ys-bar {
+		flex-direction: column;
+		align-items: stretch;
+		text-align: center;
+	}
+
+	:where(.yom-sheep) .ys-bar-actions {
+		justify-content: center;
+	}
+}
+
+/* ------------------------------------------------------------------ *
+ * WordPress adapter chrome (modal + quote-page card)
+ * ------------------------------------------------------------------ */
+
+.ys-wp-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 90;
+	display: grid;
+	place-items: center;
+	padding: 16px;
+	font-family: var(--wp--preset--font-family--body, inherit);
+	font-size: 15px;
+	line-height: 1.5;
+	color: #1c2733;
+}
+
+.ys-wp-modal .yswp-panel {
+	position: relative;
+	z-index: 91;
+	background: #fff;
+	border-radius: 12px;
+	border-top: 3px solid #0e7490;
+	box-shadow: 0 24px 80px rgba(12, 25, 33, 0.5);
+	width: min(520px, 100%);
+	max-height: 88vh;
+	overflow-y: auto;
+	padding: 20px;
+	scrollbar-width: thin;
+	scrollbar-color: #0e7490 #e8f1f4;
+}
+
+.ys-wp-modal .yswp-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 14px;
+}
+
+.ys-wp-modal .yswp-title {
+	margin: 0;
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: #155e75;
+}
+
+.ys-wp-modal .yswp-summary-box {
+	background: #e8f1f4;
+	border: 1px solid #d9e0e7;
+	border-radius: 8px;
+	padding: 10px 14px;
+	margin-bottom: 14px;
+	max-height: 160px;
+	overflow-y: auto;
+}
+
+.ys-wp-modal .yswp-summary-count {
+	margin: 0 0 6px;
+	font-weight: 700;
+	color: #155e75;
+}
+
+.ys-wp-modal .yswp-summary {
+	margin: 0;
+	padding-inline-start: 18px;
+	font-size: 0.88rem;
+	color: #1c2733;
+}
+
+.ys-wp-modal .yswp-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-bottom: 12px;
+}
+
+.ys-wp-modal .yswp-field label {
+	font-weight: 600;
+	font-size: 0.88rem;
+	color: #1c2733;
+}
+
+.ys-wp-modal .yswp-field input,
+.ys-wp-modal .yswp-field textarea {
+	padding: 9px 12px;
+	border: 1px solid #d9e0e7;
+	border-radius: 8px;
+	background: #fff;
+	color: #1c2733;
+	font: inherit;
+	width: 100%;
+}
+
+.ys-wp-modal .yswp-field input:focus,
+.ys-wp-modal .yswp-field textarea:focus {
+	border-color: #0e7490;
+	box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.18);
+	outline: none;
+}
+
+.ys-wp-modal .yswp-hp {
+	position: absolute;
+	inset-inline-start: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	opacity: 0;
+}
+
+.ys-wp-modal .yswp-status {
+	margin: 4px 0 12px;
+	font-size: 0.9rem;
+	font-weight: 600;
+	min-height: 1.2em;
+	color: #52606d;
+}
+
+.ys-wp-modal .yswp-status--ok {
+	color: #14532d;
+	background: #ecfdf3;
+	border: 1px solid #15803d;
+	border-radius: 8px;
+	padding: 8px 12px;
+}
+
+.ys-wp-modal .yswp-status--error {
+	color: #9f1239;
+	background: #fff1f2;
+	border: 1px solid #be123c;
+	border-radius: 8px;
+	padding: 8px 12px;
+}
+
+.ys-wp-modal .yswp-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+/* Quote-page autofill card */
+.ys-quote-card {
+	font-family: var(--wp--preset--font-family--body, inherit);
+	font-size: 15px;
+	line-height: 1.5;
+	color: #1c2733;
+	background: #fff;
+	border: 1px solid #d9e0e7;
+	border-inline-start: 4px solid #0e7490;
+	border-radius: 12px;
+	padding: 16px 18px;
+	margin: 0 0 18px;
+	max-width: 640px;
+	box-shadow: 0 1px 2px rgba(16, 32, 43, 0.06);
+}
+
+.ys-quote-card .ys-quote-card-title {
+	margin: 0 0 4px;
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: #155e75;
+}
+
+.ys-quote-card .ys-quote-card-meta {
+	margin: 0 0 8px;
+	font-weight: 600;
+	color: #52606d;
+	font-size: 0.88rem;
+}
+
+.ys-quote-card .ys-quote-card-list {
+	margin: 0 0 8px;
+	padding-inline-start: 18px;
+	font-size: 0.88rem;
+	max-height: 180px;
+	overflow-y: auto;
+}
+
+.ys-quote-card .ys-quote-card-hint {
+	margin: 0 0 12px;
+	color: #52606d;
+	font-size: 0.85rem;
+}
+
+.ys-quote-card .ys-quote-card-status {
+	margin: 8px 0 0;
+	font-weight: 600;
+	color: #14532d;
+	font-size: 0.88rem;
+	min-height: 1em;
+}
+
+/* ------------------------------------------------------------------ *
+ * RTL — drawers sit at inline-end (left edge in RTL), so the slide
+ * motion, cast shadows and directional glyphs mirror accordingly.
+ * ------------------------------------------------------------------ */
+
+@keyframes ys-slide-in-rtl {
+	from { transform: translateX(-24px); opacity: 0.4; }
+	to { transform: translateX(0); opacity: 1; }
+}
+
+[dir="rtl"] :where(.yom-sheep) .ys-filters--open,
+.yom-sheep[dir="rtl"] .ys-filters--open {
+	animation-name: ys-slide-in-rtl;
+	box-shadow: 12px 0 40px rgba(12, 25, 33, 0.3);
+}
+
+[dir="rtl"] :where(.yom-sheep) .ys-drawer-panel,
+.yom-sheep[dir="rtl"] .ys-drawer-panel {
+	animation-name: ys-slide-in-rtl;
+	box-shadow: 16px 0 48px rgba(12, 25, 33, 0.35);
+}
+
+[dir="rtl"] :where(.yom-sheep) .ys-chevron,
+.yom-sheep[dir="rtl"] .ys-chevron {
+	display: inline-block;
+	transform: scaleX(-1);
+}
+
+[dir="rtl"] :where(.yom-sheep) .ys-pagination .ys-page-btn:first-child,
+[dir="rtl"] :where(.yom-sheep) .ys-pagination .ys-page-btn:last-child,
+.yom-sheep[dir="rtl"] .ys-pagination .ys-page-btn:first-child,
+.yom-sheep[dir="rtl"] .ys-pagination .ys-page-btn:last-child {
+	transform: scaleX(-1);
+}
+
+/* ------------------------------------------------------------------ *
+ * Print view — columns mirror Quote_Rebuilder::mail_text()
+ * ------------------------------------------------------------------ */
+
+.ys-print-root {
+	display: none;
+}
+
+@media print {
+	body.ys-printing > * {
+		display: none !important;
+	}
+
+	body.ys-printing > .ys-print-root {
+		display: block !important;
+	}
+
+	.ys-print-root {
+		font-family: Georgia, 'Times New Roman', serif;
+		color: #000;
+		background: #fff;
+		padding: 24px;
+		font-size: 12pt;
+		line-height: 1.45;
+	}
+
+	.ys-print-root h1 {
+		font-size: 18pt;
+		margin: 0 0 4px;
+		border-bottom: 2px solid #000;
+		padding-bottom: 6px;
+	}
+
+	.ys-print-root .ys-print-meta {
+		margin: 0 0 2px;
+		font-size: 10pt;
+		color: #333;
+	}
+
+	.ys-print-root .ys-print-total {
+		margin: 0 0 16px;
+		font-weight: 700;
+		font-size: 13pt;
+	}
+
+	.ys-print-root .ys-print-item {
+		page-break-inside: avoid;
+		break-inside: avoid;
+		border: 1px solid #999;
+		border-radius: 4px;
+		padding: 10px 14px;
+		margin-bottom: 12px;
+	}
+
+	.ys-print-root .ys-print-item h2 {
+		font-size: 13pt;
+		margin: 0 0 6px;
+	}
+
+	.ys-print-root .ys-print-fields {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: 2px 14px;
+		margin: 0;
+	}
+
+	.ys-print-root .ys-print-fields dt {
+		font-weight: 700;
+	}
+
+	.ys-print-root .ys-print-fields dd {
+		margin: 0;
+	}
+}
+
+/* ------------------------------------------------------------------ *
+ * Reduced motion
+ * ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+	:where(.yom-sheep) *,
+	:where(.yom-sheep) *::before,
+	:where(.yom-sheep) *::after,
+	.ys-wp-modal *,
+	.ys-quote-card * {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

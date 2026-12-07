@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Hex bolt illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8f1f4"/>
+      <stop offset="1" stop-color="#cfe3ea"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fa6b3"/>
+      <stop offset="0.5" stop-color="#5b7382"/>
+      <stop offset="1" stop-color="#3d5260"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="330" cy="60" r="90" fill="#0e7490" opacity="0.08"/>
+  <g transform="translate(200 150)">
+    <polygon points="-70,-40 0,-80 70,-40 70,40 0,80 -70,40" fill="url(#metal)" stroke="#2c3e4a" stroke-width="4"/>
+    <polygon points="-40,-23 0,-46 40,-23 40,23 0,46 -40,23" fill="#aebfca" opacity="0.5"/>
+    <circle r="26" fill="#2c3e4a"/>
+    <circle r="14" fill="#16242d"/>
+  </g>
+  <text x="20" y="282" font-family="monospace" font-size="14" fill="#52606d">M12 · DIN 933</text>
+</svg>

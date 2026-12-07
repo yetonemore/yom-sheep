@@ -1,0 +1,83 @@
+# Yom SheeP
+
+> **Developer Preview (Free 1.0)** — plugin version **1.0.0**. Evaluate on a staging site with non-sensitive data and backups. This source preview is not a production-readiness guarantee or confirmation of WordPress.org availability.
+
+Yom SheeP (Sheet Filter Sorter) turns **CSV, TSV, XLSX, and ODS spreadsheets** into fast, accessible, filterable WordPress catalogs. Visitors can search, filter, switch between cards and tables, select quantities, and request a quote through the built-in email form, **Contact Form 7**, or **Gravity Forms**. WordPress rebuilds quote lines from stored catalog data rather than trusting browser-supplied prices or names.
+
+- [Live interactive demo](https://yetonemore.com/yom-sheep/)
+- [Public source repository](https://github.com/yetonemore/yom-sheep)
+- License: **GPL-2.0-or-later**; bundled dependencies retain their own licenses.
+
+## What Free 1.0 includes
+
+- Up to **3 stored datasets**, with **1 Published catalog** at a time; new imports are Staged.
+- Native CSV/TSV/TXT import; XLSX/ODS through plugin-local, namespace-isolated PhpSpreadsheet in the built distribution.
+- Column mapping, sidebar facets, sortable tables, search, pagination, image viewing, and quote carts.
+- WordPress shortcode and dynamic Gutenberg block, plus a portable vanilla-JavaScript engine and `<yom-sheep>` demo.
+- Keyboard controls, focus management, result announcements, logical-direction styles, and reduced-motion handling. Test accessibility with your theme; no conformance certification is claimed.
+- No plugin telemetry. Mail uses your WordPress/form-provider infrastructure; configured external images and links may contact other hosts.
+
+**Data safety:** all rows of a Published catalog are delivered to the browser. Hidden columns, Search Only, and Include in Quote settings are presentation controls, not access controls. Remove private data before importing. See [SECURITY.md](SECURITY.md).
+
+## Quick installation
+
+Requires **WordPress 6.0+** and **PHP 8.1+**; workbook imports also require the scoped dependencies and PHP extensions described in the [installation guide](docs/QUICK-INSTALL.md).
+
+1. Obtain a built plugin ZIP, or build `dist/yom-sheep.zip` using `bin/build-plugin-zip.sh` in the documented Linux/Docker environment. A repository source ZIP is **not** the installable plugin ZIP and does not contain `vendor/`.
+2. In WordPress, choose **Plugins → Add New → Upload Plugin**, upload the built ZIP, and activate **Yom SheeP**.
+3. Open **Yom SheeP → Import**, upload a sheet, and configure its column roles.
+4. On **Datasets**, set it to **Published**. New imports remain Staged until you publish them.
+5. Add a Shortcode block containing `[yom_sheep]`, or insert **Yom SheeP Catalog** from the block inserter.
+
+Shortcode examples:
+
+```text
+[yom_sheep]
+[yom_sheep id="123" layout="grid" full_bleed="off"]
+[yom_sheep layout="table" full_bleed="on"]
+```
+
+Block example (WordPress code editor; a normal inserter is also supported):
+
+```html
+<!-- wp:yom-sheep/catalog {"datasetId":0,"layoutOverride":"grid","fullBleed":"off"} /-->
+```
+
+A specific dataset ID never makes a Staged dataset public. See [Shortcodes and blocks](docs/SHORTCODES-AND-BLOCKS.md) for the exact supported attributes.
+
+## Try the standalone demo
+
+No npm install, bundler, WordPress, or PHP is needed. From the repository root:
+
+```sh
+python -m http.server 8080 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8080/packages/standalone-demo/`. Two independent catalogs demonstrate filtering, sorting, search, quantities, and the `yomsheep:quote` event. **This static demo does not send email or verify quotes on a server.**
+
+To embed the component in a static page served from this repository root:
+
+```html
+<link rel="stylesheet" href="plugin/yom-sheep/assets/css/yom-sheep.css">
+<yom-sheep src="catalog.json"></yom-sheep>
+<script src="plugin/yom-sheep/assets/js/yom-sheep-core.js"></script>
+<script src="packages/standalone-demo/yom-sheep-element.js"></script>
+```
+
+`catalog.json` is normalized catalog configuration, **not** a CSV/XLSX file. The [installation guide](docs/QUICK-INSTALL.md#standalone-component-configuration) includes a complete example. A custom host must implement its own trusted quote backend.
+
+## Documentation
+
+- [Quick install and first catalog](docs/QUICK-INSTALL.md)
+- [Shortcodes, blocks, columns, search, RTL, and accessibility](docs/SHORTCODES-AND-BLOCKS.md)
+- [Quote integration: native, Contact Form 7, and Gravity Forms](docs/QUOTE-INTEGRATION.md)
+- [FAQ](docs/FAQ.md)
+- [Security and private reporting](SECURITY.md)
+- [Contributing and verification](CONTRIBUTING.md)
+- [Bundled user guide](plugin/yom-sheep/docs/user-guide.md) and [troubleshooting](plugin/yom-sheep/docs/troubleshooting.md)
+
+## Source layout and license
+
+`plugin/yom-sheep/` contains the WordPress plugin and shared engine; `packages/standalone-demo/` contains the web component and sample page; `tests/` contains synthetic fixtures and JS/PHP checks; `bin/` contains the release packager and scoping configuration. `.github/workflows/ci.yml` runs PHP and JavaScript checks.
+
+The root and plugin [LICENSE](LICENSE) files preserve **GPL-2.0-or-later**. The release builder preserves dependency license texts in `third-party-licenses/`, including PhpSpreadsheet's MIT license. Source checkout dependencies are locked in `plugin/yom-sheep/composer.lock`.

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Test tube rack illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3efff"/>
+      <stop offset="1" stop-color="#e2d9fb"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b08968"/>
+      <stop offset="1" stop-color="#7f5539"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="70" cy="230" r="90" fill="#7c3aed" opacity="0.08"/>
+  <g transform="translate(200 160)">
+    <g>
+      <path d="M -78 -90 L -46 -90 L -46 40 A 16 16 0 0 1 -78 40 Z" fill="#fff" opacity="0.8" stroke="#3d5260" stroke-width="4"/>
+      <path d="M -78 -10 L -46 -10 L -46 40 A 16 16 0 0 1 -78 40 Z" fill="#8b5cf6"/>
+      <path d="M -16 -110 L 16 -110 L 16 40 A 16 16 0 0 1 -16 40 Z" fill="#fff" opacity="0.8" stroke="#3d5260" stroke-width="4"/>
+      <path d="M -16 -30 L 16 -30 L 16 40 A 16 16 0 0 1 -16 40 Z" fill="#0ea5e9"/>
+      <path d="M 46 -80 L 78 -80 L 78 40 A 16 16 0 0 1 46 40 Z" fill="#fff" opacity="0.8" stroke="#3d5260" stroke-width="4"/>
+      <path d="M 46 0 L 78 0 L 78 40 A 16 16 0 0 1 46 40 Z" fill="#f59e0b"/>
+    </g>
+    <rect x="-100" y="30" width="200" height="22" rx="6" fill="url(#wood)" stroke="#5c3d26" stroke-width="3"/>
+    <rect x="-100" y="70" width="200" height="16" rx="6" fill="url(#wood)" stroke="#5c3d26" stroke-width="3"/>
+  </g>
+  <text x="20" y="282" font-family="monospace" font-size="14" fill="#52606d">SET / 6 · 16×150</text>
+</svg>

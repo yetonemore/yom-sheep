@@ -1,0 +1,62 @@
+# Yom SheeP troubleshooting
+
+These checks are for Yom SheeP 1.0.0 Developer Preview. Product page: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
+
+The WordPress UI, PHP syntax, and distribution build were not runtime-verified in this export review. Workbook import still needs the scoped vendor bundle and its PHP extensions.
+
+## Catalog not appearing
+
+Visitors only see a dataset whose status is **Published**. A **Staged** dataset stays private, including when the shortcode or block names its ID.
+
+1. Open **Yom SheeP → Datasets** and confirm the status is **Published**, not **Staged**.
+2. Confirm the page uses `[yom_sheep]`, `[yom_sheep id="123"]`, or the **Yom SheeP Catalog** block.
+3. Dataset ID `0` on the block means “the Published dataset.” A specific ID still has to be Published.
+
+## Native quote emails not arriving
+
+The Native Free Quote Form sends with WordPress `wp_mail()`. Yom SheeP does not run its own mail server.
+
+1. Confirm quotes are enabled and the provider is **Native email form** on the Published dataset.
+2. If the recipient box is empty, mail goes to the site `admin_email`. Check that address and the spam folder.
+3. If `wp_mail()` is not delivered on this host, install an SMTP plugin the site already trusts. Yom SheeP keeps using `wp_mail()`.
+4. The form allows 5 requests per IP every 10 minutes. A later request in that window is rejected until the window passes.
+
+## Contact Form 7 or Gravity Forms field not prefilling
+
+The catalog writes the selection to `sessionStorage` under `yom_sheep_quote_payload`, then the quote page copies it into the form field.
+
+Contact Form 7: the field name must be `yom-sheep-payload`, or the field class must be `yom-sheep-quote-data`. The older name `nyu-sfs-payload` still works.
+
+Gravity Forms: give the payload field the CSS class `yom-sheep-quote-data` for browser autofill. The server also recognizes input name `yom_sheep_quote_payload` and its older alias `nyu_sfs_quote_payload`, but GF's rendered numeric input names mean inputName alone may not enable autofill. Include the payload field's saved-value merge tag in notifications.
+
+Also check:
+
+- The quote page selected in **Configure** is the page that actually contains the form.
+- The browser did not block `sessionStorage`.
+- The dataset is **Published**. A Staged dataset is not quotable.
+
+The mailed body is still rebuilt on the server. Prefill only carries row numbers, quantities, and the dataset ID.
+
+## XLSX or ODS upload issues
+
+CSV, TSV, and TXT use the native importer. XLSX and ODS need the scoped PhpSpreadsheet vendor bundle from a built distribution and its PHP extensions, including `ext-zip` and `ext-xml`. Source-only checkouts lack this bundle. Follow the repository build instructions; a plain Composer install is not sufficient.
+
+Also stay inside the Free limits: 8 MiB per file, 15,000 data rows, and 100 columns. The first row must be the headers.
+
+The Quick start **Copy system info** button reports whether `ext-zip` and `ext-xml` are loaded, without including paths or account details.
+
+## Theme width or layout
+
+The catalog uses the theme content width by default. **Full bleed** is optional.
+
+- Dataset setting: **Configure → Display settings → Full bleed**.
+- Block setting: the **Full bleed** selector overrides that page only.
+- Layout is Card Grid or Sortable Table on the dataset. The block layout override can force Table or Grid for one page.
+
+A theme that removes the content container can still make a contained catalog look wide. Full bleed is the plugin control; the theme controls everything outside the catalog.
+
+## Getting support
+
+1. Open **Yom SheeP → Quick start** and click **Copy system info**. Paste that summary with your question. It lists the Yom SheeP version, WordPress version, PHP version, `ext-zip` and `ext-xml`, stored and Published counts, the quote provider, and the theme name. It does not include paths, secrets, or email addresses.
+2. Documentation: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
+3. Developer Preview reports: [public repository](https://github.com/yetonemore/yom-sheep). Do not include private spreadsheets, credentials, or customer details.

@@ -1,0 +1,126 @@
+/**
+ * Yom SheeP admin screens. Logical properties only on the inline axis.
+ */
+
+#wpbody-content {
+	padding-bottom: 65px !important;
+	float: none !important;
+	width: auto !important;
+	overflow: visible !important;
+}
+
+#wpbody-content > .wrap {
+	max-width: none !important;
+	margin: 0 !important;
+	width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+body.wp-admin .yom-sheep-admin-config-wrapper,
+body.wp-admin .yom-sheep-admin-config-wrapper .wrap,
+.yom-sheep-admin-config-wrapper,
+.yom-sheep-admin-config-wrapper .wrap {
+	max-width: 100% !important;
+	width: 100% !important;
+	margin: 0 !important;
+	padding-inline-start: 20px !important;
+	padding-inline-end: 40px !important;
+	box-sizing: border-box !important;
+}
+
+.yom-sheep-admin-config-wrapper .card {
+	max-width: 100% !important;
+	width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+.ys-admin-sidebar .ys-admin-facet-group h4 {
+	background: #f8f9fa !important;
+	border: 1px solid #ddd !important;
+}
+
+.ys-admin-quote-card {
+	padding: 15px 20px;
+	margin-bottom: 20px;
+	border-inline-start: 4px solid #0073aa;
+}
+
+.ys-admin-mapper-wrapper {
+	overflow-x: auto;
+	margin: 20px 0;
+}
+
+.ys-admin-mapper-table {
+	border-collapse: collapse;
+	min-width: 100%;
+}
+
+.ys-admin-mapper-table th,
+.ys-admin-mapper-table td {
+	border: 1px solid #ddd;
+	padding: 8px;
+	text-align: start;
+	vertical-align: top;
+	min-width: 180px;
+	max-width: 250px;
+}
+
+.ys-admin-mapper-table thead th {
+	background: #f1f3f5;
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+
+.ys-admin-mapper-table .control-cell {
+	background: #fff;
+	padding: 12px;
+}
+
+.ys-admin-mapper-table .control-cell label {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 12px;
+}
+
+.ys-admin-mapper-table .control-cell input[type="text"],
+.ys-admin-mapper-table .control-cell select {
+	width: 100%;
+	padding: 6px;
+	margin-top: 2px;
+}
+
+.ys-admin-mapper-table .header-name {
+	font-weight: 700;
+	color: #333;
+	padding: 8px 0;
+	border-top: 1px solid #eee;
+	margin-top: 8px;
+	font-size: 13px;
+}
+
+.ys-admin-mapper-table tbody td {
+	background: #fafafa;
+	font-size: 12px;
+	color: #555;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ys-admin-mapper-table tbody tr:nth-child(even) td {
+	background: #f5f5f5;
+}
+
+.ys-admin-settings-row {
+	display: flex;
+	gap: 30px;
+	align-items: center;
+	margin-bottom: 20px;
+}
+
+.ys-admin-settings-row label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}

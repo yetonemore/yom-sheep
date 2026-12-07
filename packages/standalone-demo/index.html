@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yom SheeP — Portable Catalog Engine · Standalone Demo</title>
+<link rel="stylesheet" href="../../plugin/yom-sheep/assets/css/yom-sheep.css">
+<style>
+	:root {
+		--page-bg: #f4f6f8;
+		--page-ink: #1c2733;
+		--page-muted: #52606d;
+		--page-teal: #0e7490;
+		--page-teal-deep: #155e75;
+		--page-blue: #2563eb;
+		--page-amber: #f59e0b;
+		--page-rose: #e11d48;
+		--page-night: #0b1622;
+		--page-line: #d9e0e7;
+		--nav-h: 60px;
+	}
+
+	* { box-sizing: border-box; }
+
+	html { scroll-behavior: smooth; }
+
+	body {
+		margin: 0;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		background: var(--page-bg);
+		color: var(--page-ink);
+		line-height: 1.55;
+		scrollbar-width: thin;
+		scrollbar-color: var(--page-teal) #e2e8ee;
+	}
+
+	body::-webkit-scrollbar { width: 10px; }
+	body::-webkit-scrollbar-track { background: #e2e8ee; }
+	body::-webkit-scrollbar-thumb { background: var(--page-teal); border-radius: 8px; }
+	body::-webkit-scrollbar-thumb:hover { background: var(--page-teal-deep); }
+
+	/* ---------- fixed nav ---------- */
+	.topnav {
+		position: fixed;
+		inset-block-start: 0;
+		inset-inline: 0;
+		height: var(--nav-h);
+		z-index: 40;
+		display: flex;
+		align-items: center;
+		gap: 18px;
+		padding: 0 clamp(14px, 4vw, 40px);
+		background: rgba(11, 22, 34, 0.92);
+		backdrop-filter: blur(8px);
+		border-bottom: 1px solid rgba(14, 116, 144, 0.4);
+	}
+
+	.topnav .brand {
+		font-weight: 800;
+		font-size: 1.05rem;
+		letter-spacing: -0.02em;
+		color: #fff;
+		text-decoration: none;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.topnav .brand .mark {
+		width: 26px;
+		height: 26px;
+		border-radius: 7px;
+		background: linear-gradient(135deg, var(--page-teal), var(--page-blue));
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 0.8rem;
+		color: #fff;
+		box-shadow: 0 0 14px rgba(37, 99, 235, 0.55);
+	}
+
+	.topnav nav { display: flex; gap: 4px; margin-inline-start: auto; }
+
+	.topnav nav a {
+		color: #b6c2cd;
+		text-decoration: none;
+		font-size: 0.88rem;
+		font-weight: 600;
+		padding: 6px 12px;
+		border-radius: 8px;
+		transition: color 140ms ease, background 140ms ease;
+	}
+
+	.topnav nav a:hover { color: #fff; background: rgba(14, 116, 144, 0.35); }
+	.topnav nav a.active { color: #fff; background: linear-gradient(120deg, var(--page-teal), var(--page-blue)); }
+
+	.topnav .tag {
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--page-amber);
+		border: 1px solid rgba(245, 158, 11, 0.5);
+		border-radius: 999px;
+		padding: 3px 10px;
+		white-space: nowrap;
+	}
+
+	/* ---------- hero ---------- */
+	.hero {
+		position: relative;
+		overflow: hidden;
+		background: var(--page-night);
+		color: #eef3f7;
+		padding: calc(var(--nav-h) + clamp(48px, 9vh, 96px)) clamp(14px, 4vw, 40px) clamp(56px, 9vh, 100px);
+	}
+
+	.hero::before {
+		content: "";
+		position: absolute;
+		inset: -40%;
+		background:
+			radial-gradient(38% 42% at 18% 28%, rgba(14, 116, 144, 0.55) 0%, transparent 70%),
+			radial-gradient(34% 38% at 82% 22%, rgba(37, 99, 235, 0.45) 0%, transparent 70%),
+			radial-gradient(30% 34% at 64% 82%, rgba(245, 158, 11, 0.28) 0%, transparent 70%),
+			radial-gradient(26% 30% at 30% 88%, rgba(225, 29, 72, 0.25) 0%, transparent 70%);
+		animation: hero-drift 26s ease-in-out infinite alternate;
+		pointer-events: none;
+	}
+
+	.hero::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+		pointer-events: none;
+	}
+
+	@keyframes hero-drift {
+		from { transform: translate3d(-2%, -1%, 0) rotate(-1deg); }
+		to { transform: translate3d(2%, 2%, 0) rotate(1deg); }
+	}
+
+	.hero-inner { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; }
+
+	.hero .eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: #7dd3fc;
+		border: 1px solid rgba(125, 211, 252, 0.35);
+		border-radius: 999px;
+		padding: 5px 14px;
+		margin-bottom: 20px;
+	}
+
+	.hero h1 {
+		margin: 0 0 14px;
+		font-size: clamp(2.1rem, 5.4vw, 3.6rem);
+		line-height: 1.08;
+		letter-spacing: -0.03em;
+		font-weight: 800;
+		max-width: 16ch;
+	}
+
+	.hero h1 .grad {
+		background: linear-gradient(100deg, #5eead4 0%, #60a5fa 55%, #fbbf24 110%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.hero p.lede {
+		margin: 0 0 24px;
+		max-width: 62ch;
+		color: #b6c2cd;
+		font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+	}
+
+	.hero .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+	.hero .chips span {
+		font-size: 0.78rem;
+		font-weight: 700;
+		padding: 5px 12px;
+		border-radius: 999px;
+		border: 1px solid rgba(255, 255, 255, 0.18);
+		background: rgba(255, 255, 255, 0.06);
+		color: #eef3f7;
+	}
+
+	/* ---------- sections ---------- */
+	main { max-width: 1080px; margin: 0 auto; padding: 0 clamp(14px, 4vw, 40px) 60px; }
+
+	section.block { padding-top: 52px; scroll-margin-top: calc(var(--nav-h) + 14px); }
+
+	.block-head { margin-bottom: 18px; }
+
+	.block-head .kicker {
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--page-teal);
+		margin: 0 0 4px;
+	}
+
+	.block-head h2 {
+		margin: 0 0 6px;
+		font-size: clamp(1.4rem, 3vw, 1.9rem);
+		letter-spacing: -0.02em;
+	}
+
+	.block-head p { margin: 0; color: var(--page-muted); max-width: 74ch; }
+
+	.block-head code, .hint code {
+		background: #e8f1f4;
+		border: 1px solid var(--page-line);
+		border-radius: 5px;
+		padding: 1px 6px;
+		font-size: 0.85em;
+		color: var(--page-teal-deep);
+	}
+
+	.reveal { opacity: 0; transform: translateY(18px); transition: opacity 500ms ease, transform 500ms ease; }
+	.reveal.in { opacity: 1; transform: none; }
+
+	yom-sheep { display: block; }
+
+	.ys-element-error {
+		background: #fff1f2;
+		border: 1px solid #be123c;
+		color: #9f1239;
+		border-radius: 10px;
+		padding: 14px 16px;
+		font-weight: 600;
+	}
+
+	/* ---------- feature strip ---------- */
+	.features {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+		gap: 14px;
+		margin-top: 44px;
+	}
+
+	.features article {
+		background: #fff;
+		border: 1px solid var(--page-line);
+		border-top: 3px solid var(--page-teal);
+		border-radius: 12px;
+		padding: 18px;
+	}
+
+	.features article:nth-child(2) { border-top-color: var(--page-blue); }
+	.features article:nth-child(3) { border-top-color: var(--page-amber); }
+
+	.features h3 { margin: 0 0 6px; font-size: 1rem; }
+	.features p { margin: 0; color: var(--page-muted); font-size: 0.9rem; }
+
+	/* ---------- event log ---------- */
+	.log-panel {
+		background: var(--page-night);
+		border: 1px solid rgba(14, 116, 144, 0.45);
+		border-radius: 14px;
+		overflow: hidden;
+		box-shadow: 0 18px 48px -24px rgba(11, 22, 34, 0.6);
+	}
+
+	.log-bar {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		flex-wrap: wrap;
+		padding: 12px 16px;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		background: rgba(255, 255, 255, 0.04);
+	}
+
+	.log-bar .dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: #34d399;
+		box-shadow: 0 0 10px #34d399;
+		animation: pulse 2.2s ease-in-out infinite;
+	}
+
+	@keyframes pulse { 50% { opacity: 0.45; } }
+
+	.log-bar h3 { margin: 0; color: #eef3f7; font-size: 0.95rem; flex: 1; }
+
+	.log-bar button {
+		font: inherit;
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: #b6c2cd;
+		background: transparent;
+		border: 1px solid rgba(255, 255, 255, 0.22);
+		border-radius: 8px;
+		padding: 5px 12px;
+		cursor: pointer;
+		transition: color 140ms ease, border-color 140ms ease;
+	}
+
+	.log-bar button:hover { color: #fff; border-color: var(--page-amber); }
+
+	.log-body {
+		margin: 0;
+		padding: 16px;
+		max-height: 420px;
+		overflow: auto;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 0.8rem;
+		line-height: 1.6;
+		color: #a5f3fc;
+		white-space: pre-wrap;
+		word-break: break-word;
+		scrollbar-width: thin;
+		scrollbar-color: var(--page-teal) #12202e;
+	}
+
+	.log-body::-webkit-scrollbar { width: 8px; height: 8px; }
+	.log-body::-webkit-scrollbar-track { background: #12202e; }
+	.log-body::-webkit-scrollbar-thumb { background: var(--page-teal); border-radius: 8px; }
+	.log-body::-webkit-scrollbar-thumb:hover { background: #22d3ee; }
+
+	.log-empty { color: #64748b; font-style: italic; }
+
+	.hint { margin-top: 12px; color: var(--page-muted); font-size: 0.88rem; }
+
+	footer {
+		border-top: 1px solid var(--page-line);
+		padding: 26px clamp(14px, 4vw, 40px);
+		text-align: center;
+		color: var(--page-muted);
+		font-size: 0.85rem;
+	}
+
+	@media (max-width: 640px) {
+		.topnav { gap: 10px; }
+		.topnav .tag { display: none; }
+		.topnav nav a { padding: 6px 8px; font-size: 0.8rem; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html { scroll-behavior: auto; }
+		.hero::before { animation: none; }
+		.log-bar .dot { animation: none; }
+		.reveal { opacity: 1; transform: none; transition: none; }
+	}
+</style>
+</head>
+<body>
+
+<header class="topnav">
+	<a class="brand" href="#top"><span class="mark" aria-hidden="true">▦</span> Yom&nbsp;SheeP</a>
+	<span class="tag">Developer Preview · Free 1.0</span>
+	<nav aria-label="Demo sections">
+		<a href="#grid" data-nav>Grid catalog</a>
+		<a href="#table" data-nav>Table catalog</a>
+		<a href="#events" data-nav>Quote events</a>
+	</nav>
+</header>
+
+<div class="hero" id="top">
+	<div class="hero-inner">
+		<span class="eyebrow">Portable vanilla-JS catalog engine</span>
+		<h1>One engine. <span class="grad">Any page.</span> No WordPress required.</h1>
+		<p class="lede">
+			Two fully independent <code>&lt;yom-sheep&gt;</code> catalogs share this page — separate state,
+			separate quote carts, separate IDs. Filter, sort, search, add items to a quote, then watch the
+			versioned <code>yomsheep:quote</code> event land in the live payload log below.
+			This static preview does not send email or verify quotes on a server.
+		</p>
+		<div class="chips">
+			<span>ES2020 · no build step</span>
+			<span>Keyboard-friendly controls</span>
+			<span>Independent catalog state</span>
+			<span>Synthetic sample data</span>
+			<span>Text-safe headers</span>
+		</div>
+	</div>
+</div>
+
+<main>
+	<section class="block reveal" id="grid">
+		<div class="block-head">
+			<p class="kicker">Catalog 01 · Card grid</p>
+			<h2>Alpine Fasteners &amp; Fittings</h2>
+			<p>
+				Spreadsheet headers include <code>Size [cm]</code> and the URL-escaped <code>A%20B</code> —
+				both survive filtering, sorting and the quote payload as exact raw keys.
+			</p>
+		</div>
+		<yom-sheep data-label="Alpine Fasteners (Grid)">
+			<script type="application/json">
+			{
+				"schemaVersion": 1,
+				"datasetId": 101,
+				"headers": ["Image", "Product", "Material", "Size [cm]", "A%20B", "Category", "Stock", "Price (CHF)"],
+				"rows": [
+					{ "Image": "img/bolt.svg", "Product": "Hex Bolt DIN 933", "Material": "Steel 8.8 zinc", "Size [cm]": "M12 × 60", "A%20B": "AF-0933-12", "Category": "Fasteners", "Stock": "In stock", "Price (CHF)": 1.9 },
+					{ "Image": "img/bolt.svg", "Product": "Hex Bolt DIN 933", "Material": "Stainless A2", "Size [cm]": "M10 × 50", "A%20B": "AF-0933-10", "Category": "Fasteners", "Stock": "In stock", "Price (CHF)": 2.4 },
+					{ "Image": "img/wrench.svg", "Product": "Combination Wrench", "Material": "Chrome vanadium", "Size [cm]": "19 mm", "A%20B": "AF-CW-19", "Category": "Tools", "Stock": "Low", "Price (CHF)": 14.5 },
+					{ "Image": "img/wrench.svg", "Product": "Adjustable Wrench", "Material": "Chrome vanadium", "Size [cm]": "250 mm", "A%20B": "AF-AW-250", "Category": "Tools", "Stock": "In stock", "Price (CHF)": 22.0 },
+					{ "Image": "img/carabiner.svg", "Product": "Screwgate Carabiner", "Material": "Alu 7075", "Size [cm]": "110 × 60", "A%20B": "AF-CB-24", "Category": "Rigging", "Stock": "In stock", "Price (CHF)": 18.9 },
+					{ "Image": "img/carabiner.svg", "Product": "Quicklink Maillon", "Material": "Steel zinc", "Size [cm]": "8 mm", "A%20B": "AF-QL-8", "Category": "Rigging", "Stock": "Backorder", "Price (CHF)": 6.5 },
+					{ "Image": "img/bolt.svg", "Product": "Anchor Bolt M16", "Material": "Steel 8.8 zinc", "Size [cm]": "M16 × 120", "A%20B": "AF-AB-16", "Category": "Fasteners", "Stock": "Low", "Price (CHF)": 4.8 },
+					{ "Image": "img/wrench.svg", "Product": "Torque Key 1/2\"", "Material": "Chrome vanadium", "Size [cm]": "60 Nm", "A%20B": "AF-TQ-60", "Category": "Tools", "Stock": "In stock", "Price (CHF)": 89.0 },
+					{ "Image": "img/carabiner.svg", "Product": "Pulley Block 50 kN", "Material": "Alu 7075", "Size [cm]": "120 × 70", "A%20B": "AF-PB-50", "Category": "Rigging", "Stock": "Low", "Price (CHF)": 64.0 },
+					{ "Image": "img/bolt.svg", "Product": "Threaded Rod DIN 975", "Material": "Stainless A4", "Size [cm]": "M8 × 1000", "A%20B": "AF-TR-8", "Category": "Fasteners", "Stock": "In stock", "Price (CHF)": 9.9 },
+					{ "Image": "img/wrench.svg", "Product": "Hex Key Set", "Material": "Chrome vanadium", "Size [cm]": "1.5–10 mm", "A%20B": "AF-HK-9", "Category": "Tools", "Stock": "Backorder", "Price (CHF)": 17.5 },
+					{ "Image": "img/carabiner.svg", "Product": "Turnbuckle M10", "Material": "Stainless A4", "Size [cm]": "M10 × 150", "A%20B": "AF-TB-10", "Category": "Rigging", "Stock": "In stock", "Price (CHF)": 12.3 }
+				],
+				"map": {
+					"Image": { "label": "Image", "type": "image", "role": "image", "is_filter": false, "visible": true, "include_in_quote": false },
+					"Product": { "label": "Product", "type": "text", "role": "title", "is_filter": false, "visible": true, "include_in_quote": true },
+					"Material": { "label": "Material", "type": "text", "role": "detail", "is_filter": true, "visible": true, "include_in_quote": true },
+					"Size [cm]": { "label": "Size [cm]", "type": "text", "role": "detail", "is_filter": false, "visible": true, "include_in_quote": true },
+					"A%20B": { "label": "A%20B", "type": "text", "role": "detail", "is_filter": false, "visible": true, "include_in_quote": true },
+					"Category": { "label": "Category", "type": "text", "role": "facet", "is_filter": true, "visible": true, "include_in_quote": false },
+					"Stock": { "label": "Stock", "type": "text", "role": "facet", "is_filter": true, "visible": true, "include_in_quote": false },
+					"Price (CHF)": { "label": "Price (CHF)", "type": "number", "role": "meta", "is_filter": false, "visible": true, "include_in_quote": false }
+				},
+				"settings": { "layout": "grid", "per_page": 8, "full_bleed": false },
+				"quote": { "enable": true, "provider": "native", "max_items": 50 },
+				"i18n": { "catalog_title": "Alpine Fasteners — Grid", "search_placeholder": "Search bolts, wrenches, rigging…" }
+			}
+			</script>
+		</yom-sheep>
+	</section>
+
+	<section class="block reveal" id="table">
+		<div class="block-head">
+			<p class="kicker">Catalog 02 · Sortable table</p>
+			<h2>Lab Glassware &amp; Consumables</h2>
+			<p>
+				Hostile spreadsheet headers <code>&lt;b&gt;</code> and <code>__proto__</code> are treated as
+				plain data — null-prototype dictionaries, <code>textContent</code> rendering, no prototype
+				pollution, no HTML injection. Click column headers to sort; use the ⏷ header filters.
+			</p>
+		</div>
+		<yom-sheep data-label="Lab Glassware (Table)">
+			<script type="application/json">
+			{
+				"schemaVersion": 1,
+				"datasetId": 202,
+				"headers": ["SKU", "Item", "<b>", "__proto__", "Volume (ml)", "Price (CHF)", "Stock", "Datasheet"],
+				"rows": [
+					{ "SKU": "LG-250-E", "Item": "Erlenmeyer Flask", "<b>": "BoroLab", "__proto__": "LOT-24A", "Volume (ml)": 250, "Price (CHF)": 8.9, "Stock": "In stock", "Datasheet": "https://example.com/datasheets/lg-250-e" },
+					{ "SKU": "LG-500-B", "Item": "Griffin Beaker", "<b>": "BoroLab", "__proto__": "LOT-24B", "Volume (ml)": 500, "Price (CHF)": 11.2, "Stock": "In stock", "Datasheet": "https://example.com/datasheets/lg-500-b" },
+					{ "SKU": "LG-100-B", "Item": "Griffin Beaker", "<b>": "PyroSim", "__proto__": "LOT-23C", "Volume (ml)": 100, "Price (CHF)": 5.4, "Stock": "Low", "Datasheet": "https://example.com/datasheets/lg-100-b" },
+					{ "SKU": "LG-16-T", "Item": "Test Tube Set (6)", "<b>": "PyroSim", "__proto__": "LOT-24D", "Volume (ml)": 20, "Price (CHF)": 14.0, "Stock": "In stock", "Datasheet": "https://example.com/datasheets/lg-16-t" },
+					{ "SKU": "LG-1000-F", "Item": "Volumetric Flask", "<b>": "BoroLab", "__proto__": "LOT-22A", "Volume (ml)": 1000, "Price (CHF)": 24.5, "Stock": "Backorder", "Datasheet": "https://example.com/datasheets/lg-1000-f" },
+					{ "SKU": "LG-50-C", "Item": "Graduated Cylinder", "<b>": "MerckLine", "__proto__": "LOT-24E", "Volume (ml)": 50, "Price (CHF)": 9.8, "Stock": "In stock", "Datasheet": "https://example.com/datasheets/lg-50-c" },
+					{ "SKU": "LG-250-C", "Item": "Graduated Cylinder", "<b>": "MerckLine", "__proto__": "LOT-23F", "Volume (ml)": 250, "Price (CHF)": 16.4, "Stock": "Low", "Datasheet": "https://example.com/datasheets/lg-250-c" },
+					{ "SKU": "LG-2000-B", "Item": "Griffin Beaker", "<b>": "BoroLab", "__proto__": "LOT-24G", "Volume (ml)": 2000, "Price (CHF)": 27.9, "Stock": "In stock", "Datasheet": "https://example.com/datasheets/lg-2000-b" },
+					{ "SKU": "LG-10-P", "Item": "Pasteur Pipette (100)", "<b>": "PyroSim", "__proto__": "LOT-24H", "Volume (ml)": 3, "Price (CHF)": 12.6, "Stock": "In stock", "Datasheet": "https://example.com/datasheets/lg-10-p" },
+					{ "SKU": "LG-500-E", "Item": "Erlenmeyer Flask", "<b>": "MerckLine", "__proto__": "LOT-23I", "Volume (ml)": 500, "Price (CHF)": 13.7, "Stock": "Backorder", "Datasheet": "https://example.com/datasheets/lg-500-e" },
+					{ "SKU": "LG-25-V", "Item": "Volumetric Flask", "<b>": "BoroLab", "__proto__": "LOT-24J", "Volume (ml)": 25, "Price (CHF)": 7.2, "Stock": "In stock", "Datasheet": "https://example.com/datasheets/lg-25-v" },
+					{ "SKU": "LG-1000-C", "Item": "Graduated Cylinder", "<b>": "MerckLine", "__proto__": "LOT-22B", "Volume (ml)": 1000, "Price (CHF)": 29.5, "Stock": "Low", "Datasheet": "https://example.com/datasheets/lg-1000-c" }
+				],
+				"map": {
+					"SKU": { "label": "SKU", "type": "text", "role": "meta", "is_filter": false, "visible": true, "include_in_quote": true },
+					"Item": { "label": "Item", "type": "text", "role": "title", "is_filter": false, "visible": true, "include_in_quote": true },
+					"<b>": { "label": "Brand", "type": "text", "role": "facet", "is_filter": true, "visible": true, "include_in_quote": true },
+					"__proto__": { "label": "Lot code", "type": "text", "role": "detail", "is_filter": false, "visible": true, "include_in_quote": true },
+					"Volume (ml)": { "label": "Volume (ml)", "type": "number", "role": "detail", "is_filter": false, "visible": true, "include_in_quote": true },
+					"Price (CHF)": { "label": "Price (CHF)", "type": "number", "role": "meta", "is_filter": false, "visible": true, "include_in_quote": false },
+					"Stock": { "label": "Stock", "type": "text", "role": "facet", "is_filter": true, "visible": true, "include_in_quote": false },
+					"Datasheet": { "label": "Datasheet", "type": "url", "role": "meta", "is_filter": false, "visible": true, "include_in_quote": false }
+				},
+				"settings": { "layout": "table", "per_page": 8, "full_bleed": false },
+				"quote": { "enable": true, "provider": "native", "max_items": 50 },
+				"i18n": { "catalog_title": "Lab Glassware — Table", "search_placeholder": "Search SKU, item, brand, lot…" }
+			}
+			</script>
+		</yom-sheep>
+	</section>
+
+	<section class="block reveal" id="events">
+		<div class="block-head">
+			<p class="kicker">Host-page handoff</p>
+			<h2>Live <code>yomsheep:quote</code> payload log</h2>
+			<p>
+				Add items in either catalog, open <strong>View quote</strong>, then press
+				<strong>Request&nbsp;Quote</strong>. The core emits a bubbling <code>CustomEvent</code> with the
+				canonical v1 payload; this page listens on <code>document</code> and prints it verbatim.
+				In WordPress the thin adapter intercepts the same event to open the quote modal or hand off to CF7/GF.
+			</p>
+		</div>
+		<div class="log-panel">
+			<div class="log-bar">
+				<span class="dot" aria-hidden="true"></span>
+				<h3 id="log-title">Event listener · document.addEventListener('yomsheep:quote')</h3>
+				<button type="button" id="copy-latest">Copy latest payload</button>
+				<button type="button" id="clear-log">Clear log</button>
+			</div>
+			<pre class="log-body" id="log" aria-live="polite" aria-labelledby="log-title"><span class="log-empty">Waiting for a quote event… add items to a cart and press “Request Quote”.</span></pre>
+		</div>
+		<p class="hint">
+			Tip: <strong>Print Quote</strong> in the drawer renders a clean print view whose columns
+			(Item&nbsp;N, label:&nbsp;value, Quantity, Total&nbsp;Items) mirror <code>Quote_Rebuilder::mail_text()</code> exactly.
+		</p>
+
+		<div class="features">
+			<article>
+				<h3>Zero runtime dependencies</h3>
+				<p>No jQuery, no framework, no build step. One ES2020 file runs in WordPress, Elementor, or a static HTML page like this one.</p>
+			</article>
+			<article>
+				<h3>Strict instance isolation</h3>
+				<p>No window state, no sessionStorage in the core, per-instance ID prefixes and scoped queries — the two catalogs above never collide.</p>
+			</article>
+			<article>
+				<h3>Hardened by construction</h3>
+				<p>textContent-only rendering, scheme-allowlisted URLs, null-prototype header dicts. Try searching for <code>&lt;b&gt;</code> — it is data, not markup.</p>
+			</article>
+		</div>
+	</section>
+</main>
+
+<footer>
+	Yom SheeP · Developer Preview (Free 1.0) — core <span id="ver"></span> · local sample assets; no email backend. Datasheet links are placeholders.
+</footer>
+
+<script src="../../plugin/yom-sheep/assets/js/yom-sheep-core.js"></script>
+<script src="yom-sheep-element.js"></script>
+<script>
+(function () {
+	'use strict';
+
+	document.getElementById('ver').textContent = 'v' + (window.YomSheep ? window.YomSheep.VERSION : '?');
+
+	var log = document.getElementById('log');
+	var latest = null;
+	var count = 0;
+
+	document.addEventListener('yomsheep:quote', function (ev) {
+		var detail = ev.detail;
+		latest = JSON.stringify(detail, null, 2);
+		count += 1;
+		var source = ev.target && ev.target.closest ? ev.target.closest('yom-sheep') : null;
+		var label = source ? source.getAttribute('data-label') : 'catalog';
+		var stamp = new Date().toLocaleTimeString();
+		var header = '── event #' + count + ' · ' + stamp + ' · from ' + label + ' ──\n';
+		if (count === 1) log.replaceChildren();
+		log.appendChild(document.createTextNode(header + latest + '\n\n'));
+		log.scrollTop = log.scrollHeight;
+	});
+
+	document.getElementById('clear-log').addEventListener('click', function () {
+		count = 0;
+		latest = null;
+		var empty = document.createElement('span');
+		empty.className = 'log-empty';
+		empty.textContent = 'Log cleared. Waiting for a quote event…';
+		log.replaceChildren(empty);
+	});
+
+	document.getElementById('copy-latest').addEventListener('click', function () {
+		var btn = this;
+		if (!latest) { btn.textContent = 'Nothing to copy yet'; setTimeout(function () { btn.textContent = 'Copy latest payload'; }, 1600); return; }
+		var done = function () { btn.textContent = 'Copied ✓'; setTimeout(function () { btn.textContent = 'Copy latest payload'; }, 1600); };
+		if (navigator.clipboard && navigator.clipboard.writeText) {
+			navigator.clipboard.writeText(latest).then(done, function () { btn.textContent = 'Copy failed'; });
+		} else {
+			var ta = document.createElement('textarea');
+			ta.value = latest;
+			document.body.appendChild(ta);
+			ta.select();
+			try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Copy failed'; }
+			ta.remove();
+		}
+	});
+
+	/* staged reveals + active nav */
+	var revealObserver = new IntersectionObserver(function (entries) {
+		entries.forEach(function (entry) {
+			if (entry.isIntersecting) { entry.target.classList.add('in'); revealObserver.unobserve(entry.target); }
+		});
+	}, { threshold: 0.08 });
+	document.querySelectorAll('.reveal').forEach(function (node) { revealObserver.observe(node); });
+
+	var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+	var sectionObserver = new IntersectionObserver(function (entries) {
+		entries.forEach(function (entry) {
+			if (!entry.isIntersecting) return;
+			navLinks.forEach(function (link) {
+				link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+			});
+		});
+	}, { rootMargin: '-40% 0px -55% 0px' });
+	['grid', 'table', 'events'].forEach(function (id) {
+		var node = document.getElementById(id);
+		if (node) sectionObserver.observe(node);
+	});
+})();
+</script>
+</body>
+</html>
