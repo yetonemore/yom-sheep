@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Install](QUICK-INSTALL.md) · [Security](../SECURITY.md)
 
-Yom SheeP collects a selection, not a checkout/payment order. The WordPress plugin rebuilds the quote's catalog fields on the server before sending them through native email, Contact Form 7 (CF7), or Gravity Forms (GF). A browser preview or printed quote is not an authenticated offer.
+YOM SheeP collects a selection, not a checkout/payment order. The WordPress plugin rebuilds the quote's catalog fields on the server before sending them through native email, Contact Form 7 (CF7), or Gravity Forms (GF). A browser preview or printed quote is not an authenticated offer.
 
 ## Shared setup
 
@@ -61,7 +61,7 @@ Install/activate GF separately; its license is not included. Create a form with 
 1. Give the payload field the **Custom CSS Class** `yom-sheep-quote-data` (field settings location varies by GF version). The class can be on GF's field wrapper; the browser bridge looks inside it for an input/textarea.
 2. If using dynamic population, set the parameter/input name to `yom_sheep_quote_payload`. **Keep the CSS class as well:** GF normally renders numeric input names, and a server-recognized inputName alone is not sufficient evidence of browser autofill.
 3. Embed the form on a same-origin published page.
-4. In Yom SheeP, choose **Gravity Forms**, select the **Quote page**, keep the matching target class, and save.
+4. In YOM SheeP, choose **Gravity Forms**, select the **Quote page**, keep the matching target class, and save.
 5. Include the payload field's merge tag in the GF notification body. Use GF's merge-tag picker rather than guessing a field ID. Configure the notification recipient in GF.
 6. Perform a catalog-to-form submission. Inspect the saved entry value and received notification to confirm they contain the rebuilt body rather than JSON or browser-edited catalog text.
 
@@ -89,7 +89,7 @@ The canonical browser selection is:
 
 `row` is a zero-based index into the stored dataset, not a row number in the currently filtered/sorted table. The server:
 
-- Requires a Published Yom SheeP dataset with quote requests enabled; native AJAX also requires the native provider.
+- Requires a Published YOM SheeP dataset with quote requests enabled; native AJAX also requires the native provider.
 - Parses the versioned payload and validates row indexes and quantities, ignores duplicate rows, bounds scanned entries, and enforces the item cap.
 - Rebuilds labels and selected cell values from the stored column map and dataset. Client-supplied item names, prices, or arbitrary quote bodies are not authoritative.
 - Adds explicitly labeled, sanitized visitor notes and contact information; those remain visitor-supplied statements, not verified catalog facts.

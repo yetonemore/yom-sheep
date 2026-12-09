@@ -7,7 +7,7 @@
 	var ServerSideRender = ssrModule.ServerSideRender || ssrModule.default || ssrModule;
 
 	wp.blocks.registerBlockType('yom-sheep/catalog', {
-		title: wp.i18n.__( 'Yom SheeP Catalog', 'yom-sheep' ),
+		title: wp.i18n.__( 'YOM SheeP Catalog', 'yom-sheep' ),
 		icon: 'filter',
 		category: 'widgets',
 		attributes: {
@@ -25,7 +25,7 @@
 					null,
 					el(
 						wp.components.PanelBody,
-						{ title: wp.i18n.__( 'Yom SheeP', 'yom-sheep' ), initialOpen: true },
+						{ title: wp.i18n.__( 'YOM SheeP', 'yom-sheep' ), initialOpen: true },
 						el(wp.components.TextControl, {
 							label: wp.i18n.__( 'Dataset ID', 'yom-sheep' ),
 							help: wp.i18n.__( '0 uses the published dataset.', 'yom-sheep' ),
@@ -65,7 +65,7 @@
 				),
 				typeof ServerSideRender === 'function'
 					? el(ServerSideRender, { block: 'yom-sheep/catalog', attributes: attributes })
-					: el('p', null, wp.i18n.__( 'Yom SheeP Catalog', 'yom-sheep' ))
+					: el('p', null, wp.i18n.__( 'YOM SheeP Catalog', 'yom-sheep' ))
 			);
 		},
 		save: function () {

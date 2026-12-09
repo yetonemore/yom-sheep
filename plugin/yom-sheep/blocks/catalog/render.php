@@ -1,6 +1,6 @@
 <?php
 /**
- * Server render for the Yom SheeP Catalog block.
+ * Server render for the YOM SheeP Catalog block.
  *
  * @package YomSheep
  */

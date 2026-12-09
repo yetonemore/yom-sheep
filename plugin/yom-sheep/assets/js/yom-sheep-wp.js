@@ -1,5 +1,5 @@
 /**
- * Yom SheeP — thin WordPress adapter (Slice S3).
+ * YOM SheeP — thin WordPress adapter (Slice S3).
  * Zero jQuery. Depends only on window.YomSheep (yom-sheep-core.js).
  *
  * - Boots window.YomSheepBoot queue into [data-yom-sheep-instance] roots.

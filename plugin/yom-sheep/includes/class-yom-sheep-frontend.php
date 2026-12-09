@@ -116,7 +116,7 @@ class Frontend {
 		$access    = Core::catalog_visibility( $post_id, $can );
 		if ( 'render' !== $access ) {
 			if ( 'admin-notice' === $access ) {
-				return '<p class="yom-sheep-admin-notice">' . esc_html__( 'This Yom SheeP catalog is not published.', 'yom-sheep' ) . '</p>';
+				return '<p class="yom-sheep-admin-notice">' . esc_html__( 'This YOM SheeP catalog is not published.', 'yom-sheep' ) . '</p>';
 			}
 			return '';
 		}

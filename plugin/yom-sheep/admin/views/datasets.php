@@ -68,7 +68,7 @@ if ( ! function_exists( 'yom_sheep_render_datasets_tab' ) ) {
 	<?php else : ?>
 		<div class="yom-sheep-dataset-scroll" role="region" tabindex="0" aria-labelledby="yom-sheep-dataset-caption">
 			<table class="widefat striped">
-				<caption id="yom-sheep-dataset-caption"><?php echo esc_html__( 'Stored Yom SheeP datasets', 'yom-sheep' ); ?></caption>
+				<caption id="yom-sheep-dataset-caption"><?php echo esc_html__( 'Stored YOM SheeP datasets', 'yom-sheep' ); ?></caption>
 				<thead>
 					<tr>
 						<th scope="col"><?php echo esc_html__( 'Dataset', 'yom-sheep' ); ?></th>

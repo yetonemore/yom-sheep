@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Yom SheeP
+ * Plugin Name: YOM SheeP
  * Plugin URI: https://yetonemore.com/yom-sheep/
  * Description: Turn CSV, TSV, XLSX, or ODS spreadsheets into fast, accessible, filterable catalogs with server-verified quote requests.
  * Version: 1.0.0

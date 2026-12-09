@@ -1,5 +1,5 @@
 /**
- * Yom SheeP — scoped, theme-safe CSS (Slice S3).
+ * YOM SheeP — scoped, theme-safe CSS (Slice S3).
  *
  * Single root scope .yom-sheep, low-specificity :where() selectors, component
  * custom properties (never :root), contained layout by default. The opt-in

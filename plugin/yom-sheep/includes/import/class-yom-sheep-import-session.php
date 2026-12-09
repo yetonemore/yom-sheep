@@ -125,7 +125,7 @@ class Import_Session {
 				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Deny web access in the import temp dir before any request is served. WP_Filesystem is not available on this admin-post path.
 				file_put_contents(
 					$htaccess,
-					"# Yom SheeP / SFS import temp\nOptions -Indexes\n<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Deny from all\n</IfModule>\n"
+					"# YOM SheeP / SFS import temp\nOptions -Indexes\n<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Deny from all\n</IfModule>\n"
 				);
 			}
 			$index = $dir . 'index.php';

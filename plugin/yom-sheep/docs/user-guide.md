@@ -1,6 +1,6 @@
-# Yom SheeP user guide
+# YOM SheeP user guide
 
-**Developer Preview · Free 1.0** (plugin 1.0.0). Yom SheeP turns a spreadsheet into a searchable, filterable catalog with keyboard controls. The WordPress quote paths rebuild catalog fields from stored rows before mailing them. Evaluate on a staging site; preview status does not imply a WordPress.org listing. YOM names and logos are brand marks of Nikita Yu.
+**Developer Preview · Free 1.0** (plugin 1.0.0). YOM SheeP turns a spreadsheet into a searchable, filterable catalog with keyboard controls. The WordPress quote paths rebuild catalog fields from stored rows before mailing them. Evaluate on a staging site; preview status does not imply a WordPress.org listing. YOM names and logos are brand marks of Nikita Yu.
 
 Product page: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
 
@@ -51,7 +51,7 @@ Visitors only see a **Published** dataset.
 
 ### Gutenberg block
 
-Insert the **Yom SheeP Catalog** block.
+Insert the **YOM SheeP Catalog** block.
 
 | Attribute | Behavior |
 | --- | --- |
@@ -94,4 +94,4 @@ The same `sessionStorage` handoff fills the first matching field. The server als
 
 - Documentation: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
 - Developer Preview reports: [public repository](https://github.com/yetonemore/yom-sheep). Share only synthetic data and redacted diagnostics.
-- In wp-admin, open **Yom SheeP → Quick start** and use **Copy system info**. The copied text is the plugin version, WordPress version, PHP version, whether `ext-zip` and `ext-xml` are loaded, stored and Published dataset counts, the active quote provider, and the theme name. It does not include paths, secrets, or email addresses.
+- In wp-admin, open **YOM SheeP → Quick start** and use **Copy system info**. The copied text is the plugin version, WordPress version, PHP version, whether `ext-zip` and `ext-xml` are loaded, stored and Published dataset counts, the active quote provider, and the theme name. It does not include paths, secrets, or email addresses.

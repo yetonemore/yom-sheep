@@ -1,6 +1,6 @@
 <?php
 /**
- * Remove Yom SheeP storage on uninstall.
+ * Remove YOM SheeP storage on uninstall.
  *
  * Deletes plugin options, legacy nyu_sfs options, dataset posts and their meta,
  * and the import temp directory. Does not delete pages created by the site owner

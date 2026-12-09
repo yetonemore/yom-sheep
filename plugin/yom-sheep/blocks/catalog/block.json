@@ -1,7 +1,7 @@
 {
 	"apiVersion": 3,
 	"name": "yom-sheep/catalog",
-	"title": "Yom SheeP Catalog",
+	"title": "YOM SheeP Catalog",
 	"category": "widgets",
 	"icon": "filter",
 	"textdomain": "yom-sheep",

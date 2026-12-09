@@ -1,6 +1,6 @@
 <?php
 /**
- * PHP-Scoper config for the Yom SheeP release ZIP.
+ * PHP-Scoper config for the YOM SheeP release ZIP.
  *
  * This file lives in the repository bin/ directory and is not part of the
  * plugin tree, so the ZIP builder never ships it.

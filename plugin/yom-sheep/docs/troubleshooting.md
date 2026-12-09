@@ -1,6 +1,6 @@
-# Yom SheeP troubleshooting
+# YOM SheeP troubleshooting
 
-These checks are for Yom SheeP **Developer Preview · Free 1.0** (plugin 1.0.0). Product page: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
+These checks are for YOM SheeP **Developer Preview · Free 1.0** (plugin 1.0.0). Product page: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
 
 The WordPress UI, PHP syntax, and distribution build were not runtime-verified in this export review. Workbook import still needs the scoped vendor bundle and its PHP extensions.
 
@@ -8,17 +8,17 @@ The WordPress UI, PHP syntax, and distribution build were not runtime-verified i
 
 Visitors only see a dataset whose status is **Published**. A **Staged** dataset is not published to visitors, including when the shortcode or block names its ID.
 
-1. Open **Yom SheeP → Datasets** and confirm the status is **Published**, not **Staged**.
-2. Confirm the page uses `[yom_sheep]`, `[yom_sheep id="123"]`, or the **Yom SheeP Catalog** block.
+1. Open **YOM SheeP → Datasets** and confirm the status is **Published**, not **Staged**.
+2. Confirm the page uses `[yom_sheep]`, `[yom_sheep id="123"]`, or the **YOM SheeP Catalog** block.
 3. Dataset ID `0` on the block means “the Published dataset.” A specific ID still has to be Published.
 
 ## Native quote emails not arriving
 
-The Native email form sends with WordPress `wp_mail()`. Yom SheeP does not run its own mail server.
+The Native email form sends with WordPress `wp_mail()`. YOM SheeP does not run its own mail server.
 
 1. Confirm quotes are enabled and the provider is **Native email form** on the Published dataset.
 2. If the recipient box is empty, mail goes to the site `admin_email`. Check that address and the spam folder.
-3. If `wp_mail()` is not delivered on this host, install an SMTP plugin the site already trusts. Yom SheeP keeps using `wp_mail()`.
+3. If `wp_mail()` is not delivered on this host, install an SMTP plugin the site already trusts. YOM SheeP keeps using `wp_mail()`.
 4. The form allows 5 requests per IP every 10 minutes. A later request in that window is rejected until the window passes.
 
 ## Contact Form 7 or Gravity Forms field not prefilling
@@ -57,6 +57,6 @@ A theme that removes the content container can still make a contained catalog lo
 
 ## Getting support
 
-1. Open **Yom SheeP → Quick start** and click **Copy system info**. Paste that summary with your question. It lists the Yom SheeP version, WordPress version, PHP version, `ext-zip` and `ext-xml`, stored and Published counts, the quote provider, and the theme name. It does not include paths, secrets, or email addresses.
+1. Open **YOM SheeP → Quick start** and click **Copy system info**. Paste that summary with your question. It lists the YOM SheeP version, WordPress version, PHP version, `ext-zip` and `ext-xml`, stored and Published counts, the quote provider, and the theme name. It does not include paths, secrets, or email addresses.
 2. Documentation: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
 3. Developer Preview reports: [public repository](https://github.com/yetonemore/yom-sheep). Do not include private spreadsheets, credentials, or customer details.

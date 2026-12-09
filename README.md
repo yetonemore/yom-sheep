@@ -1,8 +1,8 @@
-# Yom SheeP
+# YOM SheeP
 
 > **Developer Preview · Free 1.0** — plugin version **1.0.0**. Evaluate on a staging site with non-sensitive data and backups. This preview is not a production-readiness guarantee or confirmation of WordPress.org availability.
 
-Yom SheeP (Sheet Filter Sorter) turns **CSV, TSV, XLSX, and ODS spreadsheets** into searchable, filterable WordPress catalogs with keyboard controls. Visitors can search, filter, switch between Card Grid and Sortable Table, select quantities, and request a quote through the built-in **Native email form**, **Contact Form 7**, or **Gravity Forms**. WordPress rebuilds quote lines from stored catalog data rather than trusting browser-supplied prices or names.
+YOM SheeP (Sheet Filter Sorter) turns **CSV, TSV, XLSX, and ODS spreadsheets** into searchable, filterable WordPress catalogs with keyboard controls. Visitors can search, filter, switch between Card Grid and Sortable Table, select quantities, and request a quote through the built-in **Native email form**, **Contact Form 7**, or **Gravity Forms**. WordPress rebuilds quote lines from stored catalog data rather than trusting browser-supplied prices or names.
 
 - [Live interactive demo](https://yetonemore.com/yom-sheep/)
 - [Public source repository](https://github.com/yetonemore/yom-sheep)
@@ -38,9 +38,9 @@ For a CSV/TSV-only source trial, copy `plugin/yom-sheep/` into a staging site's 
 
 ### First catalog
 
-1. Open **Yom SheeP → Import**, upload a sheet, and configure its column roles.
+1. Open **YOM SheeP → Import**, upload a sheet, and configure its column roles.
 2. On **Datasets**, set it to **Published**. New imports remain Staged until you publish them. Staged is not published to visitors.
-3. Add a Shortcode block containing `[yom_sheep]`, or insert **Yom SheeP Catalog** from the block inserter. Choose Card Grid or Sortable Table on the dataset.
+3. Add a Shortcode block containing `[yom_sheep]`, or insert **YOM SheeP Catalog** from the block inserter. Choose Card Grid or Sortable Table on the dataset.
 
 Shortcode examples:
 

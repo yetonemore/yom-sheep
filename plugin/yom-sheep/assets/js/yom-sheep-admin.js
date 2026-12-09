@@ -1,5 +1,5 @@
 /**
- * Yom SheeP admin controls. Vanilla JavaScript only.
+ * YOM SheeP admin controls. Vanilla JavaScript only.
  *
  * Config screen: quote enable toggle and provider help.
  * Datasets screen: .yom-sheep-copy reads data-copied.

@@ -125,7 +125,7 @@ class Core {
 		register_post_type(
 			self::cpt(),
 			array(
-				'label'               => __( 'Yom SheeP Datasets', 'yom-sheep' ),
+				'label'               => __( 'YOM SheeP Datasets', 'yom-sheep' ),
 				'public'              => false,
 				'publicly_queryable'  => false,
 				'show_ui'             => false,
