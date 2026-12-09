@@ -16,7 +16,7 @@ Download [yom-sheep-1.0.0.zip](https://github.com/yetonemore/yom-sheep/releases/
 | Size | 1,482,811 bytes |
 | SHA-256 | `f9858827f969da2a266fd29038d80fbfa85c0735f958afdd18fffefdce43a30c` |
 
-The ZIP must contain a top-level `yom-sheep/` directory with `yom-sheep.php`. For XLSX/ODS it also includes `vendor/autoload.php` and the namespace-isolated spreadsheet reader. After activation, open **YOM SheeP → Quick start** and check the environment information.
+The ZIP must contain a top-level `yom-sheep/` directory with `yom-sheep.php`. For XLSX/ODS it also includes `vendor/autoload.php` and the namespace-isolated spreadsheet reader. After activation, open **Yet One More SheeP → Quick start** and check the environment information.
 
 For manual deployment, unpack the built `yom-sheep/` folder into the site's `wp-content/plugins/` directory, then activate it. Do not upload the entire source repository as a plugin.
 
@@ -56,7 +56,7 @@ DEMO-002,Combination wrench,Tools,14.50
 DEMO-003,Quicklink,Rigging,6.50
 ```
 
-1. Open **YOM SheeP → Import** and choose **Create a new staged dataset** if prompted.
+1. Open **Yet One More SheeP → Import** and choose **Create a new staged dataset** if prompted.
 2. Select your CSV, TSV, TXT, XLSX, or ODS file and click **Upload and analyze**.
 3. For a workbook with multiple sheets, choose the worksheet when prompted. Row one must contain headers; each following row represents one catalog item. Legacy `.xls` is not an allowed upload format.
 4. Open **Configure**. Give Product the **Card Title / Primary** role; Category the **Filter / Facet** role and **Add to Sidebar Filters**; SKU a detail role; and Price the **Number** type. Mark only the fields needed in email as **Include in Quote**.
@@ -71,7 +71,7 @@ Free stores three datasets total and publishes one. Publishing another stages th
 
 ## 4. Embed in WordPress
 
-**Block:** insert **YOM SheeP Catalog**, leave Dataset ID at `0`, and choose optional layout/full-bleed overrides. Inspect the public page; the editor's server-rendered mount is not a guarantee of a live interactive editor preview.
+**Block:** insert **Yet One More SheeP Catalog**, leave Dataset ID at `0`, and choose optional layout/full-bleed overrides. Inspect the public page; the editor's server-rendered mount is not a guarantee of a live interactive editor preview.
 
 **Shortcode:** insert a Shortcode block with:
 

@@ -2,7 +2,7 @@
 
 ## Report privately
 
-Send suspected vulnerabilities to **dev@yetonemore.com** with subject **YOM SheeP security report**. Include the affected version, component, impact, minimal reproduction using synthetic data, and any proposed mitigation. Do not open a public issue with credentials, customer spreadsheets, exploit details against a live site, or private infrastructure information. General questions can go to **hello@yetonemore.com**.
+Send suspected vulnerabilities to **dev@yetonemore.com** with subject **Yet One More SheeP security report**. Include the affected version, component, impact, minimal reproduction using synthetic data, and any proposed mitigation. Do not open a public issue with credentials, customer spreadsheets, exploit details against a live site, or private infrastructure information. General questions can go to **hello@yetonemore.com**.
 
 Do not send passwords, API keys, full database dumps, or customer contact lists. Redact screenshots and logs. No bounty, response SLA, or long-term support commitment is implied by this preview.
 
@@ -25,7 +25,7 @@ This policy covers the current **Developer Preview · Free 1.0** (plugin 1.0.0) 
 
 Catalog rows and configuration live in WordPress posts/meta/options. The quote-page bridge stores selections in tab/origin-scoped `sessionStorage`; do not assume a hidden payload field or storage value is trustworthy. The native request sends name/email and optional phone/note through WordPress mail; mail providers, logs, backups, GF/CF7 entries, and custom hooks can retain personal data.
 
-YOM SheeP has no built-in telemetry. Configured remote images/links and other site integrations can generate external requests. Site operators must provide appropriate privacy notices, control retention, secure email delivery, and handle data-subject requests under their applicable obligations.
+Yet One More SheeP has no built-in telemetry. Configured remote images/links and other site integrations can generate external requests. Site operators must provide appropriate privacy notices, control retention, secure email delivery, and handle data-subject requests under their applicable obligations.
 
 ## Deployment checklist
 
@@ -37,5 +37,3 @@ YOM SheeP has no built-in telemetry. Configured remote images/links and other si
 - Do not expose test directories, source tooling, development servers, or imported temporary files as production endpoints. Ship the plugin distribution, not the whole repository.
 - For standalone inline JSON, use HTML-safe serialization or a separate JSON file to prevent script-element termination by untrusted text.
 - Run the checks in [CONTRIBUTING.md](CONTRIBUTING.md), then test the actual WordPress/forms deployment. Passing unit tests alone is not a production security assessment.
-
-YOM names and logos are brand marks of Nikita Yu and are separate from the GPL-2.0-or-later code license.

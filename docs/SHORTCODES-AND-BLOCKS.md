@@ -27,7 +27,7 @@ The legacy tags `[nyu_sfs]`, `[nyu_sfs_grid]`, and `[nyu_sfs_table]` remain alia
 
 ## Gutenberg block
 
-Insert **YOM SheeP Catalog** (block identifier `yom-sheep/catalog`, Widgets category). Its sidebar exposes:
+Insert **Yet One More SheeP Catalog** (block identifier `yom-sheep/catalog`, Widgets category). Its sidebar exposes:
 
 | Control | Stored attribute | Values |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ The block is dynamically rendered through the same PHP catalog renderer as the s
 
 ## Dataset display settings
 
-Open **YOM SheeP → Datasets → Configure**:
+Open **Yet One More SheeP → Datasets → Configure**:
 
 - **Default Layout:** Card Grid (Visual) or Sortable Table (Data).
 - **Items per page:** defaults to 50; server-side configuration is clamped to 5–200. Browser pagination does not reduce the full dataset transferred to the page.

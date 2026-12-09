@@ -1,5 +1,5 @@
 /**
- * YOM SheeP — portable zero-dependency catalog engine (Slice S3).
+ * Yet One More SheeP — portable zero-dependency catalog engine (Slice S3).
  *
  * Runs directly in WordPress and plain HTML (ES2020, no build step, no jQuery).
  * CommonJS export is provided for Node unit tests; browser global is window.YomSheep.

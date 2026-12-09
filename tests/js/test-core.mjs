@@ -1,5 +1,5 @@
 /**
- * Yom SheeP core — Node unit tests (Slice S3).
+ * Yet One More SheeP core — Node unit tests (Slice S3).
  * Run: node --test tests/js/test-core.mjs   (no npm install required)
  */
 import { test } from 'node:test';

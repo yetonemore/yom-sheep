@@ -54,7 +54,7 @@ if ( function_exists( 'wp_get_theme' ) ) {
 $yom_sheep_system_info = implode(
 	"\n",
 	array(
-		'YOM SheeP: ' . YOM_SHEEP_VERSION,
+		'Yet One More SheeP: ' . YOM_SHEEP_VERSION,
 		'WordPress: ' . $yom_sheep_wp_version,
 		'PHP: ' . PHP_VERSION,
 		'ext-zip: ' . ( extension_loaded( 'zip' ) ? 'true' : 'false' ),
@@ -71,13 +71,13 @@ $yom_sheep_system_info = implode(
 	<ol>
 		<li><?php echo esc_html__( 'Import a spreadsheet on the Import tab. Free stores up to 3 datasets. A new import is Staged.', 'yom-sheep' ); ?></li>
 		<li><?php echo esc_html__( 'Configure the columns, then set one dataset to Published. Staged datasets stay private. At most one dataset is Published.', 'yom-sheep' ); ?></li>
-		<li><?php echo esc_html__( 'Place the catalog with the shortcode or the YOM SheeP Catalog block.', 'yom-sheep' ); ?></li>
+		<li><?php echo esc_html__( 'Place the catalog with the shortcode or the Yet One More SheeP Catalog block.', 'yom-sheep' ); ?></li>
 	</ol>
 	<h3><?php echo esc_html__( 'Shortcode', 'yom-sheep' ); ?></h3>
 	<p><code>[yom_sheep]</code> <?php echo esc_html__( 'shows the Published dataset.', 'yom-sheep' ); ?></p>
 	<p><code>[yom_sheep id="123"]</code> <?php echo esc_html__( 'shows that dataset only when its status is Published. Older tags [nyu_sfs], [nyu_sfs_grid], and [nyu_sfs_table] still work.', 'yom-sheep' ); ?></p>
 	<h3><?php echo esc_html__( 'Gutenberg block', 'yom-sheep' ); ?></h3>
-	<p><?php echo esc_html__( 'Insert the YOM SheeP Catalog block. Dataset ID 0 uses the Published dataset. Layout and full-bleed controls are optional overrides.', 'yom-sheep' ); ?></p>
+	<p><?php echo esc_html__( 'Insert the Yet One More SheeP Catalog block. Dataset ID 0 uses the Published dataset. Layout and full-bleed controls are optional overrides.', 'yom-sheep' ); ?></p>
 	<h3><?php echo esc_html__( 'Native quote', 'yom-sheep' ); ?></h3>
 	<p><?php echo esc_html__( 'In Configure, enable quotes and choose Native email form. The catalog opens a request form. WordPress emails the recipient you set, or the site admin when that address is empty. A nonce, an empty honeypot, and a limit of 5 requests per IP every 10 minutes protect the form.', 'yom-sheep' ); ?></p>
 	<h3><?php echo esc_html__( 'Contact Form 7', 'yom-sheep' ); ?></h3>

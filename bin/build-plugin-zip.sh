@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproducible, PHP-Scoper-isolated release ZIP for Yom SheeP.
+# Reproducible, PHP-Scoper-isolated release ZIP for Yet One More SheeP.
 #
 #   ./bin/build-plugin-zip.sh
 #
@@ -152,7 +152,7 @@ copy_license "$vendor/psr/simple-cache/LICENSE.md" "psr-simple-cache.LICENSE.md"
 run_build_php -r '
 $installed = json_decode(file_get_contents($argv[1]), true);
 $packages = isset($installed["packages"]) ? $installed["packages"] : $installed;
-$lines = ["Third-party components bundled with Yom SheeP", str_repeat("=", 55), ""];
+$lines = ["Third-party components bundled with Yet One More SheeP", str_repeat("=", 55), ""];
 $names = [];
 foreach ($packages as $p) {
     if (!is_array($p) || !isset($p["name"])) { continue; }

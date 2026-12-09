@@ -87,8 +87,8 @@ class Admin {
 	 */
 	public function register_menu() {
 		add_menu_page(
-			__( 'YOM SheeP', 'yom-sheep' ),
-			__( 'YOM SheeP', 'yom-sheep' ),
+			__( 'Yet One More SheeP', 'yom-sheep' ),
+			__( 'Yet One More SheeP', 'yom-sheep' ),
 			Schema::manage_cap(),
 			'yom-sheep',
 			array( $this, 'render_page' ),

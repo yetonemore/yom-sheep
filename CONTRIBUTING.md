@@ -1,4 +1,4 @@
-# Contributing to YOM SheeP
+# Contributing to Yet One More SheeP
 
 This is **Developer Preview · Free 1.0**. Focus contributions on reproducible bugs, documentation accuracy, accessibility, interoperability, and focused tests. Discuss significant behavior changes before implementation.
 

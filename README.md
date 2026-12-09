@@ -1,8 +1,8 @@
-# YOM SheeP
+# Yet One More SheeP
 
 > **Developer Preview · Free 1.0** — plugin version **1.0.0**. Evaluate on a staging site with non-sensitive data and backups. This preview is not a production-readiness guarantee or confirmation of WordPress.org availability.
 
-YOM SheeP (Sheet Filter Sorter) turns **CSV, TSV, XLSX, and ODS spreadsheets** into searchable, filterable WordPress catalogs with keyboard controls. Visitors can search, filter, switch between Card Grid and Sortable Table, select quantities, and request a quote through the built-in **Native email form**, **Contact Form 7**, or **Gravity Forms**. WordPress rebuilds quote lines from stored catalog data rather than trusting browser-supplied prices or names.
+Yet One More SheeP (Sheet Filter Sorter) turns **CSV, TSV, XLSX, and ODS spreadsheets** into searchable, filterable WordPress catalogs with keyboard controls. Visitors can search, filter, switch between Card Grid and Sortable Table, select quantities, and request a quote through the built-in **Native email form**, **Contact Form 7**, or **Gravity Forms**. WordPress rebuilds quote lines from stored catalog data rather than trusting browser-supplied prices or names.
 
 - [Live interactive demo](https://yetonemore.com/yom-sheep/)
 - [Public source repository](https://github.com/yetonemore/yom-sheep)
@@ -38,9 +38,9 @@ For a CSV/TSV-only source trial, copy `plugin/yom-sheep/` into a staging site's 
 
 ### First catalog
 
-1. Open **YOM SheeP → Import**, upload a sheet, and configure its column roles.
+1. Open **Yet One More SheeP → Import**, upload a sheet, and configure its column roles.
 2. On **Datasets**, set it to **Published**. New imports remain Staged until you publish them. Staged is not published to visitors.
-3. Add a Shortcode block containing `[yom_sheep]`, or insert **YOM SheeP Catalog** from the block inserter. Choose Card Grid or Sortable Table on the dataset.
+3. Add a Shortcode block containing `[yom_sheep]`, or insert **Yet One More SheeP Catalog** from the block inserter. Choose Card Grid or Sortable Table on the dataset.
 
 Shortcode examples:
 
@@ -93,4 +93,4 @@ To embed the component in a static page served from this repository root:
 
 `plugin/yom-sheep/` contains the WordPress plugin and shared engine; `packages/standalone-demo/` contains the web component and sample page; `tests/` contains synthetic fixtures and JS/PHP checks; `bin/` contains the release packager and scoping configuration. `.github/workflows/ci.yml` runs PHP and JavaScript checks.
 
-The root and plugin [LICENSE](LICENSE) files preserve **GPL-2.0-or-later**. The release builder preserves dependency license texts in `third-party-licenses/`, including PhpSpreadsheet's MIT license. Source checkout dependencies are locked in `plugin/yom-sheep/composer.lock`. YOM names and logos are brand marks of Nikita Yu and are not covered by the GPL.
+The root and plugin [LICENSE](LICENSE) files preserve **GPL-2.0-or-later**. The release builder preserves dependency license texts in `third-party-licenses/`, including PhpSpreadsheet's MIT license. Source checkout dependencies are locked in `plugin/yom-sheep/composer.lock`.

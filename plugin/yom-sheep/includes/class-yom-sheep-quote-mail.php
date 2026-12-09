@@ -148,7 +148,7 @@ class Quote_Mail {
 	}
 
 	/**
-	 * A dataset can be quoted only when it is a published YOM SheeP dataset.
+	 * A dataset can be quoted only when it is a published Yet One More SheeP dataset.
 	 *
 	 * @param string $post_type Post type slug.
 	 * @param string $status    `_yom_sheep_status` value.
