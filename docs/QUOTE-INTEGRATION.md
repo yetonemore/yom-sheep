@@ -1,4 +1,4 @@
-# Quote integration — Developer Preview · Free 1.0
+# Quote integration — Yet One More SheeP — Free v1.0.1 (Early Public Release)
 
 [Overview](../README.md) · [Install](QUICK-INSTALL.md) · [Security](../SECURITY.md)
 

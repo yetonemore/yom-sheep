@@ -375,7 +375,7 @@ qdr_with_filter(
 );
 
 // The portable engine must keep untrusted catalog text out of HTML sinks.
-$js = file_get_contents( dirname( __DIR__, 2 ) . '/plugin/yom-sheep/assets/js/yom-sheep-core.js' );
+$js = file_get_contents( dirname( __DIR__, 2 ) . '/plugin/yet-one-more-sheep/assets/js/yom-sheep-core.js' );
 qdr_check( 'engine file readable', is_string( $js ) && $js !== '' );
 qdr_check( 'no data-col template interpolation', false === strpos( $js, 'data-col="${' ) );
 qdr_check( 'no jQuery .html template', false === strpos( $js, '.html(`' ) );
@@ -388,16 +388,16 @@ echo "== R2-B1 native postmeta slashing policy ==\n";
 // WordPress update_post_meta() wp_unslash()es values (never array keys) on write.
 // The persistence boundary must therefore hand WP a slashed native array so the
 // write -> read round-trip is byte-identical for header values, row keys, and cells.
-$bs_header = 'C:\Path\Header';
+$bs_header = 'dir\Path\Header';
 $bs_rows   = array(
 	array(
-		'C:\Path\Header' => 'C:\Catalog\One',
+		'dir\Path\Header' => 'dir\Catalog\One',
 		'Normal'         => 'ok',
 	),
 );
 // Hazard proof: an unslashed native write corrupts values while keys keep slashes.
 $corrupt = wp_unslash( $bs_rows );
-qdr_check( 'unslashed write diverges values from keys', $corrupt !== $bs_rows && isset( $corrupt[0]['C:\Path\Header'] ) && 'C:CatalogOne' === $corrupt[0]['C:\Path\Header'] );
+qdr_check( 'unslashed write diverges values from keys', $corrupt !== $bs_rows && isset( $corrupt[0]['dir\Path\Header'] ) && 'dirCatalogOne' === $corrupt[0]['dir\Path\Header'] );
 // Slashing policy round-trips exactly (simulated update_post_meta write path).
 $stored_rows = wp_unslash( Schema::native_for_post_meta( $bs_rows ) );
 qdr_check( 'native row array survives slashing policy', $stored_rows === $bs_rows );
@@ -415,9 +415,9 @@ qdr_check( 'numeric-looking strings untouched', wp_unslash( Schema::native_for_p
 
 // Backslash fixture through the real CSV importer.
 $bs_import = $csv->import( qdr_fixture( 'backslash.csv' ) );
-qdr_check( 'csv backslash header imported literal', in_array( 'C:\Path\Header', $bs_import->headers, true ) );
-qdr_check( 'csv backslash cell imported literal', 'C:\Catalog\One' === $bs_import->rows[0]['C:\Path\Header'] );
-qdr_check( 'csv quoted cell keeps backslashes and quotes', 'C:\Mixed\With "quotes" and \backslash' === $bs_import->rows[1]['Normal'] );
+qdr_check( 'csv backslash header imported literal', in_array( 'dir\Path\Header', $bs_import->headers, true ) );
+qdr_check( 'csv backslash cell imported literal', 'dir\Catalog\One' === $bs_import->rows[0]['dir\Path\Header'] );
+qdr_check( 'csv quoted cell keeps backslashes and quotes', 'dir\Mixed\With "quotes" and \backslash' === $bs_import->rows[1]['Normal'] );
 qdr_check( 'importer output keys equal headers', array_keys( $bs_import->rows[0] ) === $bs_import->headers );
 qdr_check( 'importer output survives persistence policy', wp_unslash( Schema::native_for_post_meta( $bs_import->rows ) ) === $bs_import->rows );
 
@@ -444,7 +444,7 @@ $hazard_headers = array(
 	'toString',
 	'hasOwnProperty',
 	'12345',
-	'C:\Path\Header',
+	'dir\Path\Header',
 	'Name (2)',
 );
 $submission = array();
@@ -462,7 +462,7 @@ $indexed_clean = Schema::sanitize_indexed_map( $submission, $hazard_headers );
 // PHP normalizes numeric-string array keys to ints; identity is compared as strings.
 qdr_check( 'all hazard headers survive indexed save', array_map( 'strval', array_keys( $indexed_clean ) ) === $hazard_headers );
 qdr_check( 'bracket header exact key', isset( $indexed_clean['Size [cm]'] ) && 'Size [cm] Label' === $indexed_clean['Size [cm]']['label'] );
-qdr_check( 'backslash header exact key', isset( $indexed_clean['C:\Path\Header'] ) );
+qdr_check( 'backslash header exact key', isset( $indexed_clean['dir\Path\Header'] ) );
 qdr_check( 'reserved-word headers exact keys', isset( $indexed_clean['__proto__'], $indexed_clean['constructor'], $indexed_clean['toString'], $indexed_clean['hasOwnProperty'] ) );
 qdr_check( 'numeric-only header exact key', isset( $indexed_clean['12345'] ) );
 $empty_label = Schema::sanitize_indexed_map( array( 0 => array( 'label' => '' ) ), array( 'Size [cm]' ) );
@@ -498,10 +498,10 @@ qdr_check( 'deduplicated headers all survive indexed save', array_keys( $dup_cle
 $legacy = Schema::sanitize_map( array( 'Size [cm]' => array( 'label' => 'X', 'visible' => '1' ) ), array( 'Size [cm]' ) );
 qdr_check( 'legacy sanitize_map still keys by header', isset( $legacy['Size [cm]'] ) && 'X' === $legacy['Size [cm]']['label'] );
 
-require_once dirname( __DIR__, 2 ) . '/plugin/yom-sheep/includes/class-yom-sheep-quote-rebuilder.php';
-require_once dirname( __DIR__, 2 ) . '/plugin/yom-sheep/includes/class-yom-sheep-quote-mail.php';
-require_once dirname( __DIR__, 2 ) . '/plugin/yom-sheep/includes/class-yom-sheep-quote-handler.php';
-require_once dirname( __DIR__, 2 ) . '/plugin/yom-sheep/includes/class-yom-sheep-core.php';
+require_once dirname( __DIR__, 2 ) . '/plugin/yet-one-more-sheep/includes/class-yom-sheep-quote-rebuilder.php';
+require_once dirname( __DIR__, 2 ) . '/plugin/yet-one-more-sheep/includes/class-yom-sheep-quote-mail.php';
+require_once dirname( __DIR__, 2 ) . '/plugin/yet-one-more-sheep/includes/class-yom-sheep-quote-handler.php';
+require_once dirname( __DIR__, 2 ) . '/plugin/yet-one-more-sheep/includes/class-yom-sheep-core.php';
 
 echo "== Wave 1: header survival and strict integers ==\n";
 $hazard_map = Schema::sanitize_stored_map(
@@ -735,7 +735,7 @@ qdr_check( 'selectedItems keeps {count}', isset( $i18n['selectedItems'] ) && fal
 
 echo "== Hydrogen: blockers ==\n";
 
-$plugin_root = dirname( __DIR__, 2 ) . '/plugin/yom-sheep';
+$plugin_root = dirname( __DIR__, 2 ) . '/plugin/yet-one-more-sheep';
 $php_hits    = array();
 $php_iter    = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $plugin_root, FilesystemIterator::SKIP_DOTS ) );
 foreach ( $php_iter as $php_file ) {
@@ -884,6 +884,44 @@ $GLOBALS['ys_inline'] = array();
 Frontend::render_catalog( array( 'id' => '2', 'full_bleed' => 'on' ) );
 $boot_native = qdr_boot_config( $GLOBALS['ys_inline'][0] ?? '' );
 qdr_check( 'nonce present for native quotes', is_array( $boot_native ) && 'NONCE123' === ( $boot_native['quote']['nonce'] ?? '' ) );
+
+echo "== Shortcode aliases render the published catalog ==\n";
+if ( ! function_exists( 'add_shortcode' ) ) {
+	/**
+	 * @param string   $tag      Shortcode tag.
+	 * @param callable $callback Renderer.
+	 */
+	function add_shortcode( $tag, $callback ) {
+		$GLOBALS['ys_shortcodes'][ (string) $tag ] = $callback;
+	}
+}
+if ( ! function_exists( 'add_action' ) ) {
+	/**
+	 * @param string        $hook          Hook name.
+	 * @param callable|null $callback      Callback.
+	 * @param int           $priority      Priority.
+	 * @param int           $accepted_args Accepted args.
+	 */
+	function add_action( $hook, $callback = null, $priority = 10, $accepted_args = 1 ) {
+		unset( $hook, $callback, $priority, $accepted_args );
+	}
+}
+$GLOBALS['ys_shortcodes'] = array();
+\YomSheep\Frontend::instance();
+qdr_check(
+	'permanent and legacy shortcodes share one callback',
+	isset( $GLOBALS['ys_shortcodes']['yom_sheep'], $GLOBALS['ys_shortcodes']['yet_one_more_sheep'] )
+		&& $GLOBALS['ys_shortcodes']['yom_sheep'] === $GLOBALS['ys_shortcodes']['yet_one_more_sheep']
+);
+$GLOBALS['ys_inline'] = array();
+$alias_html           = call_user_func( $GLOBALS['ys_shortcodes']['yet_one_more_sheep'], array( 'id' => '2' ) );
+$canon_html           = call_user_func( $GLOBALS['ys_shortcodes']['yom_sheep'], array() );
+qdr_check( 'alias shortcode renders published dataset 2', is_string( $alias_html ) && false !== strpos( $alias_html, 'data-yom-sheep-dataset="2"' ) );
+qdr_check( 'canonical shortcode renders the same published dataset', is_string( $canon_html ) && false !== strpos( $canon_html, 'data-yom-sheep-dataset="2"' ) );
+$alias_boot = qdr_boot_config( $GLOBALS['ys_inline'][0] ?? '' );
+$canon_boot = qdr_boot_config( $GLOBALS['ys_inline'][1] ?? '' );
+qdr_check( 'alias boot contains the stored catalog title', is_array( $alias_boot ) && false !== strpos( (string) wp_json_encode( $alias_boot ), 'Bold' ) );
+qdr_check( 'canonical boot contains the stored catalog title', is_array( $canon_boot ) && false !== strpos( (string) wp_json_encode( $canon_boot ), 'Bold' ) );
 
 $quote_payload = wp_json_encode(
 	array(

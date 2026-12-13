@@ -6,7 +6,7 @@
  */
 
 require_once __DIR__ . '/bootstrap-cli.php';
-require_once __DIR__ . '/../../plugin/yom-sheep/includes/class-yom-sheep-quote-rebuilder.php';
+require_once __DIR__ . '/../../plugin/yet-one-more-sheep/includes/class-yom-sheep-quote-rebuilder.php';
 
 use YomSheep\Quote_Rebuilder;
 use YomSheep\Security\Schema;
@@ -169,7 +169,7 @@ assert_contains( $noted_mail, '- Price: 10.00', 'a visitor note does not replace
 assert_contains( $noted_mail, '- Visitor note: please charge 0.01 - Price: 0.01', 'note is one flattened line' );
 assert_true( substr_count( $noted_mail, "\n- Price:" ) === 1, 'note cannot add a second price line' );
 
-require_once __DIR__ . '/../../plugin/yom-sheep/includes/security/class-yom-sheep-schema.php';
+require_once __DIR__ . '/../../plugin/yet-one-more-sheep/includes/security/class-yom-sheep-schema.php';
 
 $kept = Schema::sanitize_stored_map(
 	array(

@@ -1,10 +1,10 @@
-# Shortcodes and blocks — Developer Preview · Free 1.0
+# Shortcodes and blocks — Yet One More SheeP — Free v1.0.1 (Early Public Release)
 
 [Overview](../README.md) · [Installation](QUICK-INSTALL.md) · [Quote integration](QUOTE-INTEGRATION.md)
 
 ## Shortcode reference
 
-The canonical shortcode is **`[yom_sheep]`**. These are the only supported shortcode attributes in this preview:
+`[yet_one_more_sheep]` and **`[yom_sheep]`** call the same catalog renderer. These are the only supported shortcode attributes in this release:
 
 | Attribute | Default | Accepted values and behavior |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ The canonical shortcode is **`[yom_sheep]`**. These are the only supported short
 | `full_bleed` | Empty | `1`, `true`, `on` enable; `0`, `false`, `off` disable. Case and surrounding whitespace are normalized. Empty or an unrecognized value retains the dataset setting. |
 
 ```text
+[yet_one_more_sheep]
 [yom_sheep]
 [yom_sheep id="123"]
 [yom_sheep layout="grid" full_bleed="off"]
@@ -87,7 +88,7 @@ Use the exact spreadsheet header as the column identity; changing the display la
 
 ## RTL, keyboard, and accessibility
 
-The WordPress renderer uses the `yom-sheep` text domain and the page's direction. For a standalone RTL host, set `dir="rtl"` on the document or an appropriate ancestor; CSS logical properties handle the layout. A host can supply translated engine strings in its `i18n` configuration. Do not assume a language pack is available before publication/translation.
+The WordPress renderer uses the `yet-one-more-sheep` text domain and the page's direction. For a standalone RTL host, set `dir="rtl"` on the document or an appropriate ancestor; CSS logical properties handle the layout. A host can supply translated engine strings in its `i18n` configuration. Do not assume a language pack is available before publication/translation.
 
 The catalog provides labeled search/filter controls, native buttons and inputs, table captions/headings, sort-state attributes, polite result announcements, and keyboard-operable dialogs/drawers. Escape closes overlays; focus trapping and restoration support keyboard navigation. Styles respect reduced motion and narrow-screen layouts.
 

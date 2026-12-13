@@ -1,6 +1,6 @@
 # Contributing to Yet One More SheeP
 
-This is **Developer Preview · Free 1.0**. Focus contributions on reproducible bugs, documentation accuracy, accessibility, interoperability, and focused tests. Discuss significant behavior changes before implementation.
+This is **Yet One More SheeP — Free v1.0.1 (Early Public Release)**. Focus contributions on reproducible bugs, documentation accuracy, accessibility, interoperability, and focused tests. Discuss significant behavior changes before implementation.
 
 ## Reports and changes
 
@@ -10,7 +10,7 @@ Keep changes focused. Preserve existing public API/compatibility behavior unless
 
 ## Development layout
 
-- `plugin/yom-sheep/`: WordPress plugin and shared browser engine.
+- `plugin/yet-one-more-sheep/`: WordPress plugin and shared browser engine.
 - `packages/standalone-demo/`: static demo and custom element; no npm dependency installation or build step.
 - `tests/js/test-core.mjs`: Node test runner coverage, including a lightweight DOM harness.
 - `tests/php/`: portable importer/quote tests and a separate WordPress smoke script.
@@ -40,7 +40,7 @@ Run `php -l` on plugin/test PHP files and `bin/scoper.inc.php`; CI's PHP matrix 
 For the full spreadsheet path, build the scoped distribution as described in [Quick install](docs/QUICK-INSTALL.md#build-the-complete-distribution-from-source), then run:
 
 ```sh
-php tests/qdr/run-spreadsheet-tests.php dist/stage/yom-sheep
+php tests/qdr/run-spreadsheet-tests.php dist/stage/yet-one-more-sheep
 ```
 
 This requires the matching PHP extensions and scoped vendor directory. Its missing-vendor result is **SKIP (exit 2)**, not a pass. A plain Composer install is not enough. Check the builder with `bash -n bin/build-plugin-zip.sh`; a syntax check does not replace building and inspecting the final ZIP and dependency licenses.
@@ -62,7 +62,7 @@ For WordPress changes, install the built ZIP into a **disposable** site. Test im
 ## Review checklist
 
 - Add a focused regression test; run the applicable suites and describe actual pass/fail/skip results.
-- Keep strings translatable under `yom-sheep`; preserve keyboard/RTL behavior and safe text/URL rendering.
+- Keep strings translatable under `yet-one-more-sheep`; preserve keyboard/RTL behavior and safe text/URL rendering.
 - Keep quote prices/names server-authoritative and validate at input boundaries.
 - Update documentation when behavior or requirements change; do not assert unverified compatibility or accessibility certification.
 - Inspect all new fixtures, archives, and metadata for private material. Never publish dependency caches, local reports, or vendor build output as source.

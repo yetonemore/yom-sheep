@@ -10,7 +10,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
-const YomSheep = require('../../plugin/yom-sheep/assets/js/yom-sheep-core.js');
+const YomSheep = require('../../plugin/yet-one-more-sheep/assets/js/yom-sheep-core.js');
 const { safeUrl, normalizeConfig, createEngine, buildQuotePayload, _internal } = YomSheep;
 const { oneLine, flag, clampInt, cell, uniqueId } = _internal;
 
@@ -512,8 +512,8 @@ test('buildQuotePayload honors translated quote-body overrides', () => {
 
 /* ----- WP adapter: syntax + full i18n bridge ----- */
 
-const wpSource = readFileSync(new URL('../../plugin/yom-sheep/assets/js/yom-sheep-wp.js', import.meta.url), 'utf8');
-const coreSource = readFileSync(new URL('../../plugin/yom-sheep/assets/js/yom-sheep-core.js', import.meta.url), 'utf8');
+const wpSource = readFileSync(new URL('../../plugin/yet-one-more-sheep/assets/js/yom-sheep-wp.js', import.meta.url), 'utf8');
+const coreSource = readFileSync(new URL('../../plugin/yet-one-more-sheep/assets/js/yom-sheep-core.js', import.meta.url), 'utf8');
 
 test('yom-sheep-wp.js and yom-sheep-core.js pass a syntax check', () => {
 	assert.doesNotThrow(() => new vm.Script(wpSource, { filename: 'yom-sheep-wp.js' }));
@@ -575,7 +575,7 @@ test('WP adapter has no unbridged hardcoded modal/card English and keeps the raw
 
 /* ----- CSS: logical properties + RTL ----- */
 
-const cssSource = readFileSync(new URL('../../plugin/yom-sheep/assets/css/yom-sheep.css', import.meta.url), 'utf8');
+const cssSource = readFileSync(new URL('../../plugin/yet-one-more-sheep/assets/css/yom-sheep.css', import.meta.url), 'utf8');
 
 test('CSS has [dir="rtl"] drawer support and zero physical directional leaks', () => {
 	assert.ok(cssSource.includes('[dir="rtl"]'), 'missing [dir="rtl"] rules');
@@ -593,6 +593,13 @@ test('CSS has [dir="rtl"] drawer support and zero physical directional leaks', (
 	assert.ok(hp.includes('overflow: hidden'));
 	assert.ok(hp.includes('width: 1px'));
 	assert.ok(hp.includes('height: 1px'));
+});
+
+test('body-mounted quote modal uses border-box so theme content-box inputs do not overflow', () => {
+	assert.match(
+		cssSource,
+		/\.ys-wp-modal\s*,\s*\.ys-wp-modal \*\s*,\s*\.ys-wp-modal \*::before\s*,\s*\.ys-wp-modal \*::after\s*\{\s*box-sizing:\s*border-box\s*;/
+	);
 });
 
 test('hidden catalog overlays and WP modals override author display rules', () => {
@@ -631,7 +638,7 @@ function listPhp(dir) {
 }
 
 test('plugin PHP files contain no inline script or style tags', () => {
-	const root = fileURLToPath(new URL('../../plugin/yom-sheep/', import.meta.url));
+	const root = fileURLToPath(new URL('../../plugin/yet-one-more-sheep/', import.meta.url));
 	const files = listPhp(root);
 	assert.ok(files.length > 10, 'expected first-party PHP files');
 	for (const file of files) {
@@ -642,8 +649,8 @@ test('plugin PHP files contain no inline script or style tags', () => {
 });
 
 test('admin copy fallback uses a logical offscreen offset', () => {
-	const adminJs = readFileSync(new URL('../../plugin/yom-sheep/assets/js/yom-sheep-admin.js', import.meta.url), 'utf8');
-	const adminCss = readFileSync(new URL('../../plugin/yom-sheep/assets/css/yom-sheep-admin.css', import.meta.url), 'utf8');
+	const adminJs = readFileSync(new URL('../../plugin/yet-one-more-sheep/assets/js/yom-sheep-admin.js', import.meta.url), 'utf8');
+	const adminCss = readFileSync(new URL('../../plugin/yet-one-more-sheep/assets/css/yom-sheep-admin.css', import.meta.url), 'utf8');
 	assert.equal(adminJs.includes('jQuery'), false);
 	assert.ok(adminJs.includes("setProperty('inset-inline-start', '-9999px')"));
 	assert.ok(adminJs.includes('data-copied'));

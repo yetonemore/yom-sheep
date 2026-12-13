@@ -1,14 +1,14 @@
-# Yet One More SheeP
+# Yet One More SheeP — Free v1.0.1 (Early Public Release)
 
-> **Developer Preview · Free 1.0** — plugin version **1.0.0**. Evaluate on a staging site with non-sensitive data and backups. This preview is not a production-readiness guarantee or confirmation of WordPress.org availability.
+> **Version 1.0.1.** Requires **WordPress 6.0+** (tested up to **7.2**) and **PHP 8.1+**. The WordPress.org folder and text domain are `yet-one-more-sheep`. Evaluate on a staging site with non-sensitive data and backups. This repository is not itself a WordPress.org listing.
 
-Yet One More SheeP (Sheet Filter Sorter) turns **CSV, TSV, XLSX, and ODS spreadsheets** into searchable, filterable WordPress catalogs with keyboard controls. Visitors can search, filter, switch between Card Grid and Sortable Table, select quantities, and request a quote through the built-in **Native email form**, **Contact Form 7**, or **Gravity Forms**. WordPress rebuilds quote lines from stored catalog data rather than trusting browser-supplied prices or names.
+Yet One More SheeP turns **CSV, TSV, TXT, XLSX, and ODS spreadsheets** into searchable, filterable WordPress catalogs with keyboard controls. Legacy Excel `.xls` files are not supported. Visitors can search, filter, switch between Card Grid and Sortable Table, select quantities, and request a quote through the built-in **Native email form**, **Contact Form 7**, or **Gravity Forms**. WordPress rebuilds quote lines from stored catalog data rather than trusting browser-supplied prices or names.
 
 - [Live interactive demo](https://yetonemore.com/yom-sheep/)
 - [Public source repository](https://github.com/yetonemore/yom-sheep)
 - License: **GPL-2.0-or-later**; bundled dependencies retain their own licenses.
 
-## What Free 1.0 includes
+## What Free v1.0.1 includes
 
 - Up to **3 stored datasets**, with **1 Published catalog** at a time; new imports are Staged.
 - Native CSV/TSV/TXT import; XLSX/ODS through plugin-local, namespace-isolated PhpSpreadsheet in the built distribution.
@@ -22,25 +22,27 @@ Yet One More SheeP (Sheet Filter Sorter) turns **CSV, TSV, XLSX, and ODS spreads
 
 ## Quick installation
 
-Requires **WordPress 6.0+** and **PHP 8.1+**.
+Requires **WordPress 6.0+**, tested up to **7.2**, and **PHP 8.1+**.
 
 ### WordPress release ZIP
 
-Download [yom-sheep-1.0.0.zip](https://github.com/yetonemore/yom-sheep/releases/latest) (1,482,811 bytes, SHA-256 `f9858827f969da2a266fd29038d80fbfa85c0735f958afdd18fffefdce43a30c`) → **Plugins → Add New → Upload Plugin → Activate**.
+Download [yet-one-more-sheep-1.0.1.zip](https://github.com/yetonemore/yom-sheep/releases/latest) (1529944 bytes, SHA-256 `5f9f5be9a8c8e5a07baee03630cb316d3502562fac09f4500ad7673f1551f1a0`) → **Plugins → Add New → Upload Plugin → Activate**.
+
+Because the permanent plugin folder changed from `yom-sheep` to `yet-one-more-sheep`, deactivate the old preview first; do not click Delete in WordPress Admin before backing up your spreadsheet, because the old preview's uninstall script removes plugin datasets.
 
 That ZIP is the installable plugin, including workbook import. A repository source archive is not that file and does not contain `vendor/`.
 
 ### Developer build and CSV/TSV-only trial
 
-Build the same distribution with Docker: `bin/build-plugin-zip.sh` writes `dist/yom-sheep.zip`. The [installation guide](docs/QUICK-INSTALL.md) lists the Linux tools and PHP extensions.
+Build the same distribution with Docker: `bin/build-plugin-zip.sh` writes `dist/yet-one-more-sheep.zip`. The [installation guide](docs/QUICK-INSTALL.md) lists the Linux tools and PHP extensions.
 
-For a CSV/TSV-only source trial, copy `plugin/yom-sheep/` into a staging site's `wp-content/plugins/` directory and activate it. Without the built vendor bundle, XLSX and ODS import stay unavailable.
+For a CSV/TSV-only source trial, copy `plugin/yet-one-more-sheep/` into a staging site's `wp-content/plugins/` directory and activate it. Without the built vendor bundle, XLSX and ODS import stay unavailable.
 
 ### First catalog
 
 1. Open **Yet One More SheeP → Import**, upload a sheet, and configure its column roles.
 2. On **Datasets**, set it to **Published**. New imports remain Staged until you publish them. Staged is not published to visitors.
-3. Add a Shortcode block containing `[yom_sheep]`, or insert **Yet One More SheeP Catalog** from the block inserter. Choose Card Grid or Sortable Table on the dataset.
+3. Add a Shortcode block containing `[yet_one_more_sheep]` or `[yom_sheep]`, or insert **Yet One More SheeP Catalog** from the block inserter. Choose Card Grid or Sortable Table on the dataset.
 
 Shortcode examples:
 
@@ -71,9 +73,9 @@ Open `http://127.0.0.1:8080/packages/standalone-demo/`. Two independent catalogs
 To embed the component in a static page served from this repository root:
 
 ```html
-<link rel="stylesheet" href="plugin/yom-sheep/assets/css/yom-sheep.css">
+<link rel="stylesheet" href="plugin/yet-one-more-sheep/assets/css/yom-sheep.css">
 <yom-sheep src="catalog.json"></yom-sheep>
-<script src="plugin/yom-sheep/assets/js/yom-sheep-core.js"></script>
+<script src="plugin/yet-one-more-sheep/assets/js/yom-sheep-core.js"></script>
 <script src="packages/standalone-demo/yom-sheep-element.js"></script>
 ```
 
@@ -85,12 +87,13 @@ To embed the component in a static page served from this repository root:
 - [Shortcodes, blocks, columns, search, RTL, and accessibility](docs/SHORTCODES-AND-BLOCKS.md)
 - [Quote integration: native, Contact Form 7, and Gravity Forms](docs/QUOTE-INTEGRATION.md)
 - [FAQ](docs/FAQ.md)
+- [Known issues](docs/KNOWN-ISSUES.md)
 - [Security and private reporting](SECURITY.md)
 - [Contributing and verification](CONTRIBUTING.md)
-- [Bundled user guide](plugin/yom-sheep/docs/user-guide.md) and [troubleshooting](plugin/yom-sheep/docs/troubleshooting.md)
+- [Bundled user guide](plugin/yet-one-more-sheep/docs/user-guide.md) and [troubleshooting](plugin/yet-one-more-sheep/docs/troubleshooting.md)
 
 ## Source layout and license
 
-`plugin/yom-sheep/` contains the WordPress plugin and shared engine; `packages/standalone-demo/` contains the web component and sample page; `tests/` contains synthetic fixtures and JS/PHP checks; `bin/` contains the release packager and scoping configuration. `.github/workflows/ci.yml` runs PHP and JavaScript checks.
+`plugin/yet-one-more-sheep/` contains the WordPress plugin and shared engine; `packages/standalone-demo/` contains the web component and sample page; `tests/` contains synthetic fixtures and JS/PHP checks; `bin/` contains the release packager and scoping configuration. `.github/workflows/ci.yml` runs PHP and JavaScript checks.
 
-The root and plugin [LICENSE](LICENSE) files preserve **GPL-2.0-or-later**. The release builder preserves dependency license texts in `third-party-licenses/`, including PhpSpreadsheet's MIT license. Source checkout dependencies are locked in `plugin/yom-sheep/composer.lock`.
+The root and plugin [LICENSE](LICENSE) files preserve **GPL-2.0-or-later**. The release builder preserves dependency license texts in `third-party-licenses/`, including PhpSpreadsheet's MIT license. Source checkout dependencies are locked in `plugin/yet-one-more-sheep/composer.lock`.

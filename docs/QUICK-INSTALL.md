@@ -1,24 +1,26 @@
-# Quick install — Developer Preview · Free 1.0
+# Quick install — Yet One More SheeP — Free v1.0.1 (Early Public Release)
 
-[Overview](../README.md) · [Shortcodes and blocks](SHORTCODES-AND-BLOCKS.md) · [Quote integration](QUOTE-INTEGRATION.md)
+[Overview](../README.md) · [Shortcodes and blocks](SHORTCODES-AND-BLOCKS.md) · [Quote integration](QUOTE-INTEGRATION.md) · [Known issues](KNOWN-ISSUES.md)
 
-Use an isolated staging site and back it up first. Requires **WordPress 6.0+** and **PHP 8.1+**.
+Use an isolated staging site and back it up first. Requires **WordPress 6.0+** (tested up to **7.2**) and **PHP 8.1+**. Accepted imports are CSV, TSV, TXT, XLSX, and ODS. Legacy Excel `.xls` files are not supported. Read [Known issues](KNOWN-ISSUES.md) before you rely on Contact Form 7, Gravity Forms, hidden columns, or a very large workbook.
 
 ## 1. Choose an installation path
 
 ### WordPress release ZIP
 
-Download [yom-sheep-1.0.0.zip](https://github.com/yetonemore/yom-sheep/releases/latest) → **Plugins → Add New → Upload Plugin → Activate**.
+Download [yet-one-more-sheep-1.0.1.zip](https://github.com/yetonemore/yom-sheep/releases/latest) → **Plugins → Add New → Upload Plugin → Activate**.
+
+Because the permanent plugin folder changed from `yom-sheep` to `yet-one-more-sheep`, deactivate the old preview first; do not click Delete in WordPress Admin before backing up your spreadsheet, because the old preview's uninstall script removes plugin datasets.
 
 | Check | Value |
 | --- | --- |
-| File | `yom-sheep-1.0.0.zip` |
-| Size | 1,482,811 bytes |
-| SHA-256 | `f9858827f969da2a266fd29038d80fbfa85c0735f958afdd18fffefdce43a30c` |
+| File | `yet-one-more-sheep-1.0.1.zip` |
+| Size | 1529944 bytes |
+| SHA-256 | `5f9f5be9a8c8e5a07baee03630cb316d3502562fac09f4500ad7673f1551f1a0` |
 
-The ZIP must contain a top-level `yom-sheep/` directory with `yom-sheep.php`. For XLSX/ODS it also includes `vendor/autoload.php` and the namespace-isolated spreadsheet reader. After activation, open **Yet One More SheeP → Quick start** and check the environment information.
+The ZIP must contain a top-level `yet-one-more-sheep/` directory with `yet-one-more-sheep.php`. For XLSX/ODS it also includes `vendor/autoload.php` and the namespace-isolated spreadsheet reader. After activation, open **Yet One More SheeP → Quick start** and check the environment information.
 
-For manual deployment, unpack the built `yom-sheep/` folder into the site's `wp-content/plugins/` directory, then activate it. Do not upload the entire source repository as a plugin.
+For manual deployment, unpack the built `yet-one-more-sheep/` folder into the site's `wp-content/plugins/` directory, then activate it. Do not upload the entire source repository as a plugin.
 
 ### Build the complete distribution from source
 
@@ -30,11 +32,11 @@ From the repository root:
 bash bin/build-plugin-zip.sh
 ```
 
-The output is **`dist/yom-sheep.zip`**. The builder stages the plugin, installs the six locked production dependencies using `composer:2`, scopes them under `YomSheep\Vendor` using PHP-Scoper 0.18.20 with `php:8.2-cli`, preserves their licenses, and normalizes timestamps. It replaces its own `dist/stage/` and ZIP output; do not put unrelated work there. A writable build cache is controlled by `YOM_SHEEP_BUILD_CACHE`.
+The output is **`dist/yet-one-more-sheep.zip`**. The builder stages the plugin, installs the six locked production dependencies using `composer:2`, scopes them under `YomSheep\Vendor` using PHP-Scoper 0.18.20 with `php:8.2-cli`, preserves their licenses, and normalizes timestamps. It replaces its own `dist/stage/` and ZIP output; do not put unrelated work there. A writable build cache is controlled by `YOM_SHEEP_BUILD_CACHE`.
 
 **A plain `composer install` is not a substitute for the release build.** The importer expects the scoped namespace, not a global PhpOffice installation. Do not add aliases or point the plugin at a site-root Composer directory.
 
-For a dependency-free **CSV/TSV-only source trial**, copy `plugin/yom-sheep/` into a staging WordPress plugins directory and activate it. Without the built scoped vendor bundle, XLSX/ODS import will report that PhpSpreadsheet is unavailable. Do not advertise this source-only copy as the full distribution.
+For a dependency-free **CSV/TSV-only source trial**, copy `plugin/yet-one-more-sheep/` into a staging WordPress plugins directory and activate it. Without the built scoped vendor bundle, XLSX/ODS import will report that PhpSpreadsheet is unavailable. Do not advertise this source-only copy as the full distribution.
 
 ## 2. Check the server
 
@@ -99,7 +101,7 @@ From the repository root:
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8080/packages/standalone-demo/`. Serve the root, not just the demo folder: the page loads shared CSS/JS from `plugin/yom-sheep/`. Stop the server when finished. Keep it loopback-only; Python's development server is not a production server.
+Open `http://127.0.0.1:8080/packages/standalone-demo/`. Serve the root, not just the demo folder: the page loads shared CSS/JS from `plugin/yet-one-more-sheep/`. Stop the server when finished. Keep it loopback-only; Python's development server is not a production server.
 
 The example catalogs use synthetic data and local illustrations. Datasheet links use placeholder domains. Search, select a facet, sort a table column, add an item, change its quantity, and press **Request Quote** to see a JSON event in the log. There is no email or server-side verification in this static demo.
 

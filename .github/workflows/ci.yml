@@ -22,12 +22,13 @@ jobs:
       - name: PHP syntax
         run: |
           set -euo pipefail
-          find plugin/yom-sheep tests -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
+          find plugin/yet-one-more-sheep tests -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n1 php -l
       - name: PHP tests
         run: |
           set -euo pipefail
           php tests/php/test-csv-tsv-importer.php
           php tests/php/test-quote-rebuilder.php
+          php tests/php/test-system-info.php
           php tests/qdr/run-tests.php
 
   javascript:
@@ -42,6 +43,6 @@ jobs:
       - name: JavaScript syntax
         run: |
           set -euo pipefail
-          find plugin/yom-sheep packages tests -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
+          find plugin/yet-one-more-sheep packages tests -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
       - name: JavaScript tests
         run: node --test tests/js/test-core.mjs

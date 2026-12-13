@@ -1,14 +1,14 @@
-# Security policy — Developer Preview
+# Security policy — Yet One More SheeP — Free v1.0.1 (Early Public Release)
 
 ## Report privately
 
 Send suspected vulnerabilities to **dev@yetonemore.com** with subject **Yet One More SheeP security report**. Include the affected version, component, impact, minimal reproduction using synthetic data, and any proposed mitigation. Do not open a public issue with credentials, customer spreadsheets, exploit details against a live site, or private infrastructure information. General questions can go to **hello@yetonemore.com**.
 
-Do not send passwords, API keys, full database dumps, or customer contact lists. Redact screenshots and logs. No bounty, response SLA, or long-term support commitment is implied by this preview.
+Do not send passwords, API keys, full database dumps, or customer contact lists. Redact screenshots and logs. No bounty, response SLA, or long-term support commitment is implied by this early public release.
 
 ## Supported scope
 
-This policy covers the current **Developer Preview · Free 1.0** (plugin 1.0.0) source and its documented WordPress/standalone components. Test against the current preview before reporting. Older alpha builds are not a supported production line; migration compatibility is not a security-maintenance promise. Dependencies, WordPress, PHP, and form plugins must also be kept current by the operator.
+This policy covers the current **1.0.1** source and its documented WordPress/standalone components. Test against the current 1.0.1 release before reporting. Older alpha builds are not a supported production line; migration compatibility is not a security-maintenance promise. Dependencies, WordPress, PHP, and form plugins must also be kept current by the operator.
 
 ## Trust boundaries and limitations
 
