@@ -58,10 +58,10 @@ if ( ! function_exists( 'absint' ) ) {
 	}
 }
 
-require_once __DIR__ . '/../../plugin/yom-sheep/includes/import/class-yom-sheep-dataset.php';
-require_once __DIR__ . '/../../plugin/yom-sheep/includes/import/class-yom-sheep-import-limits.php';
-require_once __DIR__ . '/../../plugin/yom-sheep/includes/import/interface-yom-sheep-importer.php';
-require_once __DIR__ . '/../../plugin/yom-sheep/includes/import/class-yom-sheep-csv-tsv-importer.php';
-require_once __DIR__ . '/../../plugin/yom-sheep/includes/import/class-yom-sheep-spreadsheet-importer.php';
-require_once __DIR__ . '/../../plugin/yom-sheep/includes/import/class-yom-sheep-import-router.php';
-require_once __DIR__ . '/../../plugin/yom-sheep/includes/security/class-yom-sheep-schema.php';
+require_once __DIR__ . '/../../plugin/yet-one-more-sheep/includes/import/class-yom-sheep-dataset.php';
+require_once __DIR__ . '/../../plugin/yet-one-more-sheep/includes/import/class-yom-sheep-import-limits.php';
+require_once __DIR__ . '/../../plugin/yet-one-more-sheep/includes/import/interface-yom-sheep-importer.php';
+require_once __DIR__ . '/../../plugin/yet-one-more-sheep/includes/import/class-yom-sheep-csv-tsv-importer.php';
+require_once __DIR__ . '/../../plugin/yet-one-more-sheep/includes/import/class-yom-sheep-spreadsheet-importer.php';
+require_once __DIR__ . '/../../plugin/yet-one-more-sheep/includes/import/class-yom-sheep-import-router.php';
+require_once __DIR__ . '/../../plugin/yet-one-more-sheep/includes/security/class-yom-sheep-schema.php';

@@ -46,6 +46,6 @@ echo 'json_has_raw_script=' . ( strpos( $json, '</script>' ) !== false ? 'YES-BA
 echo 'manage_cap=' . YomSheep\Security\Schema::manage_cap() . "\n";
 echo 'current_can=' . ( current_user_can( 'manage_options' ) ? 'yes' : 'no' ) . "\n";
 
-$src = file_get_contents( YOM_SHEEP_PATH . 'sheet-filter-sorter.php' );
+$src = file_get_contents( YOM_SHEEP_PATH . 'yet-one-more-sheep.php' );
 echo 'abspath_vendor_load=' . ( preg_match( '/file_exists\s*\(\s*ABSPATH\s*\.\s*[\'"]vendor/', $src ) ? 'YES-BAD' : 'no' ) . "\n";
 echo "smoke_ok\n";

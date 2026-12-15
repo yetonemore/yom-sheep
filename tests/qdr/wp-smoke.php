@@ -349,11 +349,11 @@ if ( ! is_dir( $r2_tmp ) ) {
 
 // CSV: backslash header, backslash row key, backslash cell value.
 $bs_csv = $r2_tmp . '/backslash.csv';
-file_put_contents( $bs_csv, "C:\\Path\\Header,Normal\nC:\\Catalog\\One,ok\n" );
-$bs_expected_headers = array( 'C:\Path\Header', 'Normal' );
+file_put_contents( $bs_csv, "dir\\Path\\Header,Normal\ndir\\Catalog\\One,ok\n" );
+$bs_expected_headers = array( 'dir\Path\Header', 'Normal' );
 $bs_expected_rows    = array(
 	array(
-		'C:\Path\Header' => 'C:\Catalog\One',
+		'dir\Path\Header' => 'dir\Catalog\One',
 		'Normal'         => 'ok',
 	),
 );
@@ -374,7 +374,7 @@ Frontend::instance()->render_shortcode( array( 'id' => $bs_post ) );
 $before_bs = wp_scripts()->get_data( 'yom-sheep-engine', 'before' );
 $inline_bs = is_array( $before_bs ) ? implode( "\n", $before_bs ) : (string) $before_bs;
 $decoded_bs = $decode_boot( $inline_bs );
-smoke( 'R2-B1 hydrated state keeps backslash key/value', is_array( $decoded_bs ) && isset( $decoded_bs[0]['C:\Path\Header'] ) && 'C:\Catalog\One' === $decoded_bs[0]['C:\Path\Header'] );
+smoke( 'R2-B1 hydrated state keeps backslash key/value', is_array( $decoded_bs ) && isset( $decoded_bs[0]['dir\Path\Header'] ) && 'dir\Catalog\One' === $decoded_bs[0]['dir\Path\Header'] );
 
 // XLSX + ODS with backslashes through the packaged PhpSpreadsheet importer.
 $ss_r2 = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
@@ -382,8 +382,8 @@ $sh_r2 = $ss_r2->getActiveSheet();
 $sh_r2->setTitle( 'Inventory' );
 $sh_r2->fromArray(
 	array(
-		array( 'C:\Xlsx\Header', 'Normal' ),
-		array( 'C:\Xlsx\One', 'ok' ),
+		array( 'dir\Xlsx\Header', 'Normal' ),
+		array( 'dir\Xlsx\One', 'ok' ),
 	),
 	null,
 	'A1'
@@ -393,10 +393,10 @@ $r2_ods  = $r2_tmp . '/r2.ods';
 ( new \PhpOffice\PhpSpreadsheet\Writer\Xlsx( $ss_r2 ) )->save( $r2_xlsx );
 ( new \PhpOffice\PhpSpreadsheet\Writer\Ods( $ss_r2 ) )->save( $r2_ods );
 $ss_r2->disconnectWorksheets();
-$r2_ss_headers = array( 'C:\Xlsx\Header', 'Normal' );
+$r2_ss_headers = array( 'dir\Xlsx\Header', 'Normal' );
 $r2_ss_rows    = array(
 	array(
-		'C:\Xlsx\Header' => 'C:\Xlsx\One',
+		'dir\Xlsx\Header' => 'dir\Xlsx\One',
 		'Normal'         => 'ok',
 	),
 );

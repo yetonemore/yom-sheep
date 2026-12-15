@@ -5,8 +5,8 @@
  * Resolves a vendor autoload in this order:
  *   1. First argument: extracted plugin directory, or a vendor/autoload.php path
  *   2. YOM_SHEEP_AUTOLOAD
- *   3. dist/stage/yom-sheep/vendor/autoload.php (after bin/build-plugin-zip.sh)
- *   4. plugin/yom-sheep/vendor/autoload.php
+ *   3. dist/stage/yet-one-more-sheep/vendor/autoload.php (after bin/build-plugin-zip.sh)
+ *   4. plugin/yet-one-more-sheep/vendor/autoload.php
  *
  * The autoload must provide YomSheep\Vendor\PhpOffice\PhpSpreadsheet\IOFactory
  * and must not load the global PhpOffice\ name.
@@ -32,8 +32,8 @@ if ( $autoload === '' && is_string( $env_autoload ) && $env_autoload !== '' ) {
 }
 if ( $autoload === '' ) {
 	$candidates = array(
-		dirname( __DIR__, 2 ) . '/dist/stage/yom-sheep/vendor/autoload.php',
-		dirname( __DIR__, 2 ) . '/plugin/yom-sheep/vendor/autoload.php',
+		dirname( __DIR__, 2 ) . '/dist/stage/yet-one-more-sheep/vendor/autoload.php',
+		dirname( __DIR__, 2 ) . '/plugin/yet-one-more-sheep/vendor/autoload.php',
 	);
 	foreach ( $candidates as $candidate ) {
 		if ( is_file( $candidate ) ) {

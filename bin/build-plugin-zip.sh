@@ -3,7 +3,7 @@
 #
 #   ./bin/build-plugin-zip.sh
 #
-# Stages plugin/yom-sheep (no vendor), installs the locked production
+# Stages plugin/yet-one-more-sheep (no vendor), installs the locked production
 # dependencies, records original third-party names, strips non-runtime
 # files, prefixes all six packages into YomSheep\Vendor with PHP-Scoper
 # 0.18+, regenerates the authoritative classmap, and zips with sorted
@@ -13,10 +13,10 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PLUGIN_SRC="$REPO_ROOT/plugin/yom-sheep"
+PLUGIN_SRC="$REPO_ROOT/plugin/yet-one-more-sheep"
 DIST_DIR="$REPO_ROOT/dist"
 STAGE_DIR="$DIST_DIR/stage"
-PLUGIN_SLUG="yom-sheep"
+PLUGIN_SLUG="yet-one-more-sheep"
 STAGE_PLUGIN="$STAGE_DIR/$PLUGIN_SLUG"
 ZIP_PATH="$DIST_DIR/$PLUGIN_SLUG.zip"
 CACHE_DIR="${YOM_SHEEP_BUILD_CACHE:-/tmp/yom-sheep-build-cache}"
@@ -49,7 +49,7 @@ run_build_php() {
 }
 
 echo "==> Staging plugin from: $PLUGIN_SRC"
-if [[ ! -f "$PLUGIN_SRC/yom-sheep.php" ]]; then
+if [[ ! -f "$PLUGIN_SRC/yet-one-more-sheep.php" ]]; then
   echo "ERROR: plugin bootstrap not found" >&2
   exit 1
 fi
@@ -92,7 +92,7 @@ if [[ ! -f "$STAGE_PLUGIN/vendor/autoload.php" ]]; then
 fi
 
 # Sanity: bootstrap must not load site-root vendor via ABSPATH.
-if grep -nE "file_exists\s*\(\s*ABSPATH\s*\.\s*['\"]vendor/" "$STAGE_PLUGIN/yom-sheep.php" >/dev/null 2>&1; then
+if grep -nE "file_exists\s*\(\s*ABSPATH\s*\.\s*['\"]vendor/" "$STAGE_PLUGIN/yet-one-more-sheep.php" >/dev/null 2>&1; then
   echo "ERROR: bootstrap still loads site-root vendor via ABSPATH" >&2
   exit 1
 fi

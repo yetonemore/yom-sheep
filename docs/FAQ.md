@@ -1,14 +1,14 @@
 # Frequently asked questions
 
-[Overview](../README.md) · [Install](QUICK-INSTALL.md) · [Quote setup](QUOTE-INTEGRATION.md)
+[Overview](../README.md) · [Install](QUICK-INSTALL.md) · [Quote setup](QUOTE-INTEGRATION.md) · [Known issues](KNOWN-ISSUES.md)
 
-## 1. Is Free 1.0 production-ready or already listed on WordPress.org?
+## 1. Is Free v1.0.1 already listed on WordPress.org?
 
-This is **Developer Preview · Free 1.0**, plugin version 1.0.0. It does not certify production readiness or a directory listing. Install [yom-sheep-1.0.0.zip](https://github.com/yetonemore/yom-sheep/releases/latest) from GitHub Releases, evaluate with staging data, test your theme and forms, and review the known boundaries in [SECURITY.md](../SECURITY.md).
+This is **Yet One More SheeP — Free v1.0.1 (Early Public Release)**. It does not by itself certify a WordPress.org directory listing. Install [yet-one-more-sheep-1.0.1.zip](https://github.com/yetonemore/yom-sheep/releases/latest) from GitHub Releases, evaluate with staging data, test your theme and forms, and review the known boundaries in [SECURITY.md](../SECURITY.md) and [Known issues](KNOWN-ISSUES.md).
 
 ## 2. Which files can I import?
 
-CSV, TSV, TXT, XLSX, and ODS, with column headers in the first row. CSV/TSV/TXT use the native importer. XLSX/ODS require the scoped PhpSpreadsheet bundle from the full release build and PHP extensions. `.xls` is not an allowed upload extension in this preview. The standalone web component consumes normalized JSON, not spreadsheets.
+CSV, TSV, TXT, XLSX, and ODS, with column headers in the first row. CSV/TSV/TXT use the native importer. XLSX/ODS require the scoped PhpSpreadsheet bundle from the full release build and PHP extensions. `.xls` is not an allowed upload extension in this release. The standalone web component consumes normalized JSON, not spreadsheets.
 
 ## 3. Why does XLSX/ODS fail after downloading the source?
 

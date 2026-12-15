@@ -82,7 +82,7 @@ if ( ! function_exists( 'absint' ) ) {
 	}
 }
 
-$plugin = dirname( __DIR__, 2 ) . '/plugin/yom-sheep';
+$plugin = dirname( __DIR__, 2 ) . '/plugin/yet-one-more-sheep';
 
 require_once $plugin . '/includes/import/class-yom-sheep-dataset.php';
 require_once $plugin . '/includes/import/class-yom-sheep-import-limits.php';

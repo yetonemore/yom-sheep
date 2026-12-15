@@ -23,7 +23,7 @@ use Isolated\Symfony\Component\Finder\Finder;
 
 $vendor = getenv( 'YOM_SHEEP_SCOPE_VENDOR' );
 if ( ! is_string( $vendor ) || $vendor === '' ) {
-	$vendor = dirname( __DIR__ ) . '/dist/stage/yom-sheep/vendor';
+	$vendor = dirname( __DIR__ ) . '/dist/stage/yet-one-more-sheep/vendor';
 }
 $vendor = rtrim( $vendor, '/' );
 if ( ! is_dir( $vendor ) ) {
