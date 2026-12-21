@@ -3,7 +3,7 @@
  * Plugin Name: Yet One More SheeP
  * Plugin URI: https://yetonemore.com/yom-sheep/
  * Description: Turn CSV, TSV, TXT, XLSX, or ODS spreadsheets into fast, accessible, filterable catalogs with server-verified quote requests.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 6.0
  * Requires PHP: 8.1
  * Author: Yet One More
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'YOM_SHEEP_VERSION', '1.0.1' );
+define( 'YOM_SHEEP_VERSION', '1.0.2' );
 define( 'YOM_SHEEP_DB_VERSION', '1.0.0' );
 define( 'YOM_SHEEP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'YOM_SHEEP_URL', plugin_dir_url( __FILE__ ) );

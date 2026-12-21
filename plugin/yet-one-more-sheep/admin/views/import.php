@@ -29,33 +29,23 @@ if ( ! function_exists( 'yom_sheep_render_import_tab' ) ) {
 		if ( ! in_array( $requested, $valid_ids, true ) ) {
 			$requested = 0;
 		}
-		$at_cap = count( $datasets ) >= \YomSheep\Core::max_stored_datasets();
 		?>
 <div class="yom-sheep-tab-content">
 	<div class="card" style="max-width: 640px; padding: 20px;">
 		<h2><?php echo esc_html__( 'Import a spreadsheet', 'yet-one-more-sheep' ); ?></h2>
 		<p><?php echo esc_html__( 'Upload a CSV, TSV, TXT, XLSX, or ODS file. The first row must be the column headers.', 'yet-one-more-sheep' ); ?></p>
-		<?php if ( $at_cap ) : ?>
-			<div class="notice notice-warning inline">
-				<p><?php echo esc_html__( 'The Free storage cap is full. Choose a dataset to replace, or delete one on the Datasets tab.', 'yet-one-more-sheep' ); ?></p>
-			</div>
-		<?php endif; ?>
 		<form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" enctype="multipart/form-data">
 			<input type="hidden" name="action" value="yom_sheep_import">
 			<?php wp_nonce_field( 'yom_sheep_import_nonce', 'yom_sheep_nonce' ); ?>
-			<?php if ( ! empty( $datasets ) ) : ?>
-				<p>
-					<label for="yom-sheep-replace-dataset"><strong><?php echo esc_html__( 'Replace an existing dataset', 'yet-one-more-sheep' ); ?></strong></label><br>
-					<select name="replace_dataset_id" id="yom-sheep-replace-dataset" <?php echo $at_cap ? 'required' : ''; ?>>
-						<?php if ( ! $at_cap ) : ?>
-							<option value="0" <?php selected( $requested, 0 ); ?>><?php echo esc_html__( 'Create a new staged dataset', 'yet-one-more-sheep' ); ?></option>
-						<?php endif; ?>
-						<?php foreach ( $datasets as $dataset ) : ?>
-							<option value="<?php echo esc_attr( (string) $dataset->ID ); ?>" <?php selected( $requested, (int) $dataset->ID ); ?>><?php echo esc_html( $dataset->post_title ); ?></option>
-						<?php endforeach; ?>
-					</select>
-				</p>
-			<?php endif; ?>
+			<p>
+				<label for="yom-sheep-replace-dataset"><strong><?php echo esc_html__( 'Replace an existing dataset', 'yet-one-more-sheep' ); ?></strong></label><br>
+				<select name="replace_dataset_id" id="yom-sheep-replace-dataset">
+					<option value="0" <?php selected( $requested, 0 ); ?>><?php echo esc_html__( 'Create a new staged dataset', 'yet-one-more-sheep' ); ?></option>
+					<?php foreach ( $datasets as $dataset ) : ?>
+						<option value="<?php echo esc_attr( (string) $dataset->ID ); ?>" <?php selected( $requested, (int) $dataset->ID ); ?>><?php echo esc_html( $dataset->post_title ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</p>
 			<p>
 				<label for="yom-sheep-file"><?php echo esc_html__( 'Spreadsheet file', 'yet-one-more-sheep' ); ?></label><br>
 				<input id="yom-sheep-file" type="file" name="yom_sheep_file" accept=".csv,.tsv,.txt,.xlsx,.ods" required>

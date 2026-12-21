@@ -1,6 +1,6 @@
-# Known issues — Yet One More SheeP — Free v1.0.1 (Early Public Release)
+# Known issues — Yet One More SheeP — v1.0.2 (Early Public Release)
 
-These are the limits to know before you rely on 1.0.1. Full trust boundaries are in [SECURITY.md](../SECURITY.md). Report a new product issue on [GitHub Issues](https://github.com/yetonemore/yom-sheep/issues). Send suspected vulnerabilities privately, as [SECURITY.md](../SECURITY.md) describes. Do not post passwords, customer spreadsheets, or private site details in a public issue.
+These are the limits to know before you rely on 1.0.2. Full trust boundaries are in [SECURITY.md](../SECURITY.md). Report a new product issue on [GitHub Issues](https://github.com/yetonemore/yom-sheep/issues). Send suspected vulnerabilities privately, as [SECURITY.md](../SECURITY.md) describes. Do not post passwords, customer spreadsheets, or private site details in a public issue.
 
 ## Legacy `.xls` files are not supported
 
@@ -8,7 +8,7 @@ Accepted formats are CSV, TSV, TXT, XLSX, and ODS. Yet One More SheeP does not i
 
 ## Gravity Forms is not yet fully live-tested
 
-Contact Form 7 and the built-in **Native email form** were exercised on WordPress 7.2 for 1.0.1. A tampered browser payload was replaced with the stored catalog line before mail was sent. Gravity Forms is implemented and covered by unit tests, and it has not had that same live submission pass. Test Gravity Forms on a staging site before you rely on it. Check the payload field, the quote page, and the notification body.
+Contact Form 7 and the built-in **Native email form** were exercised on WordPress 7.2. A tampered browser payload was replaced with the stored catalog line before mail was sent. Version 1.0.2 repeats that check with two published catalogs at once. Gravity Forms is implemented and covered by unit tests, and it has not had that same live submission pass. Test Gravity Forms on a staging site before you rely on it. Check the payload field, the quote page, and the notification body.
 
 ## Hidden columns of Published rows reach the browser
 

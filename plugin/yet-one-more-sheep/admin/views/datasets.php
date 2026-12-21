@@ -42,25 +42,14 @@ if ( ! function_exists( 'yom_sheep_render_datasets_tab' ) ) {
 				'order'       => 'DESC',
 			)
 		);
-		$stored    = is_array( $datasets ) ? count( $datasets ) : 0;
-		$max_store = \YomSheep\Core::max_stored_datasets();
-		$max_pub   = \YomSheep\Core::max_published_datasets();
+		$datasets        = is_array( $datasets ) ? $datasets : array();
+		$published_ids   = \YomSheep\Core::published_ids();
+		$default_id      = \YomSheep\Core::get_published_dataset_id();
+		$multi_published = count( $published_ids ) > 1;
 		?>
 <div class="yom-sheep-tab-content">
 	<h2><?php echo esc_html__( 'Datasets', 'yet-one-more-sheep' ); ?></h2>
-	<p>
-		<?php
-		echo esc_html(
-			sprintf(
-				/* translators: 1: stored count, 2: storage cap, 3: published cap */
-				__( 'Free stores up to %2$d datasets total (%1$d stored now). At most %3$d can be published. Importing at the cap replaces one dataset or you delete one first.', 'yet-one-more-sheep' ),
-				$stored,
-				$max_store,
-				$max_pub
-			)
-		);
-		?>
-	</p>
+	<p><?php echo esc_html__( 'Store and publish as many catalogs as this site needs. Embed any published dataset with its shortcode, such as [yet_one_more_sheep id="123"], or with the Yet One More SheeP Catalog block. A bare [yet_one_more_sheep] or [yom_sheep], and a block with dataset ID 0, displays the default published catalog. Publishing a dataset makes it the default.', 'yet-one-more-sheep' ); ?></p>
 		<?php if ( empty( $datasets ) ) : ?>
 		<div class="notice notice-warning inline">
 			<p><?php echo esc_html__( 'No datasets yet. Import a spreadsheet to create the first staged dataset.', 'yet-one-more-sheep' ); ?></p>
@@ -91,12 +80,16 @@ if ( ! function_exists( 'yom_sheep_render_datasets_tab' ) ) {
 							$decoded = json_decode( $rows, true );
 							$rows    = is_array( $decoded ) ? $decoded : array();
 						}
-						$count = is_array( $rows ) ? count( $rows ) : 0;
-						$code  = '[yom_sheep id="' . $post_id . '"]';
+						$count        = is_array( $rows ) ? count( $rows ) : 0;
+						$code         = '[yet_one_more_sheep id="' . $post_id . '"]';
+						$status_label = 'published' === $status ? __( 'Published', 'yet-one-more-sheep' ) : __( 'Staged', 'yet-one-more-sheep' );
+						if ( 'published' === $status && $multi_published && $post_id === $default_id ) {
+							$status_label .= ' ' . __( '(Default)', 'yet-one-more-sheep' );
+						}
 						?>
 						<tr>
 							<th scope="row"><?php echo esc_html( $dataset->post_title ); ?></th>
-							<td><span role="status"><?php echo esc_html( 'published' === $status ? __( 'Published', 'yet-one-more-sheep' ) : __( 'Staged', 'yet-one-more-sheep' ) ); ?></span></td>
+							<td><span role="status"><?php echo esc_html( $status_label ); ?></span></td>
 							<td><?php echo esc_html( (string) $count ); ?></td>
 							<td>
 								<code id="yom-sheep-sc-<?php echo esc_attr( (string) $post_id ); ?>"><?php echo esc_html( $code ); ?></code>

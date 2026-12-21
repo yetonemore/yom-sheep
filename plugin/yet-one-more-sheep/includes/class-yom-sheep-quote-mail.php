@@ -121,30 +121,40 @@ class Quote_Mail {
 	 * @return string[]
 	 */
 	private static function cf7_quote_classes() {
-		$classes = array( 'yom-sheep-quote-data', 'nyu-sfs-quote-data' );
-		$custom  = self::published_target_class();
-		if ( $custom !== '' ) {
-			$classes[] = $custom;
-		}
-		return array_values( array_unique( $classes ) );
+		$classes = array_merge(
+			array( 'yom-sheep-quote-data', 'nyu-sfs-quote-data' ),
+			self::published_target_classes()
+		);
+		return array_values( array_unique( array_filter( $classes ) ) );
 	}
 
 	/**
-	 * Target class stored on the published dataset, or an empty string.
+	 * Target classes stored across all published datasets.
 	 *
-	 * @return string
+	 * @return string[]
 	 */
-	private static function published_target_class() {
+	private static function published_target_classes() {
 		if ( ! class_exists( Core::class ) || ! function_exists( 'get_post_meta' ) ) {
-			return '';
+			return array();
 		}
-		$published = Core::get_published_dataset_id();
-		if ( $published < 1 ) {
-			return '';
+		$ids     = method_exists( Core::class, 'published_ids' ) ? Core::published_ids() : array();
+		$default = Core::get_published_dataset_id();
+		if ( $default > 0 && ! in_array( $default, $ids, true ) ) {
+			$ids[] = $default;
 		}
-		$quote = self::decode_meta( get_post_meta( $published, '_yom_sheep_quote_settings', true ) );
-		$quote = Schema::sanitize_quote_settings( is_array( $quote ) ? $quote : array() );
-		return isset( $quote['target_class'] ) ? (string) $quote['target_class'] : '';
+		$classes = array();
+		foreach ( $ids as $published ) {
+			$published = absint( $published );
+			if ( $published < 1 ) {
+				continue;
+			}
+			$quote = self::decode_meta( get_post_meta( $published, '_yom_sheep_quote_settings', true ) );
+			$quote = Schema::sanitize_quote_settings( is_array( $quote ) ? $quote : array() );
+			if ( ! empty( $quote['target_class'] ) ) {
+				$classes[] = (string) $quote['target_class'];
+			}
+		}
+		return array_values( array_unique( $classes ) );
 	}
 
 	/**
@@ -168,11 +178,14 @@ class Quote_Mail {
 		if ( in_array( $name, array( 'yom_sheep_quote_payload', 'nyu_sfs_quote_payload' ), true ) ) {
 			return true;
 		}
-		$needles = array( 'yom-sheep-quote-data', 'nyu-sfs-quote-data' );
-		$custom  = self::published_target_class();
-		if ( $custom !== '' ) {
-			$needles[] = $custom;
-		}
+		$needles = array_values(
+			array_unique(
+				array_merge(
+					array( 'yom-sheep-quote-data', 'nyu-sfs-quote-data' ),
+					self::published_target_classes()
+				)
+			)
+		);
 		foreach ( $needles as $needle ) {
 			if ( $needle !== '' && false !== strpos( $class, $needle ) ) {
 				return true;

@@ -2,9 +2,9 @@
 
 [Overview](../README.md) · [Install](QUICK-INSTALL.md) · [Quote setup](QUOTE-INTEGRATION.md) · [Known issues](KNOWN-ISSUES.md)
 
-## 1. Is Free v1.0.1 already listed on WordPress.org?
+## 1. Is v1.0.2 already listed on WordPress.org?
 
-This is **Yet One More SheeP — Free v1.0.1 (Early Public Release)**. It does not by itself certify a WordPress.org directory listing. Install [yet-one-more-sheep-1.0.1.zip](https://github.com/yetonemore/yom-sheep/releases/latest) from GitHub Releases, evaluate with staging data, test your theme and forms, and review the known boundaries in [SECURITY.md](../SECURITY.md) and [Known issues](KNOWN-ISSUES.md).
+This is **Yet One More SheeP — v1.0.2 (Early Public Release)**. It does not by itself certify a WordPress.org directory listing. Install [yet-one-more-sheep-1.0.2.zip](https://github.com/yetonemore/yom-sheep/releases/latest) from GitHub Releases, evaluate with staging data, test your theme and forms, and review the known boundaries in [SECURITY.md](../SECURITY.md) and [Known issues](KNOWN-ISSUES.md). If you tested the v1.0.0 `yom-sheep` preview ZIP, deactivate that copy before installing `yet-one-more-sheep-1.0.2.zip`, and back up the spreadsheet before using Delete.
 
 ## 2. Which files can I import?
 
@@ -14,13 +14,13 @@ CSV, TSV, TXT, XLSX, and ODS, with column headers in the first row. CSV/TSV/TXT 
 
 The release ZIP from [GitHub Releases](https://github.com/yetonemore/yom-sheep/releases/latest) includes the scoped vendor bundle. A source checkout does not include `vendor/`. Use the [full build procedure](QUICK-INSTALL.md#build-the-complete-distribution-from-source) or the release ZIP. A plain Composer install provides unscoped classes and is not enough; the importer expects `YomSheep\Vendor` classes. A CSV/TSV-only source trial remains possible.
 
-## 4. What are the Free limits?
+## 4. How many catalogs can I store, and what are the import guardrails?
 
-Three stored datasets and one Published catalog. Default import bounds are 8 MiB, 15,000 data rows, 100 columns, 500,000 processed cells, and a 4,000-byte cell/header check. Hosting limits can be lower. The whole Published dataset is sent to the browser, so evaluate realistic sizes on low-powered devices.
+Store and publish as many catalogs as the site needs. Each published dataset has its own `[yet_one_more_sheep id="123"]` shortcode and Gutenberg block ID. A bare `[yet_one_more_sheep]` or `[yom_sheep]`, and block ID 0, shows the default published catalog. Publishing a dataset makes it the default; if that default is unpublished or deleted, the highest-ID remaining published catalog becomes the default. Technical import guardrails are 8 MiB, 15,000 data rows, 100 columns, 500,000 processed cells, and a 4,000-byte cell/header check. They protect PHP memory and browser performance and are adjustable with WordPress filters such as `yom_sheep_max_upload_bytes` and `yom_sheep_max_import_rows`. Hosting limits can be lower. Each whole Published dataset is sent to the browser, so evaluate realistic sizes on low-powered devices.
 
 ## 5. Why is my shortcode or block empty?
 
-A Staged dataset is not published to visitors. Publish it, verify the ID, and check the public page with JavaScript enabled. An ID of `0` uses the Published dataset. Purge page caches after publication changes. An administrator's unpublished-catalog notice does not mean visitors can see it.
+A Staged dataset is not published to visitors. Publish it, verify the ID, and check the public page with JavaScript enabled. An ID of `0`, and a bare `[yet_one_more_sheep]` or `[yom_sheep]`, uses the default published catalog. Purge page caches after publication changes. An administrator's unpublished-catalog notice does not mean visitors can see it.
 
 ## 6. How do I replace a spreadsheet without changing the embed?
 
@@ -72,7 +72,7 @@ Deactivation preserves catalog data; uninstall removes plugin options (including
 
 ## 18. Can I upgrade an older alpha installation?
 
-Free 1.0 includes migration for legacy dataset/options/meta identifiers and accepts old shortcode/payload aliases. Back up the database and test the upgrade on a copy. Use the current `yom_sheep` shortcode for new pages; legacy grid/table suffixes do not force the layout.
+Version 1.0 includes migration for legacy dataset, option, and meta identifiers and accepts old shortcode and payload aliases. Back up the database and test the upgrade on a copy. Use `[yet_one_more_sheep]` or `[yom_sheep]` for new pages. Legacy grid and table suffixes do not force the layout. If you still have the v1.0.0 `yom-sheep` preview, deactivate it before installing `yet-one-more-sheep-1.0.2.zip`.
 
 ## 19. Does this replace WooCommerce, checkout, or inventory management?
 

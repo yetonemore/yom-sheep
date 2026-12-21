@@ -1,6 +1,6 @@
-# Yet One More SheeP — Free v1.0.1 (Early Public Release)
+# Yet One More SheeP — v1.0.2 (Early Public Release)
 
-> **Version 1.0.1.** Requires **WordPress 6.0+** (tested up to **7.2**) and **PHP 8.1+**. The WordPress.org folder and text domain are `yet-one-more-sheep`. Evaluate on a staging site with non-sensitive data and backups. This repository is not itself a WordPress.org listing.
+> **Version 1.0.2.** Requires **WordPress 6.0+** (tested up to **7.2**) and **PHP 8.1+**. The WordPress.org folder and text domain are `yet-one-more-sheep`. Evaluate on a staging site with non-sensitive data and backups. This repository is not itself a WordPress.org listing.
 
 Yet One More SheeP turns **CSV, TSV, TXT, XLSX, and ODS spreadsheets** into searchable, filterable WordPress catalogs with keyboard controls. Legacy Excel `.xls` files are not supported. Visitors can search, filter, switch between Card Grid and Sortable Table, select quantities, and request a quote through the built-in **Native email form**, **Contact Form 7**, or **Gravity Forms**. WordPress rebuilds quote lines from stored catalog data rather than trusting browser-supplied prices or names.
 
@@ -8,12 +8,12 @@ Yet One More SheeP turns **CSV, TSV, TXT, XLSX, and ODS spreadsheets** into sear
 - [Public source repository](https://github.com/yetonemore/yom-sheep)
 - License: **GPL-2.0-or-later**; bundled dependencies retain their own licenses.
 
-## What Free v1.0.1 includes
+## What v1.0.2 includes
 
-- Up to **3 stored datasets**, with **1 Published catalog** at a time; new imports are Staged.
+- Store and publish as many catalogs as the site needs. New imports are Staged. Each published dataset keeps its own shortcode and block ID. A bare `[yet_one_more_sheep]` or `[yom_sheep]`, and block ID 0, shows the default published catalog. Publishing a dataset makes it the default.
 - Native CSV/TSV/TXT import; XLSX/ODS through plugin-local, namespace-isolated PhpSpreadsheet in the built distribution.
 - Column mapping, sidebar facets, Card Grid and Sortable Table layouts, search, pagination, image viewing, and quote carts.
-- Import bounds: **8 MiB**, **15,000** rows, **100** columns, **500,000** processed cells, and a **4,000-byte** cell/header check. Hosting limits can be lower.
+- Technical import guardrails: **8 MiB**, **15,000** rows, **100** columns, **500,000** processed cells, and a **4,000-byte** cell/header check. They protect PHP memory and browser performance and are adjustable with WordPress filters such as `yom_sheep_max_upload_bytes` and `yom_sheep_max_import_rows`. Hosting limits can be lower.
 - WordPress shortcode and dynamic Gutenberg block, plus a portable vanilla-JavaScript engine and `<yom-sheep>` demo.
 - Keyboard controls, focus management, result announcements, logical-direction styles, and reduced-motion handling. Test accessibility with your theme; no conformance certification is claimed.
 - No plugin telemetry. Mail uses your WordPress/form-provider infrastructure; configured external images and links may contact other hosts.
@@ -26,9 +26,9 @@ Requires **WordPress 6.0+**, tested up to **7.2**, and **PHP 8.1+**.
 
 ### WordPress release ZIP
 
-Download [yet-one-more-sheep-1.0.1.zip](https://github.com/yetonemore/yom-sheep/releases/latest) (1529944 bytes, SHA-256 `5f9f5be9a8c8e5a07baee03630cb316d3502562fac09f4500ad7673f1551f1a0`) → **Plugins → Add New → Upload Plugin → Activate**.
+Download [yet-one-more-sheep-1.0.2.zip](https://github.com/yetonemore/yom-sheep/releases/latest) (1,530,965 bytes, SHA-256 `0c09896852e361a826edcdb7baa3915c55a12096871105acbf1f4e0d579e0355`) → **Plugins → Add New → Upload Plugin → Activate**.
 
-Because the permanent plugin folder changed from `yom-sheep` to `yet-one-more-sheep`, deactivate the old preview first; do not click Delete in WordPress Admin before backing up your spreadsheet, because the old preview's uninstall script removes plugin datasets.
+If you tested the v1.0.0 `yom-sheep` preview ZIP, deactivate that copy first. Do not click Delete in WordPress Admin before backing up your spreadsheet, because the old preview's uninstall script removes plugin datasets. Install `yet-one-more-sheep-1.0.2.zip` after that.
 
 That ZIP is the installable plugin, including workbook import. A repository source archive is not that file and does not contain `vendor/`.
 
@@ -41,14 +41,15 @@ For a CSV/TSV-only source trial, copy `plugin/yet-one-more-sheep/` into a stagin
 ### First catalog
 
 1. Open **Yet One More SheeP → Import**, upload a sheet, and configure its column roles.
-2. On **Datasets**, set it to **Published**. New imports remain Staged until you publish them. Staged is not published to visitors.
-3. Add a Shortcode block containing `[yet_one_more_sheep]` or `[yom_sheep]`, or insert **Yet One More SheeP Catalog** from the block inserter. Choose Card Grid or Sortable Table on the dataset.
+2. On **Datasets**, publish every catalog visitors should see. New imports remain Staged until you publish them. Staged is not published to visitors. Publishing a dataset makes it the default.
+3. Add a Shortcode block containing `[yet_one_more_sheep]` or `[yom_sheep]` for the default catalog, `[yet_one_more_sheep id="123"]` for one published dataset, or insert **Yet One More SheeP Catalog** from the block inserter. Choose Card Grid or Sortable Table on the dataset.
 
 Shortcode examples:
 
 ```text
+[yet_one_more_sheep]
 [yom_sheep]
-[yom_sheep id="123" layout="grid" full_bleed="off"]
+[yet_one_more_sheep id="123" layout="grid" full_bleed="off"]
 [yom_sheep layout="table" full_bleed="on"]
 ```
 

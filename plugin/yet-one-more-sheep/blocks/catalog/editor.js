@@ -28,7 +28,7 @@
 						{ title: wp.i18n.__( 'Yet One More SheeP', 'yet-one-more-sheep' ), initialOpen: true },
 						el(wp.components.TextControl, {
 							label: wp.i18n.__( 'Dataset ID', 'yet-one-more-sheep' ),
-							help: wp.i18n.__( '0 uses the published dataset.', 'yet-one-more-sheep' ),
+							help: wp.i18n.__( '0 uses the default published catalog.', 'yet-one-more-sheep' ),
 							type: 'number',
 							min: 0,
 							value: String(attributes.datasetId || 0),

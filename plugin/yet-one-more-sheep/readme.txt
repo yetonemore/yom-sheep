@@ -4,7 +4,7 @@ Tags: spreadsheet, catalog, filter, quote, csv
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Turn CSV, TSV, TXT, XLSX, or ODS spreadsheets into searchable, filterable catalo
 
 == Description ==
 
-Yet One More SheeP imports a spreadsheet and publishes one filterable catalog. Free stores up to 3 datasets. A new import is Staged. At most one dataset is Published at a time, and only a Published dataset is visible to visitors.
+Yet One More SheeP imports spreadsheets into filterable catalogs. Store and publish as many catalogs as the site needs. A new import is Staged and stays hidden from visitors until you publish it. Each published dataset has its own `[yet_one_more_sheep id="123"]` shortcode and Gutenberg block ID. A bare `[yet_one_more_sheep]` or `[yom_sheep]`, and block ID 0, shows the default published catalog. Publishing a dataset makes it the default.
 
 Visitors can request a quote from the built-in Native email form. The server rebuilds every mailed line from the stored dataset before WordPress sends it with `wp_mail`. Contact Form 7 and Gravity Forms can be used instead of the built-in form. Yet One More SheeP does not send telemetry and does not phone home.
 
@@ -31,8 +31,8 @@ All Published catalog rows reach the browser, including hidden columns. Remove p
 
 1. Upload the `yet-one-more-sheep` folder to `/wp-content/plugins/`, or upload the release ZIP from Plugins → Add New → Upload Plugin. The main file is `yet-one-more-sheep.php`.
 2. Activate Yet One More SheeP.
-3. Import a spreadsheet, configure the columns, and set the dataset to Published. Staged datasets are not published to visitors.
-4. Add the shortcode `[yet_one_more_sheep]` or `[yom_sheep]`, or the Yet One More SheeP Catalog block, to a page. Legacy aliases `[nyu_sfs]`, `[nyu_sfs_grid]`, and `[nyu_sfs_table]` call the same renderer.
+3. Import a spreadsheet, configure the columns, and publish the catalogs visitors should see. Staged datasets are not published to visitors. Publishing a dataset makes it the default.
+4. Add `[yet_one_more_sheep]` or `[yom_sheep]` for the default published catalog, `[yet_one_more_sheep id="123"]` for one published dataset, or the Yet One More SheeP Catalog block. Legacy aliases `[nyu_sfs]`, `[nyu_sfs_grid]`, and `[nyu_sfs_table]` call the same renderer.
 
 The plugin text domain is `yet-one-more-sheep`. WordPress.org language packs use that slug. Documentation: https://yetonemore.com/yom-sheep/
 
@@ -42,11 +42,11 @@ If you tested the earlier v1.0.0 `yom-sheep` preview ZIP, deactivate that copy f
 
 = Which file formats can I import, and what are the limits? =
 
-CSV, TSV, TXT, XLSX, and ODS. The first row must be the headers. Free accepts files up to 8 MiB, 15,000 data rows, 100 columns, 500,000 processed cells, and a 4,000-byte cell/header check. XLSX and ODS also need the PHP `ext-zip` and `ext-xml` extensions.
+CSV, TSV, TXT, XLSX, and ODS. The first row must be the headers. Technical import guardrails are 8 MiB, 15,000 data rows, 100 columns, 500,000 processed cells, and a 4,000-byte cell/header check. They protect PHP memory and browser performance. Developers can adjust them with the `yom_sheep_max_upload_bytes`, `yom_sheep_max_import_rows`, `yom_sheep_max_import_columns`, `yom_sheep_max_import_cells`, and `yom_sheep_max_cell_chars` filters. XLSX and ODS also need the PHP `ext-zip` and `ext-xml` extensions.
 
 = What is the difference between Staged and Published? =
 
-Free stores up to 3 datasets. A new import is Staged and is not published to visitors. Data is stored in WordPress. Published catalog rows are delivered to visitors' browsers, including hidden columns. At most one dataset can be Published, and that is the catalog visitors see. Publishing a second dataset returns the previous one to Staged. Replacing a dataset updates its rows and keeps its current status. At the 3-dataset cap, replace or delete one before importing another.
+Store and publish as many catalogs as the site needs. A new import is Staged and is not published to visitors. Data is stored in WordPress. Published catalog rows are delivered to visitors' browsers, including hidden columns. Each published dataset stays published until you unpublish or delete it, and each one has its own shortcode and block ID. A bare `[yet_one_more_sheep]`, `[yom_sheep]`, or block ID 0 shows the default published catalog. Publishing a dataset makes it the default. If that default is unpublished or deleted, the highest-ID remaining published catalog becomes the default. Replacing a dataset updates its rows and keeps its current status.
 
 = What is the difference between the Native email form, Contact Form 7, and Gravity Forms? =
 
@@ -58,7 +58,7 @@ No. The browser may send row numbers, quantities, and a short note. Yet One More
 
 = Should I use the Gutenberg block or the shortcode? =
 
-Either one. The Yet One More SheeP Catalog block has a dataset ID (0 uses the Published dataset), a layout override, and an optional Full bleed selector. `[yet_one_more_sheep]` and `[yom_sheep]` render the same published catalog. `[yom_sheep id="123"]` shows that dataset only when it is Published. The legacy aliases `[nyu_sfs]`, `[nyu_sfs_grid]`, and `[nyu_sfs_table]` stay registered.
+Either one. The Yet One More SheeP Catalog block has a dataset ID (0 uses the default published catalog), a layout override, and an optional Full bleed selector. `[yet_one_more_sheep]` and `[yom_sheep]` render that default catalog. `[yet_one_more_sheep id="123"]` shows that dataset only when it is Published. The legacy aliases `[nyu_sfs]`, `[nyu_sfs_grid]`, and `[nyu_sfs_table]` stay registered.
 
 = Does Yet One More SheeP send visitor data anywhere else? =
 
@@ -84,6 +84,9 @@ Yes. Strings use the `yet-one-more-sheep` text domain. The plugin folder name is
 
 == Changelog ==
 
+= 1.0.2 =
+* Remove dataset storage and simultaneous-publication caps so sites can store and publish multiple catalogs freely. Display `[yet_one_more_sheep id="..."]` in the Datasets table and show a Default badge when multiple catalogs are published. Document import bounds as developer-filterable performance guardrails.
+
 = 1.0.1 =
 * Permanent slug and folder `yet-one-more-sheep`, main file `yet-one-more-sheep.php`, and text domain `yet-one-more-sheep`. `[yet_one_more_sheep]` renders the same catalog as `[yom_sheep]`. Stored datasets, post meta, and options are unchanged.
 * Upgrade note: because the folder changed from `yom-sheep`, deactivate an older preview ZIP first. Do not click Delete before backing up the spreadsheet. The old preview uninstall script removes plugin datasets.
@@ -94,4 +97,4 @@ Yes. Strings use the `yet-one-more-sheep` text domain. The plugin folder name is
 * Directory readme for 1.0.1, including screenshots. Accepted imports remain CSV, TSV, TXT, XLSX, and ODS.
 
 = 1.0.0 =
-* Developer Preview · Free 1.0 source publication.
+* Initial v1.0.0 developer preview source publication.

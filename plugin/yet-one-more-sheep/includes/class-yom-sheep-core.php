@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin core: dataset storage, publish state, and Free limits (BL-009).
+ * Plugin core: dataset storage and publish state.
  *
  * @package YomSheep
  */
@@ -57,47 +57,6 @@ class Core {
 	 */
 	public static function cpt() {
 		return 'yom_sheep_dataset';
-	}
-
-	/**
-	 * Free stores this many datasets in total. Pro raises the filter.
-	 *
-	 * @return int
-	 */
-	public static function max_staged_datasets() {
-		$limit = (int) apply_filters( 'yom_sheep_max_staged_datasets', 3 );
-		return $limit > 0 ? $limit : 3;
-	}
-
-	/**
-	 * How many of the stored datasets may be published at once.
-	 *
-	 * @return int
-	 */
-	public static function max_published_datasets() {
-		$limit = (int) apply_filters( 'yom_sheep_max_published_datasets', 1 );
-		return $limit < 0 ? 0 : $limit;
-	}
-
-	/**
-	 * Total stored datasets. Published rows count toward this cap.
-	 *
-	 * @return int
-	 */
-	public static function max_stored_datasets() {
-		return self::max_staged_datasets();
-	}
-
-	/**
-	 * @param int  $total_count Datasets already stored.
-	 * @param bool $replacing   True when an existing dataset is overwritten.
-	 * @return bool
-	 */
-	public static function import_slot_open( $total_count, $replacing ) {
-		if ( $replacing ) {
-			return true;
-		}
-		return (int) $total_count < self::max_stored_datasets();
 	}
 
 	/**
@@ -159,7 +118,7 @@ class Core {
 	}
 
 	/**
-	 * Single source of truth for the published dataset.
+	 * Default published dataset for a bare shortcode or block ID 0.
 	 *
 	 * @return int Post ID, or 0 when none is published.
 	 */
@@ -171,26 +130,24 @@ class Core {
 		if ( ! function_exists( 'get_posts' ) ) {
 			return 0;
 		}
-		// phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Bounded repair when yom_sheep_published_id is stale. Free stores at most a handful of datasets.
+		// phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Bounded default lookup of private catalog CPTs when yom_sheep_published_id is missing or unpublished.
 		$found = get_posts(
 			array(
 				'post_type'   => self::cpt(),
 				'post_status' => array( 'private', 'publish', 'draft', 'pending' ),
-				'numberposts' => 5,
+				'numberposts' => 1,
+				'orderby'     => 'ID',
+				'order'       => 'DESC',
 				'fields'      => 'ids',
 				'meta_key'    => '_yom_sheep_status',
 				'meta_value'  => 'published',
 			)
 		);
 		// phpcs:enable WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-		if ( is_array( $found ) ) {
-			foreach ( $found as $candidate ) {
-				$candidate = (int) $candidate;
-				if ( self::is_dataset_published( $candidate ) ) {
-					update_option( 'yom_sheep_published_id', $candidate );
-					return $candidate;
-				}
-			}
+		$candidate = ( is_array( $found ) && isset( $found[0] ) ) ? (int) $found[0] : 0;
+		if ( self::is_dataset_published( $candidate ) ) {
+			update_option( 'yom_sheep_published_id', $candidate );
+			return $candidate;
 		}
 		return 0;
 	}
@@ -216,7 +173,7 @@ class Core {
 		if ( ! function_exists( 'get_posts' ) ) {
 			return array();
 		}
-		// phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Bounded repair when yom_sheep_published_id is stale. Free stores at most a handful of datasets.
+		// phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Bounded admin lookup of private catalog CPTs.
 		$ids = get_posts(
 			array(
 				'post_type'   => self::cpt(),
@@ -242,7 +199,9 @@ class Core {
 	}
 
 	/**
-	 * Publish one dataset and demote extras down to the Free/Pro cap.
+	 * Publish a dataset and make it the default for a bare shortcode or block ID 0.
+	 *
+	 * Other published datasets stay published.
 	 *
 	 * @param int $post_id Dataset id.
 	 * @return bool
@@ -250,23 +209,6 @@ class Core {
 	public static function publish_dataset( $post_id ) {
 		$post_id = (int) $post_id;
 		if ( ! function_exists( 'get_post_type' ) || get_post_type( $post_id ) !== self::cpt() ) {
-			return false;
-		}
-		$max     = self::max_published_datasets();
-		$current = self::published_ids();
-		if ( ! in_array( $post_id, $current, true ) && count( $current ) >= $max ) {
-			foreach ( $current as $old_id ) {
-				if ( count( $current ) < $max ) {
-					break;
-				}
-				if ( (int) $old_id === $post_id ) {
-					continue;
-				}
-				update_post_meta( $old_id, '_yom_sheep_status', 'staged' );
-				$current = array_values( array_diff( $current, array( (int) $old_id ) ) );
-			}
-		}
-		if ( ! in_array( $post_id, $current, true ) && count( $current ) >= $max ) {
 			return false;
 		}
 		update_post_meta( $post_id, '_yom_sheep_status', 'published' );

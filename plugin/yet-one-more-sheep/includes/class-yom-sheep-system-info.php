@@ -252,15 +252,27 @@ class System_Info {
 	}
 
 	/**
-	 * @param string $provider Raw provider.
+	 * @param string $provider Raw provider or comma-separated active providers.
 	 * @return string
 	 */
 	private static function provider_token( $provider ) {
 		$provider = trim( $provider );
-		if ( ! in_array( $provider, array( 'none', 'off', 'native', 'cf7', 'gf' ), true ) ) {
+		if ( in_array( $provider, array( 'none', 'off', 'native', 'cf7', 'gf' ), true ) ) {
+			return $provider;
+		}
+		if ( false === strpos( $provider, ',' ) ) {
 			return 'none';
 		}
-		return $provider;
+		$valid = array();
+		foreach ( explode( ',', $provider ) as $part ) {
+			$token = trim( $part );
+			if ( in_array( $token, array( 'native', 'cf7', 'gf' ), true ) ) {
+				$valid[] = $token;
+			}
+		}
+		$valid = array_values( array_unique( $valid ) );
+		sort( $valid );
+		return empty( $valid ) ? 'none' : implode( ', ', $valid );
 	}
 
 	/**

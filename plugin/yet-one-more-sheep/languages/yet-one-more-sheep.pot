@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T19:14:09+00:00\n"
-"Project-Id-Version: Yet One More SheeP 1.0.1\n"
+"POT-Creation-Date: 2026-12-21T06:05:16+00:00\n"
+"Project-Id-Version: Yet One More SheeP 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yet-one-more-sheep\n"
 "X-Domain: yet-one-more-sheep\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -47,79 +47,81 @@ msgstr ""
 msgid "Delete this dataset? This cannot be undone."
 msgstr ""
 
-#: admin/views/datasets.php:50
+#: admin/views/datasets.php:51
 #: admin/views/header.php:21
 msgid "Datasets"
 msgstr ""
 
-#. translators: 1: stored count, 2: storage cap, 3: published cap
-#: admin/views/datasets.php:56
-#, php-format
-msgid "Free stores up to %2$d datasets total (%1$d stored now). At most %3$d can be published. Importing at the cap replaces one dataset or you delete one first."
+#: admin/views/datasets.php:52
+msgid "Store and publish as many catalogs as this site needs. Embed any published dataset with its shortcode, such as [yet_one_more_sheep id=\"123\"], or with the Yet One More SheeP Catalog block. A bare [yet_one_more_sheep] or [yom_sheep], and a block with dataset ID 0, displays the default published catalog. Publishing a dataset makes it the default."
 msgstr ""
 
-#: admin/views/datasets.php:66
+#: admin/views/datasets.php:55
 msgid "No datasets yet. Import a spreadsheet to create the first staged dataset."
 msgstr ""
 
-#: admin/views/datasets.php:71
+#: admin/views/datasets.php:60
 msgid "Stored Yet One More SheeP datasets"
 msgstr ""
 
-#: admin/views/datasets.php:74
+#: admin/views/datasets.php:63
 msgid "Dataset"
 msgstr ""
 
-#: admin/views/datasets.php:75
+#: admin/views/datasets.php:64
 msgid "Status"
 msgstr ""
 
-#: admin/views/datasets.php:76
+#: admin/views/datasets.php:65
 msgid "Rows"
 msgstr ""
 
-#: admin/views/datasets.php:77
+#: admin/views/datasets.php:66
 #: admin/views/quickstart.php:37
 msgid "Shortcode"
 msgstr ""
 
-#: admin/views/datasets.php:78
+#: admin/views/datasets.php:67
 msgid "Actions"
 msgstr ""
 
-#: admin/views/datasets.php:99
+#: admin/views/datasets.php:85
 msgid "Published"
 msgstr ""
 
-#: admin/views/datasets.php:99
+#: admin/views/datasets.php:85
 msgid "Staged"
 msgstr ""
 
-#: admin/views/datasets.php:103
+#: admin/views/datasets.php:87
+msgid "(Default)"
+msgstr ""
+
+#: admin/views/datasets.php:96
 msgid "Copied"
 msgstr ""
 
-#: admin/views/datasets.php:103
+#: admin/views/datasets.php:96
 msgid "Copy"
 msgstr ""
 
-#: admin/views/datasets.php:107
+#: admin/views/datasets.php:100
 msgid "Unpublish"
 msgstr ""
 
-#: admin/views/datasets.php:109
+#: admin/views/datasets.php:102
 msgid "Publish"
 msgstr ""
 
-#: admin/views/datasets.php:111
+#: admin/views/datasets.php:104
 msgid "Configure"
 msgstr ""
 
-#: admin/views/datasets.php:112
+#: admin/views/datasets.php:105
 msgid "Replace"
 msgstr ""
 
-#: admin/views/datasets.php:113
+#: admin/views/datasets.php:106
 msgid "Delete"
 msgstr ""
 
@@ -153,44 +155,40 @@ msgstr ""
 msgid "Get help"
 msgstr ""
 
-#: admin/views/import.php:36
+#: admin/views/import.php:35
 msgid "Import a spreadsheet"
 msgstr ""
 
-#: admin/views/import.php:37
+#: admin/views/import.php:36
 msgid "Upload a CSV, TSV, TXT, XLSX, or ODS file. The first row must be the column headers."
 msgstr ""
 
-#: admin/views/import.php:40
-msgid "The Free storage cap is full. Choose a dataset to replace, or delete one on the Datasets tab."
-msgstr ""
-
-#: admin/views/import.php:48
+#: admin/views/import.php:41
 msgid "Replace an existing dataset"
 msgstr ""
 
-#: admin/views/import.php:51
+#: admin/views/import.php:43
 msgid "Create a new staged dataset"
 msgstr ""
 
-#: admin/views/import.php:60
+#: admin/views/import.php:50
 msgid "Spreadsheet file"
 msgstr ""
 
-#: admin/views/import.php:64
+#: admin/views/import.php:54
 msgid "Upload and analyze"
 msgstr ""
 
-#: admin/views/import.php:69
+#: admin/views/import.php:59
 msgid "Workbooks with more than one sheet ask you to choose a sheet. CSV, TSV, and TXT files import immediately. Replacing a dataset updates its rows in place and keeps its published or staged status."
 msgstr ""
 
 #: admin/views/quickstart.php:33
-msgid "Import a spreadsheet on the Import tab. Free stores up to 3 datasets. A new import is Staged."
+msgid "Import a spreadsheet on the Import tab. Every new import starts as Staged so you can map columns and review before publishing."
 msgstr ""
 
 #: admin/views/quickstart.php:34
-msgid "Configure the columns, then set one dataset to Published. Staged datasets stay private. At most one dataset is Published."
+msgid "Configure the columns, then publish every catalog visitors should see. Staged datasets stay private. Publishing a dataset makes it the default."
 msgstr ""
 
 #: admin/views/quickstart.php:35
@@ -198,7 +196,11 @@ msgid "Place the catalog with the shortcode or the Yet One More SheeP Catalog bl
 msgstr ""
 
 #: admin/views/quickstart.php:38
-msgid "shows the Published dataset."
+msgid "shows the default published catalog."
+msgstr ""
+
+#: admin/views/quickstart.php:38
+msgid "does the same."
 msgstr ""
 
 #: admin/views/quickstart.php:39
@@ -210,7 +212,7 @@ msgid "Gutenberg block"
 msgstr ""
 
 #: admin/views/quickstart.php:41
-msgid "Insert the Yet One More SheeP Catalog block. Dataset ID 0 uses the Published dataset. Layout and full-bleed controls are optional overrides."
+msgid "Insert the Yet One More SheeP Catalog block. Dataset ID 0 uses the default published catalog. A specific ID shows that dataset only when it is Published. Layout and full-bleed controls are optional overrides."
 msgstr ""
 
 #: admin/views/quickstart.php:42
@@ -275,89 +277,88 @@ msgid "You do not have permission to manage datasets."
 msgstr ""
 
 #: includes/class-yom-sheep-admin.php:145
-#: includes/class-yom-sheep-admin.php:318
-#: includes/class-yom-sheep-admin.php:433
-#: includes/class-yom-sheep-admin.php:447
-#: includes/class-yom-sheep-admin.php:461
+#: includes/class-yom-sheep-admin.php:315
+#: includes/class-yom-sheep-admin.php:427
+#: includes/class-yom-sheep-admin.php:441
+#: includes/class-yom-sheep-admin.php:455
 #: includes/class-yom-sheep-config.php:469
 msgid "Security check failed."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:151
-#: includes/class-yom-sheep-admin.php:239
-msgid "Free stores up to 3 datasets. Replace an existing dataset or delete one first."
-msgstr ""
-
-#: includes/class-yom-sheep-admin.php:156
+#: includes/class-yom-sheep-admin.php:153
 msgid "No file selected."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:175
+#: includes/class-yom-sheep-admin.php:172
 msgid "Upload failed."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:180
+#: includes/class-yom-sheep-admin.php:177
 msgid "Unsupported file type. Allowed: CSV, TSV, TXT, XLSX, ODS."
 msgstr ""
 
 #. translators: %d: max megabytes
-#: includes/class-yom-sheep-admin.php:189
+#: includes/class-yom-sheep-admin.php:186
 #, php-format
 msgid "File exceeds maximum upload size (%d MB)."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:200
+#: includes/class-yom-sheep-admin.php:197
 msgid "Invalid upload."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:211
+#: includes/class-yom-sheep-admin.php:208
 msgid "File type not allowed."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:214
+#: includes/class-yom-sheep-admin.php:211
 msgid "File content does not match the expected type for this extension."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:222
+#: includes/class-yom-sheep-admin.php:219
 msgid "Failed to store uploaded file."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:251
+#: includes/class-yom-sheep-admin.php:236
+msgid "Could not store the dataset."
+msgstr ""
+
+#: includes/class-yom-sheep-admin.php:248
 msgid "Error reading file."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:264
+#: includes/class-yom-sheep-admin.php:261
 msgid "Session expired or file not found. Please upload again."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:272
+#: includes/class-yom-sheep-admin.php:269
 msgid "Select Worksheet"
 msgstr ""
 
 #. translators: %s: filename
-#: includes/class-yom-sheep-admin.php:278
+#: includes/class-yom-sheep-admin.php:275
 #, php-format
 msgid "We found multiple sheets in %s. Please select the one containing your inventory data."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:306
+#: includes/class-yom-sheep-admin.php:303
 msgid "Import Selected Sheet"
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:327
+#: includes/class-yom-sheep-admin.php:324
 msgid "Session expired."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:333
+#: includes/class-yom-sheep-admin.php:330
 msgid "Import file missing."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:343
+#: includes/class-yom-sheep-admin.php:340
 msgid "Invalid sheet selection."
 msgstr ""
 
-#: includes/class-yom-sheep-admin.php:356
-#: includes/class-yom-sheep-admin.php:363
+#: includes/class-yom-sheep-admin.php:353
+#: includes/class-yom-sheep-admin.php:360
 msgid "Error processing spreadsheet."
 msgstr ""
 
@@ -638,7 +639,7 @@ msgstr ""
 msgid "Failed to persist the column map exactly as submitted. Please retry or contact support."
 msgstr ""
 
-#: includes/class-yom-sheep-core.php:128
+#: includes/class-yom-sheep-core.php:87
 msgid "Yet One More SheeP Datasets"
 msgstr ""
 
@@ -1057,7 +1058,7 @@ msgid "Dataset ID"
 msgstr ""
 
 #: blocks/catalog/editor.js:31
-msgid "0 uses the published dataset."
+msgid "0 uses the default published catalog."
 msgstr ""
 
 #: blocks/catalog/editor.js:41

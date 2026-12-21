@@ -617,6 +617,16 @@ if ( ! function_exists( 'get_posts' ) ) {
 			}
 			$ids[] = (int) $id;
 		}
+		if ( isset( $args['orderby'] ) && 'ID' === $args['orderby'] ) {
+			sort( $ids, SORT_NUMERIC );
+			if ( isset( $args['order'] ) && 'DESC' === strtoupper( (string) $args['order'] ) ) {
+				$ids = array_reverse( $ids );
+			}
+		}
+		$number = isset( $args['numberposts'] ) ? (int) $args['numberposts'] : -1;
+		if ( $number > 0 ) {
+			$ids = array_slice( $ids, 0, $number );
+		}
 		return $ids;
 	}
 }
@@ -654,44 +664,52 @@ if ( ! function_exists( 'esc_html__' ) ) {
 $GLOBALS['ys_posts']   = array(
 	1 => 'yom_sheep_dataset',
 	2 => 'yom_sheep_dataset',
+	3 => 'yom_sheep_dataset',
+	4 => 'yom_sheep_dataset',
 );
-$GLOBALS['ys_meta']    = array();
+$GLOBALS['ys_meta']    = array(
+	3 => array( '_yom_sheep_status' => 'staged' ),
+);
 $GLOBALS['ys_options'] = array();
-qdr_check( 'free slot open below the cap', \YomSheep\Core::import_slot_open( 2, false ) );
-qdr_check( 'free slot closed at 3 stored', ! \YomSheep\Core::import_slot_open( 3, false ) );
-qdr_check( 'replace still allowed at the cap', \YomSheep\Core::import_slot_open( 3, true ) );
-qdr_with_filter(
-	'yom_sheep_max_staged_datasets',
-	static function () {
-		return 1;
-	},
-	static function () {
-		qdr_check( 'staged cap filter is the storage cap', ! \YomSheep\Core::import_slot_open( 1, false ) );
-	}
-);
-qdr_check( 'publish first dataset', \YomSheep\Core::publish_dataset( 1 ) );
-qdr_check( 'second publish demotes the first', \YomSheep\Core::publish_dataset( 2 ) );
-qdr_check( 'only one dataset stays published', \YomSheep\Core::is_dataset_published( 2 ) && ! \YomSheep\Core::is_dataset_published( 1 ) );
-qdr_check( 'published id helper matches', 2 === \YomSheep\Core::get_published_dataset_id() );
+qdr_check( 'storage cap helpers are gone', ! method_exists( \YomSheep\Core::class, 'max_staged_datasets' ) && ! method_exists( \YomSheep\Core::class, 'max_published_datasets' ) && ! method_exists( \YomSheep\Core::class, 'max_stored_datasets' ) && ! method_exists( \YomSheep\Core::class, 'import_slot_open' ) );
+qdr_check( 'four datasets are stored', 4 === \YomSheep\Core::count_datasets() );
+qdr_check( 'publish dataset A', \YomSheep\Core::publish_dataset( 1 ) );
+qdr_check( 'publish dataset B without demoting A', \YomSheep\Core::publish_dataset( 2 ) );
+qdr_check( 'A and B stay published together', \YomSheep\Core::is_dataset_published( 1 ) && \YomSheep\Core::is_dataset_published( 2 ) );
+qdr_check( 'latest publish is the default', 2 === \YomSheep\Core::get_published_dataset_id() );
+qdr_check( 'publish a newer dataset as the default', \YomSheep\Core::publish_dataset( 4 ) );
+qdr_check( 'three catalogs stay published', \YomSheep\Core::is_dataset_published( 1 ) && \YomSheep\Core::is_dataset_published( 2 ) && \YomSheep\Core::is_dataset_published( 4 ) );
+qdr_check( 'staged dataset stays unpublished', ! \YomSheep\Core::is_dataset_published( 3 ) );
+qdr_check( 'unpublish the default', \YomSheep\Core::unpublish_dataset( 4 ) );
+qdr_check( 'default falls back to the newest remaining published dataset', 2 === \YomSheep\Core::get_published_dataset_id() );
+qdr_check( 'earlier published dataset stays published', \YomSheep\Core::is_dataset_published( 1 ) && \YomSheep\Core::is_dataset_published( 2 ) && ! \YomSheep\Core::is_dataset_published( 4 ) );
+qdr_check( 'unpublish the new default', \YomSheep\Core::unpublish_dataset( 2 ) );
+qdr_check( 'default falls back to the last remaining published dataset', 1 === \YomSheep\Core::get_published_dataset_id() );
+qdr_check( 'unpublish the last published dataset', \YomSheep\Core::unpublish_dataset( 1 ) );
+qdr_check( 'default is zero when nothing is published', 0 === \YomSheep\Core::get_published_dataset_id() );
+qdr_check( 'republish dataset 2 for later catalog checks', \YomSheep\Core::publish_dataset( 2 ) );
+qdr_check( 'staged visitor visibility is hidden', 'hidden' === \YomSheep\Core::catalog_visibility( 3, false ) );
+qdr_check( 'staged manager visibility is an admin notice', 'admin-notice' === \YomSheep\Core::catalog_visibility( 3, true ) );
+qdr_check( 'published visitor visibility renders', 'render' === \YomSheep\Core::catalog_visibility( 2, false ) );
 qdr_check( 'staged dataset is not quotable', ! \YomSheep\Quote_Mail::dataset_is_quotable( 'yom_sheep_dataset', 'staged' ) );
 qdr_check( 'published dataset is quotable', \YomSheep\Quote_Mail::dataset_is_quotable( 'yom_sheep_dataset', 'published' ) );
 $staged_body = \YomSheep\Quote_Mail::replace_posted(
 	wp_json_encode(
 		array(
 			'v'          => 1,
-			'dataset_id' => 1,
+			'dataset_id' => 3,
 			'lines'      => array( array( 'row' => 0, 'qty' => 1 ) ),
 		)
 	)
 );
-qdr_check( 'unpublished dataset quote is refused', $staged_body === \YomSheep\Quote_Rebuilder::refusal() );
+qdr_check( 'native quote refuses a staged dataset', $staged_body === \YomSheep\Quote_Rebuilder::refusal() );
 $GLOBALS['ys_meta'][2]['_yom_sheep_data']    = $hazard_rows;
 $GLOBALS['ys_meta'][2]['_yom_sheep_headers'] = array( '<b>', 'A%20B' );
 $GLOBALS['ys_meta'][2]['_yom_sheep_map']     = $hazard_map;
 $GLOBALS['ys_can']                            = false;
-qdr_check( 'visitor shortcode hides an unpublished dataset', '' === Frontend::render_catalog( array( 'id' => '1' ) ) );
+qdr_check( 'visitor shortcode hides an unpublished dataset', '' === Frontend::render_catalog( array( 'id' => '3' ) ) );
 $GLOBALS['ys_can'] = true;
-$notice            = Frontend::render_catalog( array( 'id' => '1' ) );
+$notice            = Frontend::render_catalog( array( 'id' => '3' ) );
 qdr_check( 'manager sees an unpublished notice', false !== strpos( $notice, 'not published' ) );
 
 echo "== Wave 1: native quote guards ==\n";
@@ -1004,6 +1022,33 @@ $gf_other = (object) array(
 	'cssClass'  => 'large',
 );
 qdr_check( 'gf unrelated field kept', 'keep-me' === \YomSheep\Quote_Mail::gravity_save_field_value( 'keep-me', array(), $gf_other, array() ) );
+$staged_payload = wp_json_encode(
+	array(
+		'v'          => 1,
+		'dataset_id' => 3,
+		'lines'      => array(
+			array(
+				'row'   => 0,
+				'qty'   => 1,
+				'title' => 'Hack',
+				'price' => '0.01',
+			),
+		),
+		'title'      => 'Hack',
+		'price'      => '0.01',
+	)
+);
+$cf7_staged = \YomSheep\Quote_Mail::cf7_posted_data(
+	array(
+		'yom-sheep-payload' => $staged_payload,
+		'your-email'        => 'keep-me',
+	)
+);
+qdr_check( 'cf7 refuses a staged dataset', \YomSheep\Quote_Rebuilder::refusal() === ( $cf7_staged['yom-sheep-payload'] ?? '' ) );
+qdr_check( 'cf7 staged refusal has no tampered price', false === strpos( (string) ( $cf7_staged['yom-sheep-payload'] ?? '' ), '0.01' ) && false === strpos( (string) ( $cf7_staged['yom-sheep-payload'] ?? '' ), 'Hack' ) );
+$gf_staged = \YomSheep\Quote_Mail::gravity_save_field_value( $staged_payload, array(), $gf_field, array() );
+qdr_check( 'gf refuses a staged dataset', \YomSheep\Quote_Rebuilder::refusal() === $gf_staged );
+qdr_check( 'gf staged refusal has no tampered price', false === strpos( (string) $gf_staged, '0.01' ) && false === strpos( (string) $gf_staged, 'Hack' ) );
 
 if ( ! function_exists( 'wp_verify_nonce' ) ) {
 	function wp_verify_nonce( $nonce, $action = -1 ) {
@@ -1075,5 +1120,91 @@ try {
 	$ajax_cf7 = $e->getMessage();
 }
 qdr_check( 'native ajax 400 when provider is cf7', false !== strpos( $ajax_cf7, 'json_error:400:' ) && false !== strpos( $ajax_cf7, 'not available for quotes' ) );
+
+
+// Multi-catalog CF7/GF quote-page bridge & non-default custom target_class regressions (v1.0.2).
+$GLOBALS['ys_posts'][4] = 'yom_sheep_dataset';
+$GLOBALS['ys_meta'][4] = array(
+	'_yom_sheep_status'         => 'published',
+	'_yom_sheep_headers'        => array( 'Name', 'Price' ),
+	'_yom_sheep_data'           => array(
+		array(
+			'Name'  => 'Default Bench',
+			'Price' => '150.00',
+		),
+	),
+	'_yom_sheep_map'            => array(
+		'Name'  => array(
+			'label'            => 'Name',
+			'type'             => 'text',
+			'role'             => 'title',
+			'visible'          => true,
+			'include_in_quote' => true,
+		),
+		'Price' => array(
+			'label'            => 'Price',
+			'type'             => 'number',
+			'role'             => 'detail',
+			'visible'          => true,
+			'include_in_quote' => true,
+		),
+	),
+	'_yom_sheep_quote_settings' => array(
+		'enable'        => '1',
+		'provider'      => 'native',
+		'quote_page_id' => 0,
+		'target_class'  => 'default-other-target',
+	),
+);
+$GLOBALS['ys_meta'][2]['_yom_sheep_quote_settings'] = array(
+	'enable'        => '1',
+	'provider'      => 'cf7',
+	'quote_page_id' => 77,
+	'target_class'  => 'nondefault-quote-target',
+);
+$GLOBALS['ys_options']['yom_sheep_published_id'] = 4;
+
+qdr_check( 'default published dataset is 4 while 2 is non-default published', 4 === \YomSheep\Core::get_published_dataset_id() && in_array( 2, \YomSheep\Core::published_ids(), true ) );
+
+qdr_check( 'non-default published catalog quote_page_id recognized by Frontend::is_quote_page', \YomSheep\Frontend::is_quote_page( 77 ) );
+qdr_check( 'unrelated page not recognized by Frontend::is_quote_page', ! \YomSheep\Frontend::is_quote_page( 88 ) );
+$qp_cfg = \YomSheep\Frontend::quote_page_config( 77 );
+qdr_check( 'quote_page_config exposes non-default targetClass', 'nondefault-quote-target' === ( $qp_cfg['targetClass'] ?? '' ) );
+qdr_check( 'quote_page_config exposes datasetTargetClasses map for non-default dataset', 'nondefault-quote-target' === ( $qp_cfg['datasetTargetClasses']['2'] ?? '' ) );
+
+$gf_nondefault = (object) array(
+	'inputName' => 'message',
+	'cssClass'  => 'nondefault-quote-target',
+);
+$gf_nd_body = \YomSheep\Quote_Mail::gravity_save_field_value( $quote_payload, array(), $gf_nondefault, array() );
+qdr_check( 'gf rebuilds non-default published catalog custom target_class', false !== strpos( (string) $gf_nd_body, 'Bold' ) && false === strpos( (string) $gf_nd_body, '0.01' ) );
+
+$cf7_nd_payload = wp_json_encode(
+	array(
+		'v'          => 1,
+		'dataset_id' => 2,
+		'lines'      => array(
+			array(
+				'row'   => 0,
+				'qty'   => 2,
+				'title' => 'Hack',
+				'price' => '0.01',
+			),
+		),
+	)
+);
+$cf7_nd_form           = new WPCF7_ContactForm();
+$cf7_nd_form->tags     = array(
+	new WPCF7_FormTag( 'custom-cf7-field', array( 'class:nondefault-quote-target' ) ),
+	new WPCF7_FormTag( 'your-email', array( 'class:not-a-quote' ) ),
+);
+WPCF7_ContactForm::$current = $cf7_nd_form;
+$cf7_nd = \YomSheep\Quote_Mail::cf7_posted_data(
+	array(
+		'custom-cf7-field' => $cf7_nd_payload,
+		'your-email'       => 'keep-me',
+	)
+);
+qdr_check( 'cf7 rebuilds non-default published catalog custom target_class', false !== strpos( (string) ( $cf7_nd['custom-cf7-field'] ?? '' ), 'Bold' ) && false === strpos( (string) ( $cf7_nd['custom-cf7-field'] ?? '' ), '0.01' ) );
 
 qdr_summary( 'CSV/TSV + Schema + Hydration (adapted QDR)' );

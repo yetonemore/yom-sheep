@@ -1,4 +1,4 @@
-# Quick install — Yet One More SheeP — Free v1.0.1 (Early Public Release)
+# Quick install — Yet One More SheeP — v1.0.2 (Early Public Release)
 
 [Overview](../README.md) · [Shortcodes and blocks](SHORTCODES-AND-BLOCKS.md) · [Quote integration](QUOTE-INTEGRATION.md) · [Known issues](KNOWN-ISSUES.md)
 
@@ -8,15 +8,15 @@ Use an isolated staging site and back it up first. Requires **WordPress 6.0+** (
 
 ### WordPress release ZIP
 
-Download [yet-one-more-sheep-1.0.1.zip](https://github.com/yetonemore/yom-sheep/releases/latest) → **Plugins → Add New → Upload Plugin → Activate**.
+Download [yet-one-more-sheep-1.0.2.zip](https://github.com/yetonemore/yom-sheep/releases/latest) → **Plugins → Add New → Upload Plugin → Activate**.
 
-Because the permanent plugin folder changed from `yom-sheep` to `yet-one-more-sheep`, deactivate the old preview first; do not click Delete in WordPress Admin before backing up your spreadsheet, because the old preview's uninstall script removes plugin datasets.
+If you tested the v1.0.0 `yom-sheep` preview ZIP, deactivate that copy first. Do not click Delete in WordPress Admin before backing up your spreadsheet, because the old preview's uninstall script removes plugin datasets. Install `yet-one-more-sheep-1.0.2.zip` after that.
 
 | Check | Value |
 | --- | --- |
-| File | `yet-one-more-sheep-1.0.1.zip` |
-| Size | 1529944 bytes |
-| SHA-256 | `5f9f5be9a8c8e5a07baee03630cb316d3502562fac09f4500ad7673f1551f1a0` |
+| File | `yet-one-more-sheep-1.0.2.zip` |
+| Size | 1,530,965 bytes |
+| SHA-256 | `0c09896852e361a826edcdb7baa3915c55a12096871105acbf1f4e0d579e0355` |
 
 The ZIP must contain a top-level `yet-one-more-sheep/` directory with `yet-one-more-sheep.php`. For XLSX/ODS it also includes `vendor/autoload.php` and the namespace-isolated spreadsheet reader. After activation, open **Yet One More SheeP → Quick start** and check the environment information.
 
@@ -63,28 +63,28 @@ DEMO-003,Quicklink,Rigging,6.50
 3. For a workbook with multiple sheets, choose the worksheet when prompted. Row one must contain headers; each following row represents one catalog item. Legacy `.xls` is not an allowed upload format.
 4. Open **Configure**. Give Product the **Card Title / Primary** role; Category the **Filter / Facet** role and **Add to Sidebar Filters**; SKU a detail role; and Price the **Number** type. Mark only the fields needed in email as **Include in Quote**.
 5. Save the configuration, choose Card Grid or Sortable Table, and set the items per page.
-6. On **Datasets**, publish the dataset. Test the page logged out before sharing it.
+6. On **Datasets**, publish the catalogs visitors should see. Publishing a dataset makes it the default for a bare shortcode. Test each public page logged out before sharing it.
 
-Default limits: **8 MiB** upload, **15,000** data rows, **100** columns, **500,000** processed cells, and a **4,000-byte** cell/header check. The importer uses byte length for that last check, so non-ASCII text can reach it sooner than 4,000 characters. Limits do not guarantee adequate memory or fast rendering for every workbook/device.
+Technical import guardrails: **8 MiB** upload, **15,000** data rows, **100** columns, **500,000** processed cells, and a **4,000-byte** cell/header check. They protect PHP memory and browser performance. Developers can adjust them with WordPress filters such as `yom_sheep_max_upload_bytes` and `yom_sheep_max_import_rows`. The importer uses byte length for the cell check, so non-ASCII text can reach it sooner than 4,000 characters. These guardrails do not guarantee adequate memory or fast rendering for every workbook or device.
 
-Free stores three datasets total and publishes one. Publishing another stages the previous one. **Replace** updates rows in place and preserves publication status, so replacing a Published dataset changes the live catalog immediately. Recheck the map afterward, and ask visitors to clear old quote selections if row order changed.
+Store and publish as many catalogs as the site needs. Each published dataset stays published until you unpublish or delete it. **Replace** updates rows in place and preserves publication status, so replacing a Published dataset changes that live catalog immediately. Recheck the map afterward, and ask visitors to clear old quote selections if row order changed.
 
 **Never import confidential columns into a catalog you intend to publish.** Hiding a column does not remove it from browser data.
 
 ## 4. Embed in WordPress
 
-**Block:** insert **Yet One More SheeP Catalog**, leave Dataset ID at `0`, and choose optional layout/full-bleed overrides. Inspect the public page; the editor's server-rendered mount is not a guarantee of a live interactive editor preview.
+**Block:** insert **Yet One More SheeP Catalog**. Dataset ID `0` shows the default published catalog. A specific ID shows that dataset only when it is Published. Choose optional layout/full-bleed overrides. Inspect the public page; the editor's server-rendered mount is not a guarantee of a live interactive editor preview.
 
 **Shortcode:** insert a Shortcode block with:
 
 ```text
-[yom_sheep]
+[yet_one_more_sheep]
 ```
 
-For a known Published dataset:
+`[yom_sheep]` shows the same default published catalog. For a known Published dataset:
 
 ```text
-[yom_sheep id="123" layout="table" full_bleed="off"]
+[yet_one_more_sheep id="123" layout="table" full_bleed="off"]
 ```
 
 Replace `123` with the ID shown on your Datasets screen. See [the complete reference](SHORTCODES-AND-BLOCKS.md).

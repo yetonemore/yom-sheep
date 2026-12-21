@@ -217,28 +217,59 @@ class Frontend {
 			return;
 		}
 		self::enqueue_catalog_assets();
-		$target = 'yom-sheep-quote-data';
-		$published = Core::get_published_dataset_id();
-		if ( $published ) {
-			$quote  = Schema::sanitize_quote_settings( self::read_meta_array( $published, '_yom_sheep_quote_settings' ) );
-			$target = $quote['target_class'];
-		}
-		$config = array(
-			'targetClass'             => $target,
-			'payloadFieldName'        => 'yom-sheep-payload',
-			'legacyPayloadFieldName'  => 'nyu-sfs-payload',
-			'storageKey'              => 'yom_sheep_quote_payload',
-			'i18n'                    => array_merge( self::catalog_i18n(), self::quote_page_i18n() ),
-		);
-		$boot = 'window.YomSheepQuotePage=' . Schema::json_boot_expression( $config ) . ';';
+		$config = self::quote_page_config( $page_id );
+		$boot   = 'window.YomSheepQuotePage=' . Schema::json_boot_expression( $config ) . ';';
 		wp_add_inline_script( 'yom-sheep-wp', $boot, 'before' );
+	}
+
+	/**
+	 * Build the browser quote-page bridge configuration for a given page ID.
+	 *
+	 * @param int $page_id Current page ID.
+	 * @return array<string, mixed>
+	 */
+	public static function quote_page_config( $page_id ) {
+		$page_id          = (int) $page_id;
+		$matched_targets  = array();
+		$fallback_targets = array();
+		$dataset_targets  = array();
+
+		foreach ( self::published_dataset_ids() as $pid ) {
+			$quote  = Schema::sanitize_quote_settings( self::read_meta_array( $pid, '_yom_sheep_quote_settings' ) );
+			$target = isset( $quote['target_class'] ) ? (string) $quote['target_class'] : '';
+			if ( '' !== $target ) {
+				$dataset_targets[ (string) $pid ] = $target;
+				$fallback_targets[]               = $target;
+				if ( (int) $quote['quote_page_id'] === $page_id ) {
+					$matched_targets[] = $target;
+				}
+			}
+		}
+
+		$target_classes = ! empty( $matched_targets ) ? $matched_targets : $fallback_targets;
+		$target_classes = array_values( array_unique( array_filter( $target_classes ) ) );
+		$primary_target = ! empty( $target_classes ) ? $target_classes[0] : 'yom-sheep-quote-data';
+
+		return array(
+			'targetClass'            => $primary_target,
+			'targetClasses'          => $target_classes,
+			'datasetTargetClasses'   => $dataset_targets,
+			'payloadFieldName'       => 'yom-sheep-payload',
+			'legacyPayloadFieldName' => 'nyu-sfs-payload',
+			'storageKey'             => 'yom_sheep_quote_payload',
+			'i18n'                   => array_merge( self::catalog_i18n(), self::quote_page_i18n() ),
+		);
 	}
 
 	/**
 	 * @param int $page_id Current page.
 	 * @return bool
 	 */
-	private static function is_quote_page( $page_id ) {
+	public static function is_quote_page( $page_id ) {
+		$page_id = (int) $page_id;
+		if ( $page_id < 1 ) {
+			return false;
+		}
 		$candidates = array(
 			(int) get_option( 'yom_sheep_quote_page_id' ),
 			(int) get_option( 'yom_sheep_auto_gf_page_id' ),
@@ -246,12 +277,28 @@ class Frontend {
 			(int) get_option( 'nyu_sfs_auto_gf_page_id' ),
 			(int) get_option( 'nyu_sfs_auto_cf7_page_id' ),
 		);
-		$published = Core::get_published_dataset_id();
-		if ( $published ) {
-			$quote        = Schema::sanitize_quote_settings( self::read_meta_array( $published, '_yom_sheep_quote_settings' ) );
-			$candidates[] = (int) $quote['quote_page_id'];
+		foreach ( self::published_dataset_ids() as $pid ) {
+			$quote   = Schema::sanitize_quote_settings( self::read_meta_array( $pid, '_yom_sheep_quote_settings' ) );
+			$qp_id   = (int) $quote['quote_page_id'];
+			if ( $qp_id > 0 ) {
+				$candidates[] = $qp_id;
+			}
 		}
-		return in_array( (int) $page_id, $candidates, true );
+		return in_array( $page_id, $candidates, true );
+	}
+
+	/**
+	 * Published dataset IDs, including the default fallback when present.
+	 *
+	 * @return int[]
+	 */
+	private static function published_dataset_ids() {
+		$ids     = method_exists( Core::class, 'published_ids' ) ? Core::published_ids() : array();
+		$default = Core::get_published_dataset_id();
+		if ( $default > 0 && ! in_array( $default, $ids, true ) ) {
+			array_unshift( $ids, $default );
+		}
+		return array_values( array_unique( array_filter( array_map( 'absint', $ids ) ) ) );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 <?php
 /**
- * Native Free quote form (BL-011) plus extension hooks (BL-010).
+ * Built-in Native quote form plus developer extension hooks.
  *
  * @package YomSheep
  */

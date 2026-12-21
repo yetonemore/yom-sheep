@@ -1,4 +1,4 @@
-# Shortcodes and blocks — Yet One More SheeP — Free v1.0.1 (Early Public Release)
+# Shortcodes and blocks — Yet One More SheeP — v1.0.2 (Early Public Release)
 
 [Overview](../README.md) · [Installation](QUICK-INSTALL.md) · [Quote integration](QUOTE-INTEGRATION.md)
 
@@ -8,23 +8,23 @@
 
 | Attribute | Default | Accepted values and behavior |
 | --- | --- | --- |
-| `id` | Empty | A positive dataset ID selects that dataset; empty or `0` selects the Published dataset. The selected dataset must be Published. |
+| `id` | Empty | A positive dataset ID selects that dataset; empty or `0` selects the default published catalog. The selected dataset must be Published. |
 | `layout` | Empty | `grid` or `table`. Empty or an unrecognized value retains the dataset setting. Use lowercase. |
 | `full_bleed` | Empty | `1`, `true`, `on` enable; `0`, `false`, `off` disable. Case and surrounding whitespace are normalized. Empty or an unrecognized value retains the dataset setting. |
 
 ```text
 [yet_one_more_sheep]
 [yom_sheep]
-[yom_sheep id="123"]
+[yet_one_more_sheep id="123"]
 [yom_sheep layout="grid" full_bleed="off"]
-[yom_sheep id="123" layout="table" full_bleed="on"]
+[yet_one_more_sheep id="123" layout="table" full_bleed="on"]
 ```
 
 There are no `columns`, `search`, `sort`, `filters`, or `per_page` shortcode overrides. Set column and pagination options on the dataset instead. Do not expect unsupported attributes to change behavior.
 
 Only Published datasets render to visitors. An administrator may see an unpublished-catalog notice instead of a catalog; this is not an unpublished-data preview. A page cache can still contain older published data, so purge it after staging, replacing, or removing a catalog.
 
-The legacy tags `[nyu_sfs]`, `[nyu_sfs_grid]`, and `[nyu_sfs_table]` remain aliases for Free 1.0 compatibility. The `_grid` and `_table` tag suffixes **do not force a layout**; use `layout="grid"` or `layout="table"` explicitly.
+The legacy tags `[nyu_sfs]`, `[nyu_sfs_grid]`, and `[nyu_sfs_table]` remain aliases for 1.0 compatibility. The `_grid` and `_table` tag suffixes **do not force a layout**; use `layout="grid"` or `layout="table"` explicitly.
 
 ## Gutenberg block
 
@@ -32,7 +32,7 @@ Insert **Yet One More SheeP Catalog** (block identifier `yom-sheep/catalog`, Wid
 
 | Control | Stored attribute | Values |
 | --- | --- | --- |
-| Dataset ID | `datasetId` | Integer; `0` uses the Published dataset. |
+| Dataset ID | `datasetId` | Integer; `0` uses the default published catalog. |
 | Layout override | `layoutOverride` | Dataset setting (`""`), Table (`"table"`), Grid (`"grid"`). |
 | Full bleed | `fullBleed` | Dataset setting (`""`), On (`"on"`), Off (`"off"`). This is a select control, not a boolean attribute. |
 
@@ -52,7 +52,7 @@ Open **Yet One More SheeP → Datasets → Configure**:
 - **Items per page:** defaults to 50; server-side configuration is clamped to 5–200. Browser pagination does not reduce the full dataset transferred to the page.
 - **Full bleed:** off by default. Optional shortcode/block overrides affect that instance, not the stored setting. Theme containers can still limit width.
 
-The portable engine isolates each instance's search, filters, page, and cart. The WordPress Free allowance still limits the site to one Published dataset; two standalone demo datasets are not a workaround for that allowance.
+The portable engine isolates each instance's search, filters, page, and cart. WordPress can publish more than one catalog at the same time. Give each embed its dataset ID. A bare shortcode and block ID `0` share the default published catalog. The standalone demo's two datasets are a static illustration of that isolation.
 
 ## Column configuration
 

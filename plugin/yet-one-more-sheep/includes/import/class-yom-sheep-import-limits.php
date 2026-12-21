@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Size/row/column/cell limits (filterable for tests/Pro later).
+ * Size/row/column/cell guardrails to protect PHP memory and browser responsiveness (developer-filterable).
  */
 class Import_Limits {
 

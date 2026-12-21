@@ -1,6 +1,6 @@
 # Yet One More SheeP user guide
 
-**Yet One More SheeP — Free v1.0.1 (Early Public Release).** Yet One More SheeP turns a spreadsheet into a searchable, filterable catalog with keyboard controls. The WordPress quote paths rebuild catalog fields from stored rows before mailing them. The plugin license is GPL-2.0-or-later.
+**Yet One More SheeP — v1.0.2 (Early Public Release).** Yet One More SheeP turns a spreadsheet into a searchable, filterable catalog with keyboard controls. The WordPress quote paths rebuild catalog fields from stored rows before mailing them. The plugin license is GPL-2.0-or-later.
 
 Product page: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
 
@@ -10,7 +10,7 @@ Requires WordPress 6.0 or newer (tested up to 7.2) and PHP 8.1 or newer. Accepte
 
 Import CSV, TSV, TXT, XLSX, or ODS. The first row must be the column headers.
 
-Free applies these limits:
+These technical guardrails protect PHP memory and browser performance. Developers can adjust them with WordPress filters (`yom_sheep_max_upload_bytes`, `yom_sheep_max_import_rows`, `yom_sheep_max_import_columns`, `yom_sheep_max_import_cells`, and `yom_sheep_max_cell_chars`).
 
 | Limit | Value |
 | --- | --- |
@@ -24,12 +24,13 @@ XLSX and ODS require the scoped PhpSpreadsheet bundle from a built distribution 
 
 ## Staged vs Published
 
-Free stores up to **3 datasets** in total. At most **1** of them can be **Published** at a time.
+Store and publish as many catalogs as the site needs.
 
 - A new import is **Staged**. Staged datasets are not published to visitors.
-- **Published** is the catalog visitors see. Publishing another dataset returns the previous one to Staged when the one-published cap is already full.
+- Each **Published** catalog stays published until you unpublish or delete it. Visitors can see every published catalog you embed.
+- Each published dataset has its own `[yet_one_more_sheep id="123"]` shortcode and Gutenberg block ID.
+- A bare `[yet_one_more_sheep]` or `[yom_sheep]`, and block ID `0`, shows the default published catalog. Publishing a dataset makes it the default. If that default is unpublished or deleted, the highest-ID remaining published catalog becomes the default.
 - Replacing a dataset updates its rows in place and keeps its current Staged or Published status.
-- At the 3-dataset cap, replace an existing dataset or delete one before importing another.
 
 ## Column mapper
 
@@ -55,14 +56,14 @@ Insert the **Yet One More SheeP Catalog** block.
 
 | Attribute | Behavior |
 | --- | --- |
-| Dataset ID | `0` uses the Published dataset. Any other ID shows that dataset only when it is Published. |
+| Dataset ID | `0` uses the default published catalog. Any other ID shows that dataset only when it is Published. |
 | Layout override | Empty follows the dataset setting. Table or Grid overrides it for this block. |
 | Full bleed | Optional width override for this block. |
 
 ### Shortcode
 
-- `[yet_one_more_sheep]` and `[yom_sheep]` show the Published dataset. They call the same renderer.
-- `[yom_sheep id="123"]` shows dataset 123 only when that dataset is Published.
+- `[yet_one_more_sheep]` and `[yom_sheep]` show the default published catalog. They call the same renderer.
+- `[yet_one_more_sheep id="123"]` shows dataset 123 only when that dataset is Published.
 
 Older alpha tags still work: `[nyu_sfs]`, `[nyu_sfs_grid]`, and `[nyu_sfs_table]`.
 

@@ -1,4 +1,4 @@
-# Quote integration — Yet One More SheeP — Free v1.0.1 (Early Public Release)
+# Quote integration — Yet One More SheeP — v1.0.2 (Early Public Release)
 
 [Overview](../README.md) · [Install](QUICK-INSTALL.md) · [Security](../SECURITY.md)
 
@@ -6,7 +6,7 @@ Yet One More SheeP collects a selection, not a checkout/payment order. The WordP
 
 ## Shared setup
 
-1. Publish one dataset and open **Configure → Quote request**.
+1. Publish the catalog and open **Configure → Quote request**. Each published dataset has its own quote settings. A bare shortcode quotes the default published catalog.
 2. Turn on **Enable quote requests** and choose a provider.
 3. In the column mapper, mark fields such as SKU, item name, and price as **Include in Quote** if you want them in the email. Do not include confidential columns.
 4. Set **Max items** (default 50, allowed 1–100 distinct rows) and save.

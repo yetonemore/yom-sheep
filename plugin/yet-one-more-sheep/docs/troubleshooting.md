@@ -1,6 +1,6 @@
 # Yet One More SheeP troubleshooting
 
-These checks are for **Yet One More SheeP — Free v1.0.1 (Early Public Release)**. Requires WordPress 6.0 or newer (tested up to 7.2) and PHP 8.1 or newer. Product page: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
+These checks are for **Yet One More SheeP — v1.0.2 (Early Public Release)**. Requires WordPress 6.0 or newer (tested up to 7.2) and PHP 8.1 or newer. Product page: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
 
 Workbook import of XLSX and ODS needs the scoped vendor bundle and its PHP extensions. Accepted imports are CSV, TSV, TXT, XLSX, and ODS. Legacy Excel `.xls` files are not supported.
 
@@ -9,8 +9,8 @@ Workbook import of XLSX and ODS needs the scoped vendor bundle and its PHP exten
 Visitors only see a dataset whose status is **Published**. A **Staged** dataset is not published to visitors, including when the shortcode or block names its ID.
 
 1. Open **Yet One More SheeP → Datasets** and confirm the status is **Published**, not **Staged**.
-2. Confirm the page uses `[yom_sheep]`, `[yom_sheep id="123"]`, or the **Yet One More SheeP Catalog** block.
-3. Dataset ID `0` on the block means “the Published dataset.” A specific ID still has to be Published.
+2. Confirm the page uses `[yet_one_more_sheep]`, `[yom_sheep]`, `[yet_one_more_sheep id="123"]`, or the **Yet One More SheeP Catalog** block.
+3. Dataset ID `0` on the block, and a bare shortcode, mean the default published catalog. A specific ID still has to be Published.
 
 ## Native quote emails not arriving
 
@@ -41,7 +41,7 @@ The mailed body is still rebuilt on the server. Prefill only carries row numbers
 
 CSV, TSV, and TXT use the native importer. XLSX and ODS need the scoped PhpSpreadsheet vendor bundle from a built distribution and its PHP extensions, including `ext-zip` and `ext-xml`. Source-only checkouts lack this bundle. Follow the repository build instructions; a plain Composer install is not sufficient.
 
-Also stay inside the Free limits: 8 MiB per file, 15,000 data rows, 100 columns, 500,000 processed cells, and a 4,000-byte cell/header check. The first row must be the headers.
+Technical import guardrails are 8 MiB per file, 15,000 data rows, 100 columns, 500,000 processed cells, and a 4,000-byte cell/header check. They protect PHP memory and browser performance, and developers can adjust them with WordPress filters such as `yom_sheep_max_upload_bytes` and `yom_sheep_max_import_rows`. The first row must be the headers.
 
 The Quick start **Copy system info** button reports whether `ext-zip` and `ext-xml` are loaded, and it includes the names and versions of active plugins. The text stays on this page until you copy it. Nothing is sent from the button. It does not include paths, secrets, email addresses, or user data.
 

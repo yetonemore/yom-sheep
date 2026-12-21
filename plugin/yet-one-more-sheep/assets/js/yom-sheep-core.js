@@ -20,7 +20,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this, function () {
 	'use strict';
 
-	var VERSION = '1.0.1';
+	var VERSION = '1.0.2';
 	var instanceSeq = 0;
 	var mountedHandles = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
 	var scrollLocks = 0;

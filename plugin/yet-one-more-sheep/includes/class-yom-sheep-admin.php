@@ -147,9 +147,6 @@ class Admin {
 		Schema::require_manage_cap();
 
 		$replace_id = $this->requested_replace_id();
-		if ( ! Core::import_slot_open( Core::count_datasets(), $replace_id > 0 ) ) {
-			wp_die( esc_html__( 'Free stores up to 3 datasets. Replace an existing dataset or delete one first.', 'yet-one-more-sheep' ), 400 );
-		}
 
 		$original = isset( $_FILES['yom_sheep_file']['name'] ) ? sanitize_file_name( wp_unslash( $_FILES['yom_sheep_file']['name'] ) ) : '';
 		if ( '' === $original ) {
@@ -236,7 +233,7 @@ class Admin {
 				$post_id = $this->persist_dataset( $dataset, basename( $original ), $replace_id );
 				Import_Session::delete_temp_file( $token_file );
 				if ( ! $post_id ) {
-					wp_die( esc_html__( 'Free stores up to 3 datasets. Replace an existing dataset or delete one first.', 'yet-one-more-sheep' ), 400 );
+					wp_die( esc_html__( 'Could not store the dataset.', 'yet-one-more-sheep' ), 400 );
 				}
 				wp_safe_redirect( admin_url( 'admin.php?page=yom-sheep&action=config&post_id=' . $post_id ) );
 				exit;
@@ -378,9 +375,6 @@ class Admin {
 	private function persist_dataset( Dataset $dataset, $source_label, $replace_id = 0 ) {
 		$replace_id = absint( $replace_id );
 		$replacing  = $replace_id > 0 && get_post_type( $replace_id ) === 'yom_sheep_dataset';
-		if ( ! $replacing && ! Core::import_slot_open( Core::count_datasets(), false ) ) {
-			return false;
-		}
 
 		if ( $replacing ) {
 			$post_id = $replace_id;

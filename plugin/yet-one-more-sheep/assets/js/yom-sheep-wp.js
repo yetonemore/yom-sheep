@@ -245,18 +245,31 @@
 	 * Quote page autofill
 	 * ------------------------------------------------------------------ */
 
-	function findQuoteField(cfg) {
-		var selectors = [
+	function appendClassSelectors(selectors, rawClass) {
+		if (typeof rawClass !== 'string' || rawClass === '') return;
+		var cls = rawClass.replace(/[^a-zA-Z0-9_-]/g, '');
+		if (!cls) return;
+		selectors.push('.' + cls + ' input', '.' + cls + ' textarea', 'textarea.' + cls, 'input.' + cls);
+	}
+
+	function findQuoteField(cfg, datasetId) {
+		var selectors = [];
+		if (cfg && cfg.datasetTargetClasses && typeof cfg.datasetTargetClasses === 'object' && datasetId != null) {
+			appendClassSelectors(selectors, cfg.datasetTargetClasses[String(datasetId)]);
+		}
+		selectors.push(
 			'.yom-sheep-quote-data input', '.yom-sheep-quote-data textarea',
 			'.nyu-sfs-quote-data input', '.nyu-sfs-quote-data textarea',
 			'[name="yom-sheep-payload"]', '[name="nyu-sfs-payload"]',
 			'textarea.yom-sheep-quote-data', 'textarea.nyu-sfs-quote-data',
 			'input.yom-sheep-quote-data', 'input.nyu-sfs-quote-data'
-		];
-		if (cfg && typeof cfg.targetClass === 'string' && cfg.targetClass !== '') {
-			var cls = cfg.targetClass.replace(/[^a-zA-Z0-9_-]/g, '');
-			if (cls) {
-				selectors.push('.' + cls + ' input', '.' + cls + ' textarea', 'textarea.' + cls, 'input.' + cls);
+		);
+		if (cfg && typeof cfg.targetClass === 'string') {
+			appendClassSelectors(selectors, cfg.targetClass);
+		}
+		if (cfg && Array.isArray(cfg.targetClasses)) {
+			for (var j = 0; j < cfg.targetClasses.length; j++) {
+				appendClassSelectors(selectors, cfg.targetClasses[j]);
 			}
 		}
 		for (var i = 0; i < selectors.length; i++) {
@@ -277,7 +290,7 @@
 		try { parsed = JSON.parse(raw); } catch (e) { return; }
 		if (!parsed || parsed.v !== 1 || !Array.isArray(parsed.lines)) return;
 
-		var field = findQuoteField(cfg);
+		var field = findQuoteField(cfg, parsed.dataset_id);
 		if (field) field.value = raw;
 
 		var units = parsed.lines.reduce(function (sum, l) {

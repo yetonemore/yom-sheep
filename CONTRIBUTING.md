@@ -1,6 +1,6 @@
 # Contributing to Yet One More SheeP
 
-This is **Yet One More SheeP — Free v1.0.1 (Early Public Release)**. Focus contributions on reproducible bugs, documentation accuracy, accessibility, interoperability, and focused tests. Discuss significant behavior changes before implementation.
+This is **Yet One More SheeP — v1.0.2 (Early Public Release)**. Focus contributions on reproducible bugs, documentation accuracy, accessibility, interoperability, and focused tests. Discuss significant behavior changes before implementation.
 
 ## Reports and changes
 

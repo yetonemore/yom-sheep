@@ -1,4 +1,4 @@
-# Security policy — Yet One More SheeP — Free v1.0.1 (Early Public Release)
+# Security policy — Yet One More SheeP — v1.0.2 (Early Public Release)
 
 ## Report privately
 
@@ -8,7 +8,7 @@ Do not send passwords, API keys, full database dumps, or customer contact lists.
 
 ## Supported scope
 
-This policy covers the current **1.0.1** source and its documented WordPress/standalone components. Test against the current 1.0.1 release before reporting. Older alpha builds are not a supported production line; migration compatibility is not a security-maintenance promise. Dependencies, WordPress, PHP, and form plugins must also be kept current by the operator.
+This policy covers the current **1.0.2** source and its documented WordPress/standalone components. Test against the current 1.0.2 release before reporting. Older alpha builds are not a supported production line; migration compatibility is not a security-maintenance promise. Dependencies, WordPress, PHP, and form plugins must also be kept current by the operator.
 
 ## Trust boundaries and limitations
 
