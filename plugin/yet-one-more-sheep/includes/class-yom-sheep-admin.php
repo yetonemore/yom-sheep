@@ -92,8 +92,7 @@ class Admin {
 			Schema::manage_cap(),
 			'yom-sheep',
 			array( $this, 'render_page' ),
-			'dashicons-media-spreadsheet',
-			25
+			'dashicons-media-spreadsheet'
 		);
 	}
 
@@ -142,7 +141,7 @@ class Admin {
 	 */
 	public function handle_import() {
 		if ( ! isset( $_POST['yom_sheep_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['yom_sheep_nonce'] ) ), 'yom_sheep_import_nonce' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'yet-one-more-sheep' ), 403 );
+			wp_die( esc_html__( 'Security check failed.', 'yet-one-more-sheep' ), '', array( 'response' => 403 ) );
 		}
 		Schema::require_manage_cap();
 
@@ -174,7 +173,7 @@ class Admin {
 		$ext      = strtolower( pathinfo( $original, PATHINFO_EXTENSION ) );
 
 		if ( ! $this->router->is_allowed_extension( $ext ) ) {
-			wp_die( esc_html__( 'Unsupported file type. Allowed: CSV, TSV, TXT, XLSX, ODS.', 'yet-one-more-sheep' ), 400 );
+			wp_die( esc_html__( 'Unsupported file type. Allowed: CSV, TSV, TXT, XLSX, ODS.', 'yet-one-more-sheep' ), '', array( 'response' => 400 ) );
 		}
 
 		$size = isset( $file['size'] ) ? (int) $file['size'] : 0;
@@ -187,14 +186,15 @@ class Admin {
 						(int) ceil( Import_Limits::max_upload_bytes() / 1048576 )
 					)
 				),
-				400
+				'',
+				array( 'response' => 400 )
 			);
 		}
 
 		// MIME best-effort check (extension allow-list + content sniff).
 		$tmp = isset( $file['tmp_name'] ) ? (string) $file['tmp_name'] : '';
 		if ( $tmp === '' || ! is_uploaded_file( $tmp ) ) {
-			wp_die( esc_html__( 'Invalid upload.', 'yet-one-more-sheep' ), 400 );
+			wp_die( esc_html__( 'Invalid upload.', 'yet-one-more-sheep' ), '', array( 'response' => 400 ) );
 		}
 		$check = wp_check_filetype_and_ext( $tmp, $original, array(
 			'csv'  => 'text/csv',
@@ -205,10 +205,10 @@ class Admin {
 		) );
 		// Allow if extension is on allow-list even when WP is unsure about MIME for office files.
 		if ( ! empty( $check['ext'] ) && ! $this->router->is_allowed_extension( $check['ext'] ) ) {
-			wp_die( esc_html__( 'File type not allowed.', 'yet-one-more-sheep' ), 400 );
+			wp_die( esc_html__( 'File type not allowed.', 'yet-one-more-sheep' ), '', array( 'response' => 400 ) );
 		}
 		if ( ! $this->content_type_allowed( $tmp, $ext ) ) {
-			wp_die( esc_html__( 'File content does not match the expected type for this extension.', 'yet-one-more-sheep' ), 400 );
+			wp_die( esc_html__( 'File content does not match the expected type for this extension.', 'yet-one-more-sheep' ), '', array( 'response' => 400 ) );
 		}
 
 		Import_Session::cleanup_orphans();
@@ -233,7 +233,7 @@ class Admin {
 				$post_id = $this->persist_dataset( $dataset, basename( $original ), $replace_id );
 				Import_Session::delete_temp_file( $token_file );
 				if ( ! $post_id ) {
-					wp_die( esc_html__( 'Could not store the dataset.', 'yet-one-more-sheep' ), 400 );
+					wp_die( esc_html__( 'Could not store the dataset.', 'yet-one-more-sheep' ), '', array( 'response' => 400 ) );
 				}
 				wp_safe_redirect( admin_url( 'admin.php?page=yom-sheep&action=config&post_id=' . $post_id ) );
 				exit;
@@ -312,7 +312,7 @@ class Admin {
 	 */
 	public function handle_process_sheet() {
 		if ( ! isset( $_POST['yom_sheep_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['yom_sheep_nonce'] ) ), 'yom_sheep_sheet_nonce' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'yet-one-more-sheep' ), 403 );
+			wp_die( esc_html__( 'Security check failed.', 'yet-one-more-sheep' ), '', array( 'response' => 403 ) );
 		}
 		Schema::require_manage_cap();
 
@@ -321,7 +321,7 @@ class Admin {
 		$session        = Import_Session::get_for_current_user( $token );
 
 		if ( ! $session ) {
-			wp_die( esc_html__( 'Session expired.', 'yet-one-more-sheep' ), 403 );
+			wp_die( esc_html__( 'Session expired.', 'yet-one-more-sheep' ), '', array( 'response' => 403 ) );
 		}
 
 		$path = Import_Session::resolve_path( $session );
@@ -337,7 +337,7 @@ class Admin {
 			array_map( 'strval', (array) $session['sheets'] )
 		) : array();
 		if ( ! in_array( $selected_sheet, $allowed_sheets, true ) ) {
-			wp_die( esc_html__( 'Invalid sheet selection.', 'yet-one-more-sheep' ), 400 );
+			wp_die( esc_html__( 'Invalid sheet selection.', 'yet-one-more-sheep' ), '', array( 'response' => 400 ) );
 		}
 
 		$replace_id = isset( $session['replace_id'] ) ? absint( $session['replace_id'] ) : 0;
@@ -424,7 +424,7 @@ class Admin {
 	 */
 	public function handle_publish() {
 		if ( ! isset( $_POST['yom_sheep_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['yom_sheep_nonce'] ) ), 'yom_sheep_publish_dataset' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'yet-one-more-sheep' ), 403 );
+			wp_die( esc_html__( 'Security check failed.', 'yet-one-more-sheep' ), '', array( 'response' => 403 ) );
 		}
 		Schema::require_manage_cap();
 		$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : 0;
@@ -438,7 +438,7 @@ class Admin {
 	 */
 	public function handle_unpublish() {
 		if ( ! isset( $_POST['yom_sheep_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['yom_sheep_nonce'] ) ), 'yom_sheep_unpublish_dataset' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'yet-one-more-sheep' ), 403 );
+			wp_die( esc_html__( 'Security check failed.', 'yet-one-more-sheep' ), '', array( 'response' => 403 ) );
 		}
 		Schema::require_manage_cap();
 		$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : 0;
@@ -452,7 +452,7 @@ class Admin {
 	 */
 	public function handle_delete() {
 		if ( ! isset( $_POST['yom_sheep_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['yom_sheep_nonce'] ) ), 'yom_sheep_delete_dataset' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'yet-one-more-sheep' ), 403 );
+			wp_die( esc_html__( 'Security check failed.', 'yet-one-more-sheep' ), '', array( 'response' => 403 ) );
 		}
 		Schema::require_manage_cap();
 		$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : 0;
@@ -626,7 +626,6 @@ class Admin {
 			return null;
 		}
 		$mime = strtolower( (string) finfo_file( $finfo, $path ) );
-		finfo_close( $finfo );
 		return $mime === '' ? null : $mime;
 	}
 

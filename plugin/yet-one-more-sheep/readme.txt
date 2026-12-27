@@ -4,7 +4,7 @@ Tags: spreadsheet, catalog, filter, quote, csv
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ Author: https://yetonemore.com/
 
 Accepted imports are CSV, TSV, TXT, XLSX, and ODS. Legacy Excel `.xls` files are not supported.
 
-Built ZIPs bundle namespace-isolated PhpSpreadsheet (`YomSheep\Vendor`) for XLSX and ODS. That bundle is built reproducibly from `composer.json` and `composer.lock` by `bin/build-plugin-zip.sh` in the public GitHub repository (https://github.com/yetonemore/yom-sheep). The release ZIP keeps the third-party license texts in `third-party-licenses/` and does not include the Composer manifests. All first-party JavaScript and CSS files ship unminified as readable source. The plugin code is GPL-2.0-or-later. PhpSpreadsheet remains MIT.
+Built ZIPs bundle namespace-isolated PhpSpreadsheet (`YomSheep\Vendor`) for XLSX and ODS. That bundle is built reproducibly from `composer.json` and `composer.lock` by `bin/build-plugin-zip.sh` in the public GitHub repository (https://github.com/yetonemore/yom-sheep). The release ZIP includes `composer.json`, `composer.lock`, and the third-party license texts in `third-party-licenses/`. Nested Composer manifests inside `vendor/` are omitted. All first-party JavaScript and CSS files ship unminified as readable source. The plugin code is GPL-2.0-or-later. PhpSpreadsheet remains MIT.
 
 All Published catalog rows reach the browser, including hidden columns. Remove private data before import; display controls are not access controls.
 
@@ -83,6 +83,12 @@ Yes. Strings use the `yet-one-more-sheep` text domain. The plugin folder name is
 3. Built-in Native quote request modal with server-verified catalog lines.
 
 == Changelog ==
+
+= 1.0.3 =
+* Include `composer.json` and `composer.lock` in the release ZIP, together with third-party license texts in `third-party-licenses/`.
+* Package only filesystem-safe vendor paths, with no spaces or other names that break across operating systems.
+* Place the top-level admin menu at WordPress's default position, at the bottom of the sidebar below Settings.
+* Pass HTTP status codes through `wp_die()` response arguments, and harden import file reads and temp-file writes.
 
 = 1.0.2 =
 * Remove dataset storage and simultaneous-publication caps so sites can store and publish multiple catalogs freely. Display `[yet_one_more_sheep id="..."]` in the Datasets table and show a Default badge when multiple catalogs are published. Document import bounds as developer-filterable performance guardrails.

@@ -110,7 +110,20 @@ rm -f \
   "$vendor/maennchen/zipstream-php/results.sarif" \
   "$vendor/markbaker/matrix/buildPhar.php" \
   "$vendor/markbaker/matrix/infection.json.dist" \
-  "$vendor/markbaker/matrix/phpstan.neon"
+  "$vendor/markbaker/matrix/phpstan.neon" \
+  "$vendor/phpoffice/phpspreadsheet/src/PhpSpreadsheet/Chart/Renderer/PHP Charting Libraries.txt" \
+  "$vendor/composer/pcre/extension.neon" \
+  "$vendor/phpoffice/phpspreadsheet/CONTRIBUTING.md" \
+  "$vendor/phpoffice/phpspreadsheet/CHANGELOG.md" \
+  "$vendor/composer/pcre/CHANGELOG.md" \
+  "$vendor/maennchen/zipstream-php/CHANGELOG.md" \
+  "$vendor/maennchen/zipstream-php/CONTRIBUTING.md" \
+  "$vendor/markbaker/complex/CHANGELOG.md" \
+  "$vendor/markbaker/complex/CONTRIBUTING.md" \
+  "$vendor/markbaker/matrix/CHANGELOG.md" \
+  "$vendor/markbaker/matrix/CONTRIBUTING.md" \
+  "$vendor/psr/simple-cache/CHANGELOG.md" \
+  "$vendor/psr/simple-cache/CONTRIBUTING.md"
 # markbaker/*/examples and zipstream-php dotfiles are not runtime code.
 if [[ -d "$vendor/markbaker" ]]; then
   find "$vendor/markbaker" -mindepth 2 -maxdepth 2 -type d -name examples -prune -exec rm -rf {} +
@@ -272,11 +285,77 @@ docker run --rm \
   composer:2 \
   dump-autoload --no-dev --optimize --classmap-authoritative --no-interaction
 
-echo "==> Removing Composer manifests from the release tree"
-find "$STAGE_PLUGIN" -type f \( -name 'composer.json' -o -name 'composer.lock' \) -delete
+echo "==> Removing nested Composer manifests from vendor"
+find "$STAGE_PLUGIN/vendor" -type f \( -name 'composer.json' -o -name 'composer.lock' \) -delete
+if [[ ! -f "$STAGE_PLUGIN/composer.json" ]]; then
+  echo "ERROR: release tree is missing composer.json" >&2
+  exit 1
+fi
+if [[ ! -f "$STAGE_PLUGIN/composer.lock" ]]; then
+  echo "ERROR: release tree is missing composer.lock" >&2
+  exit 1
+fi
 
 echo "==> Normalizing timestamps for reproducibility"
 find "$STAGE_DIR" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
+
+echo "==> Validating filesystem-safe paths"
+python3 - "$STAGE_PLUGIN" <<'PY'
+import os
+import re
+import sys
+
+root = os.path.abspath(sys.argv[1])
+reserved = {"CON", "PRN", "AUX", "NUL"}
+reserved.update(f"COM{i}" for i in range(1, 10))
+reserved.update(f"LPT{i}" for i in range(1, 10))
+allowed = re.compile(r"^[A-Za-z0-9._/-]+$")
+errors = []
+paths = []
+
+
+def check(rel):
+    if rel in ("", "."):
+        return
+    rel = rel.replace("\\", "/")
+    paths.append(rel)
+    if re.search(r"\s", rel):
+        errors.append(f"whitespace: {rel}")
+    if not allowed.fullmatch(rel):
+        errors.append(f"disallowed character: {rel}")
+    for seg in rel.split("/"):
+        if seg in ("", ".", ".."):
+            errors.append(f"empty or relative segment: {rel}")
+            continue
+        if seg.endswith(".") or seg.endswith(" ") or seg.endswith("\t"):
+            errors.append(f"segment ends with dot or space: {rel}")
+        stem = seg.split(".", 1)[0].upper()
+        if seg.upper() in reserved or stem in reserved:
+            errors.append(f"windows reserved name: {rel}")
+
+
+for dirpath, dirnames, filenames in os.walk(root):
+    rel_dir = os.path.relpath(dirpath, root).replace(os.sep, "/")
+    if rel_dir != ".":
+        check(rel_dir)
+    for name in filenames:
+        check(name if rel_dir == "." else rel_dir + "/" + name)
+
+folded = {}
+for rel in paths:
+    folded.setdefault(rel.lower(), []).append(rel)
+for key in sorted(folded):
+    group = folded[key]
+    if len(set(group)) > 1:
+        errors.append("case collision: " + " | ".join(sorted(set(group))))
+
+if errors:
+    print("ERROR: filesystem-incompatible paths:", file=sys.stderr)
+    for err in errors:
+        print("  " + err, file=sys.stderr)
+    sys.exit(1)
+print(f"filesystem paths ok ({len(paths)} entries)")
+PY
 
 echo "==> Creating ZIP (deterministic order, no extra attributes)"
 if command -v zip >/dev/null 2>&1; then

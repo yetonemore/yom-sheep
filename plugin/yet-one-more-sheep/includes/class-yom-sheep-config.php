@@ -466,12 +466,12 @@ class Config {
      */
     public function handle_save_map() {
         if ( ! isset( $_POST['yom_sheep_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['yom_sheep_nonce'] ) ), 'yom_sheep_map_nonce' ) ) {
-            wp_die( esc_html__( 'Security check failed.', 'yet-one-more-sheep' ), 403 );
+            wp_die( esc_html__( 'Security check failed.', 'yet-one-more-sheep' ), '', array( 'response' => 403 ) );
         }
 
         \YomSheep\Security\Schema::require_manage_cap();
 
-        $post_id = isset( $_POST['yom_sheep_post_id'] ) ? absint( $_POST['yom_sheep_post_id'] ) : 0;
+        $post_id = isset( $_POST['yom_sheep_post_id'] ) ? absint( wp_unslash( $_POST['yom_sheep_post_id'] ) ) : 0;
         \YomSheep\Security\Schema::require_dataset_post( $post_id );
 
         $map = isset( $_POST['map'] ) ? map_deep( wp_unslash( $_POST['map'] ), 'sanitize_text_field' ) : array();

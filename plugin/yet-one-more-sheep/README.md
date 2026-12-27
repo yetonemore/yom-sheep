@@ -1,6 +1,6 @@
-# Yet One More SheeP — v1.0.2 (Early Public Release)
+# Yet One More SheeP — v1.0.3 (Early Public Release)
 
-**Version 1.0.2**. License: GPL-2.0-or-later. Requires WordPress 6.0 or newer (tested up to 7.2) and PHP 8.1 or newer. The plugin folder is `yet-one-more-sheep` and the text domain is `yet-one-more-sheep`.
+**Version 1.0.3**. License: GPL-2.0-or-later. Requires WordPress 6.0 or newer (tested up to 7.2) and PHP 8.1 or newer. The plugin folder is `yet-one-more-sheep` and the text domain is `yet-one-more-sheep`.
 
 Turn CSV, TSV, TXT, XLSX, or ODS spreadsheets into searchable, filterable catalogs with keyboard controls and server-verified quote requests. Legacy Excel `.xls` files are not supported.
 

@@ -1,4 +1,4 @@
-# Quick install — Yet One More SheeP — v1.0.2 (Early Public Release)
+# Quick install — Yet One More SheeP — v1.0.3 (Early Public Release)
 
 [Overview](../README.md) · [Shortcodes and blocks](SHORTCODES-AND-BLOCKS.md) · [Quote integration](QUOTE-INTEGRATION.md) · [Known issues](KNOWN-ISSUES.md)
 
@@ -8,17 +8,17 @@ Use an isolated staging site and back it up first. Requires **WordPress 6.0+** (
 
 ### WordPress release ZIP
 
-Download [yet-one-more-sheep-1.0.2.zip](https://github.com/yetonemore/yom-sheep/releases/latest) → **Plugins → Add New → Upload Plugin → Activate**.
+Download [yet-one-more-sheep-1.0.3.zip](https://github.com/yetonemore/yom-sheep/releases/latest) → **Plugins → Add New → Upload Plugin → Activate**.
 
-If you tested the v1.0.0 `yom-sheep` preview ZIP, deactivate that copy first. Do not click Delete in WordPress Admin before backing up your spreadsheet, because the old preview's uninstall script removes plugin datasets. Install `yet-one-more-sheep-1.0.2.zip` after that.
+If you tested the v1.0.0 `yom-sheep` preview ZIP, deactivate that copy first. Do not click Delete in WordPress Admin before backing up your spreadsheet, because the old preview's uninstall script removes plugin datasets. Install `yet-one-more-sheep-1.0.3.zip` after that.
 
 | Check | Value |
 | --- | --- |
-| File | `yet-one-more-sheep-1.0.2.zip` |
-| Size | 1,530,965 bytes |
-| SHA-256 | `0c09896852e361a826edcdb7baa3915c55a12096871105acbf1f4e0d579e0355` |
+| File | `yet-one-more-sheep-1.0.3.zip` |
+| Size | 1,496,952 bytes |
+| SHA-256 | `f06dafeaf8acfc1e909546e689b5acefbfb4aebf9bb83e766dd8b92c701af26d` |
 
-The ZIP must contain a top-level `yet-one-more-sheep/` directory with `yet-one-more-sheep.php`. For XLSX/ODS it also includes `vendor/autoload.php` and the namespace-isolated spreadsheet reader. After activation, open **Yet One More SheeP → Quick start** and check the environment information.
+The ZIP must contain a top-level `yet-one-more-sheep/` directory with `yet-one-more-sheep.php`. For XLSX/ODS it also includes `vendor/autoload.php` and the namespace-isolated spreadsheet reader. The release ZIP includes `composer.json`, `composer.lock`, and `third-party-licenses/`. Nested Composer manifests inside `vendor/` are omitted. After activation, open **Yet One More SheeP → Quick start** and check the environment information.
 
 For manual deployment, unpack the built `yet-one-more-sheep/` folder into the site's `wp-content/plugins/` directory, then activate it. Do not upload the entire source repository as a plugin.
 

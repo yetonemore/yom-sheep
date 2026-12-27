@@ -1,6 +1,6 @@
 {
-  "name": "yetonemore/yom-sheep",
-  "description": "Yet One More SheeP / Sheet Filter & Sorter — plugin-local dependencies",
+  "name": "yetonemore/yet-one-more-sheep",
+  "description": "Yet One More SheeP — plugin-local spreadsheet dependencies",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
   "require": {

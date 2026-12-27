@@ -1,4 +1,4 @@
-# Shortcodes and blocks — Yet One More SheeP — v1.0.2 (Early Public Release)
+# Shortcodes and blocks — Yet One More SheeP — v1.0.3 (Early Public Release)
 
 [Overview](../README.md) · [Installation](QUICK-INSTALL.md) · [Quote integration](QUOTE-INTEGRATION.md)
 

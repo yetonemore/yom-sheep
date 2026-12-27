@@ -451,7 +451,7 @@ class Schema {
 		$post    = $post_id ? get_post( $post_id ) : null;
 		if ( ! $post || $post->post_type !== 'yom_sheep_dataset' ) {
 			if ( $die ) {
-				wp_die( esc_html__( 'Invalid dataset.', 'yet-one-more-sheep' ), 403 );
+				wp_die( esc_html__( 'Invalid dataset.', 'yet-one-more-sheep' ), '', array( 'response' => 403 ) );
 			}
 			return null;
 		}
@@ -476,7 +476,7 @@ class Schema {
 			return true;
 		}
 		if ( $die ) {
-			wp_die( esc_html__( 'You do not have permission to manage datasets.', 'yet-one-more-sheep' ), 403 );
+			wp_die( esc_html__( 'You do not have permission to manage datasets.', 'yet-one-more-sheep' ), '', array( 'response' => 403 ) );
 		}
 		return false;
 	}

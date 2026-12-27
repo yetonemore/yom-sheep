@@ -3,6 +3,7 @@
  *
  * Config screen: quote enable toggle and provider help.
  * Datasets screen: .yom-sheep-copy reads data-copied.
+ * Delete forms use data-confirm instead of an inline onsubmit handler.
  */
 (function () {
 	'use strict';
@@ -46,6 +47,20 @@
 		document.body.removeChild(area);
 		return ok;
 	}
+
+	document.addEventListener('submit', function (event) {
+		var form = event.target;
+		if (!form || typeof form.getAttribute !== 'function') {
+			return;
+		}
+		var message = form.getAttribute('data-confirm');
+		if (!message) {
+			return;
+		}
+		if (!window.confirm(message)) {
+			event.preventDefault();
+		}
+	});
 
 	document.querySelectorAll('.yom-sheep-copy').forEach(function (button) {
 		button.addEventListener('click', function () {

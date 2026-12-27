@@ -122,19 +122,41 @@ class Import_Session {
 			// Hardening: deny web execution/listing where Apache respects htaccess.
 			$htaccess = $dir . '.htaccess';
 			if ( ! file_exists( $htaccess ) ) {
-				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Deny web access in the import temp dir before any request is served. WP_Filesystem is not available on this admin-post path.
-				file_put_contents(
+				self::write_temp_file(
 					$htaccess,
-					"# Yet One More SheeP / SFS import temp\nOptions -Indexes\n<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Deny from all\n</IfModule>\n"
+					"# Yet One More SheeP import temp\nOptions -Indexes\n<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Deny from all\n</IfModule>\n"
 				);
 			}
 			$index = $dir . 'index.php';
 			if ( ! file_exists( $index ) ) {
-				// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Silence index for the import temp dir. WP_Filesystem is not available on this admin-post path.
-				file_put_contents( $index, "<?php\n// Silence.\n" );
+				self::write_temp_file( $index, "<?php\n// Silence.\n" );
 			}
 		}
 		return $dir;
+	}
+
+	/**
+	 * Write a small guard file.
+	 *
+	 * WordPress loads WP_Filesystem. Standalone CLI falls back when that API is unavailable.
+	 *
+	 * @param string $path     Destination path.
+	 * @param string $contents File body.
+	 */
+	private static function write_temp_file( $path, $contents ) {
+		$api = defined( 'ABSPATH' ) ? ABSPATH . 'wp-admin/includes/file.php' : '';
+		if ( is_string( $api ) && '' !== $api && is_file( $api ) ) {
+			require_once $api;
+			if ( function_exists( 'WP_Filesystem' ) ) {
+				WP_Filesystem();
+				global $wp_filesystem;
+				if ( is_object( $wp_filesystem ) && $wp_filesystem->put_contents( $path, $contents ) ) {
+					return;
+				}
+			}
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Standalone CLI has no WP_Filesystem.
+		file_put_contents( $path, $contents );
 	}
 
 	/**

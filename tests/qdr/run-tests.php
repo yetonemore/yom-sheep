@@ -1207,4 +1207,54 @@ $cf7_nd = \YomSheep\Quote_Mail::cf7_posted_data(
 );
 qdr_check( 'cf7 rebuilds non-default published catalog custom target_class', false !== strpos( (string) ( $cf7_nd['custom-cf7-field'] ?? '' ), 'Bold' ) && false === strpos( (string) ( $cf7_nd['custom-cf7-field'] ?? '' ), '0.01' ) );
 
+echo "== WordPress.org review guards (v1.0.3) ==\n";
+$plugin_root = dirname( __DIR__, 2 ) . '/plugin/yet-one-more-sheep';
+$menu_bad    = array();
+$die_bad     = array();
+$php_files   = new RecursiveIteratorIterator(
+	new RecursiveDirectoryIterator( $plugin_root, FilesystemIterator::SKIP_DOTS )
+);
+foreach ( $php_files as $php_file ) {
+	if ( ! $php_file->isFile() || 'php' !== $php_file->getExtension() ) {
+		continue;
+	}
+	$src = file_get_contents( $php_file->getPathname() );
+	if ( ! is_string( $src ) ) {
+		continue;
+	}
+	if ( preg_match( '/add_menu_page\s*\([\s\S]{0,1200}?,\s*\d+\s*\)\s*;/', $src ) ) {
+		$menu_bad[] = $php_file->getPathname();
+	}
+	if ( preg_match( '/wp_die\s*\([^;]*?,\s*(?:400|403)\s*\)\s*;/s', $src ) ) {
+		$die_bad[] = $php_file->getPathname();
+	}
+}
+qdr_check( 'add_menu_page does not pass a numeric position', array() === $menu_bad );
+qdr_check( 'no wp_die integer second argument 400 or 403', array() === $die_bad );
+
+$view_bad = array();
+foreach ( glob( $plugin_root . '/admin/views/*.php' ) ?: array() as $view ) {
+	$view_src = file_get_contents( $view );
+	if ( is_string( $view_src ) && false !== stripos( $view_src, 'onsubmit=' ) ) {
+		$view_bad[] = $view;
+	}
+}
+qdr_check( 'no inline onsubmit attribute in admin views', array() === $view_bad );
+
+$composer_json = json_decode( (string) file_get_contents( $plugin_root . '/composer.json' ), true );
+qdr_check(
+	'composer package name is yetonemore/yet-one-more-sheep',
+	is_array( $composer_json ) && 'yetonemore/yet-one-more-sheep' === ( $composer_json['name'] ?? '' )
+);
+$composer_description = (string) ( $composer_json['description'] ?? '' );
+$legacy_phrase        = implode( ' ', array( 'Sheet', 'Filter', '&', 'Sorter' ) );
+qdr_check(
+	'composer description is the public spreadsheet line',
+	is_array( $composer_json ) && 'Yet One More SheeP — plugin-local spreadsheet dependencies' === $composer_description
+);
+qdr_check(
+	'composer description has no legacy sorter phrase',
+	is_array( $composer_json ) && false === strpos( $composer_description, $legacy_phrase )
+);
+
 qdr_summary( 'CSV/TSV + Schema + Hydration (adapted QDR)' );

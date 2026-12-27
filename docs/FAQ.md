@@ -2,9 +2,9 @@
 
 [Overview](../README.md) · [Install](QUICK-INSTALL.md) · [Quote setup](QUOTE-INTEGRATION.md) · [Known issues](KNOWN-ISSUES.md)
 
-## 1. Is v1.0.2 already listed on WordPress.org?
+## 1. Is v1.0.3 already listed on WordPress.org?
 
-This is **Yet One More SheeP — v1.0.2 (Early Public Release)**. It does not by itself certify a WordPress.org directory listing. Install [yet-one-more-sheep-1.0.2.zip](https://github.com/yetonemore/yom-sheep/releases/latest) from GitHub Releases, evaluate with staging data, test your theme and forms, and review the known boundaries in [SECURITY.md](../SECURITY.md) and [Known issues](KNOWN-ISSUES.md). If you tested the v1.0.0 `yom-sheep` preview ZIP, deactivate that copy before installing `yet-one-more-sheep-1.0.2.zip`, and back up the spreadsheet before using Delete.
+This is **Yet One More SheeP — v1.0.3 (Early Public Release)**. It does not by itself certify a WordPress.org directory listing. Install [yet-one-more-sheep-1.0.3.zip](https://github.com/yetonemore/yom-sheep/releases/latest) from GitHub Releases, evaluate with staging data, test your theme and forms, and review the known boundaries in [SECURITY.md](../SECURITY.md) and [Known issues](KNOWN-ISSUES.md). If you tested the v1.0.0 `yom-sheep` preview ZIP, deactivate that copy before installing `yet-one-more-sheep-1.0.3.zip`, and back up the spreadsheet before using Delete.
 
 ## 2. Which files can I import?
 
@@ -72,7 +72,7 @@ Deactivation preserves catalog data; uninstall removes plugin options (including
 
 ## 18. Can I upgrade an older alpha installation?
 
-Version 1.0 includes migration for legacy dataset, option, and meta identifiers and accepts old shortcode and payload aliases. Back up the database and test the upgrade on a copy. Use `[yet_one_more_sheep]` or `[yom_sheep]` for new pages. Legacy grid and table suffixes do not force the layout. If you still have the v1.0.0 `yom-sheep` preview, deactivate it before installing `yet-one-more-sheep-1.0.2.zip`.
+Version 1.0 includes migration for legacy dataset, option, and meta identifiers and accepts old shortcode and payload aliases. Back up the database and test the upgrade on a copy. Use `[yet_one_more_sheep]` or `[yom_sheep]` for new pages. Legacy grid and table suffixes do not force the layout. If you still have the v1.0.0 `yom-sheep` preview, deactivate it before installing `yet-one-more-sheep-1.0.3.zip`.
 
 ## 19. Does this replace WooCommerce, checkout, or inventory management?
 

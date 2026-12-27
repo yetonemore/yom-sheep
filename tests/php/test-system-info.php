@@ -45,7 +45,7 @@ $plugins = array(
 	),
 	array(
 		'name'    => 'Yet One More SheeP',
-		'version' => '1.0.2',
+		'version' => '1.0.3',
 		'file'    => 'yet-one-more-sheep/yet-one-more-sheep.php',
 	),
 	array(
@@ -89,7 +89,7 @@ $text = System_Info::format_active_plugins( $plugins );
 assert_true( str_starts_with( $text, "Active plugins:\n" ), 'plugin block has a heading' );
 assert_true( false !== strpos( $text, '  - Akismet Anti-spam (5.3)' ), 'named plugin keeps its version' );
 assert_true( false !== strpos( $text, '  - Hello Dolly (1.7.2)' ), 'hello dolly is listed' );
-assert_true( false !== strpos( $text, '  - Yet One More SheeP (1.0.2)' ), 'this plugin is listed' );
+assert_true( false !== strpos( $text, '  - Yet One More SheeP (1.0.3)' ), 'this plugin is listed' );
 assert_true( false !== strpos( $text, '  - custom-plugin (1.2.3)' ), 'missing name uses the basename only' );
 assert_true( false !== strpos( $text, '  - leak (2.0)' ), 'an address in the name falls back to the basename' );
 assert_true( false !== strpos( $text, '  - see (9)' ), 'a URL in the name falls back to the basename' );
@@ -126,7 +126,7 @@ assert_true( 'Active plugins: none' === $empty, 'no active plugins is an explici
 
 $summary = System_Info::format_summary(
 	array(
-		'version'       => '1.0.2',
+		'version'       => '1.0.3',
 		'wordpress'     => '7.2',
 		'php'           => '8.3.37',
 		'ext_zip'       => true,
@@ -140,13 +140,13 @@ $summary = System_Info::format_summary(
 	array(
 		array(
 			'name'    => 'Yet One More SheeP',
-			'version' => '1.0.2',
+			'version' => '1.0.3',
 			'file'    => 'yet-one-more-sheep/yet-one-more-sheep.php',
 		),
 	)
 );
 $expected_head = array(
-	'Yet One More SheeP: 1.0.2',
+	'Yet One More SheeP: 1.0.3',
 	'WordPress: 7.2',
 	'PHP: 8.3.37',
 	'ext-zip: true',
@@ -197,7 +197,7 @@ assert_true( 'unknown' === System_Info::theme_label( str_repeat( 'ab', 16 ) ), '
 
 $multi_provider = System_Info::format_summary(
 	array(
-		'version'  => '1.0.2',
+		'version'  => '1.0.3',
 		'provider' => 'native, cf7, evil@secret',
 	),
 	array()

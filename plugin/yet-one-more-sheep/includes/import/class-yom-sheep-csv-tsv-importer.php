@@ -37,15 +37,6 @@ class Csv_Tsv_Importer implements Importer_Interface {
 			throw new \Exception( 'Import file is not readable.' );
 		}
 
-		// Reject UTF-16 BOM up front (fgetcsv is not a reliable decoder for it).
-		$probe = @file_get_contents( $path, false, null, 0, 4 );
-		if ( is_string( $probe ) && (
-			0 === strncmp( $probe, "\xFF\xFE", 2 ) ||
-			0 === strncmp( $probe, "\xFE\xFF", 2 )
-		) ) {
-			throw new \Exception( 'UTF-16 encoded CSV is not supported; please re-save as UTF-8.' );
-		}
-
 		$ext       = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
 		$delimiter = ( $ext === 'tsv' ) ? "\t" : $this->detect_delimiter( $path );
 		$format    = ( $delimiter === "\t" ) ? 'tsv' : 'csv';
@@ -53,6 +44,17 @@ class Csv_Tsv_Importer implements Importer_Interface {
 		$fh = fopen( $path, 'rb' );
 		if ( ! $fh ) {
 			throw new \Exception( 'Could not open import file.' );
+		}
+
+		// Reject UTF-16 BOM up front (fgetcsv is not a reliable decoder for it).
+		$probe = fread( $fh, 4 );
+		rewind( $fh );
+		if ( is_string( $probe ) && (
+			0 === strncmp( $probe, "\xFF\xFE", 2 ) ||
+			0 === strncmp( $probe, "\xFE\xFF", 2 )
+		) ) {
+			fclose( $fh );
+			throw new \Exception( 'UTF-16 encoded CSV is not supported; please re-save as UTF-8.' );
 		}
 
 		// Strip UTF-8 BOM.

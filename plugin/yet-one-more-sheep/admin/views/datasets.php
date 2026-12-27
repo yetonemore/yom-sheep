@@ -16,8 +16,7 @@ if ( ! function_exists( 'yom_sheep_dataset_action_form' ) ) {
 	function yom_sheep_dataset_action_form( $action, $nonce, $post_id, $label, $confirm = false ) {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:inline-block;margin:0 4px 4px 0;"';
 		if ( $confirm ) {
-			$confirm_js = 'return window.confirm(' . wp_json_encode( __( 'Delete this dataset? This cannot be undone.', 'yet-one-more-sheep' ) ) . ');';
-			echo ' onsubmit="' . esc_attr( $confirm_js ) . '"';
+			echo ' data-confirm="' . esc_attr( __( 'Delete this dataset? This cannot be undone.', 'yet-one-more-sheep' ) ) . '"';
 		}
 		echo '>';
 		echo '<input type="hidden" name="action" value="' . esc_attr( $action ) . '">';

@@ -1,6 +1,6 @@
 # Yet One More SheeP user guide
 
-**Yet One More SheeP — v1.0.2 (Early Public Release).** Yet One More SheeP turns a spreadsheet into a searchable, filterable catalog with keyboard controls. The WordPress quote paths rebuild catalog fields from stored rows before mailing them. The plugin license is GPL-2.0-or-later.
+**Yet One More SheeP — v1.0.3 (Early Public Release).** Yet One More SheeP turns a spreadsheet into a searchable, filterable catalog with keyboard controls. The WordPress quote paths rebuild catalog fields from stored rows before mailing them. The plugin license is GPL-2.0-or-later.
 
 Product page: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
 

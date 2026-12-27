@@ -1,6 +1,6 @@
 # Yet One More SheeP troubleshooting
 
-These checks are for **Yet One More SheeP — v1.0.2 (Early Public Release)**. Requires WordPress 6.0 or newer (tested up to 7.2) and PHP 8.1 or newer. Product page: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
+These checks are for **Yet One More SheeP — v1.0.3 (Early Public Release)**. Requires WordPress 6.0 or newer (tested up to 7.2) and PHP 8.1 or newer. Product page: [https://yetonemore.com/yom-sheep/](https://yetonemore.com/yom-sheep/)
 
 Workbook import of XLSX and ODS needs the scoped vendor bundle and its PHP extensions. Accepted imports are CSV, TSV, TXT, XLSX, and ODS. Legacy Excel `.xls` files are not supported.
 

@@ -24,7 +24,7 @@ class Spreadsheet_Importer implements Importer_Interface {
 	 */
 	public function supports( $path, $extension ) {
 		$extension = strtolower( (string) $extension );
-		return in_array( $extension, array( 'xlsx', 'ods', 'xls' ), true );
+		return in_array( $extension, array( 'xlsx', 'ods' ), true );
 	}
 
 	/**
@@ -47,7 +47,7 @@ class Spreadsheet_Importer implements Importer_Interface {
 		}
 
 		$ext    = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
-		$format = in_array( $ext, array( 'xlsx', 'ods', 'xls' ), true ) ? $ext : 'xlsx';
+		$format = in_array( $ext, array( 'xlsx', 'ods' ), true ) ? $ext : 'xlsx';
 
 		$reader = IOFactory::createReaderForFile( $path );
 		$reader->setReadDataOnly( true );

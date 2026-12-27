@@ -1,6 +1,6 @@
-# Yet One More SheeP — v1.0.2 (Early Public Release)
+# Yet One More SheeP — v1.0.3 (Early Public Release)
 
-> **Version 1.0.2.** Requires **WordPress 6.0+** (tested up to **7.2**) and **PHP 8.1+**. The WordPress.org folder and text domain are `yet-one-more-sheep`. Evaluate on a staging site with non-sensitive data and backups. This repository is not itself a WordPress.org listing.
+> **Version 1.0.3.** Requires **WordPress 6.0+** (tested up to **7.2**) and **PHP 8.1+**. The WordPress.org folder and text domain are `yet-one-more-sheep`. Evaluate on a staging site with non-sensitive data and backups. This repository is not itself a WordPress.org listing.
 
 Yet One More SheeP turns **CSV, TSV, TXT, XLSX, and ODS spreadsheets** into searchable, filterable WordPress catalogs with keyboard controls. Legacy Excel `.xls` files are not supported. Visitors can search, filter, switch between Card Grid and Sortable Table, select quantities, and request a quote through the built-in **Native email form**, **Contact Form 7**, or **Gravity Forms**. WordPress rebuilds quote lines from stored catalog data rather than trusting browser-supplied prices or names.
 
@@ -8,7 +8,7 @@ Yet One More SheeP turns **CSV, TSV, TXT, XLSX, and ODS spreadsheets** into sear
 - [Public source repository](https://github.com/yetonemore/yom-sheep)
 - License: **GPL-2.0-or-later**; bundled dependencies retain their own licenses.
 
-## What v1.0.2 includes
+## What v1.0.3 includes
 
 - Store and publish as many catalogs as the site needs. New imports are Staged. Each published dataset keeps its own shortcode and block ID. A bare `[yet_one_more_sheep]` or `[yom_sheep]`, and block ID 0, shows the default published catalog. Publishing a dataset makes it the default.
 - Native CSV/TSV/TXT import; XLSX/ODS through plugin-local, namespace-isolated PhpSpreadsheet in the built distribution.
@@ -26,9 +26,9 @@ Requires **WordPress 6.0+**, tested up to **7.2**, and **PHP 8.1+**.
 
 ### WordPress release ZIP
 
-Download [yet-one-more-sheep-1.0.2.zip](https://github.com/yetonemore/yom-sheep/releases/latest) (1,530,965 bytes, SHA-256 `0c09896852e361a826edcdb7baa3915c55a12096871105acbf1f4e0d579e0355`) → **Plugins → Add New → Upload Plugin → Activate**.
+Download [yet-one-more-sheep-1.0.3.zip](https://github.com/yetonemore/yom-sheep/releases/latest) (1,496,952 bytes, SHA-256 `f06dafeaf8acfc1e909546e689b5acefbfb4aebf9bb83e766dd8b92c701af26d`) → **Plugins → Add New → Upload Plugin → Activate**.
 
-If you tested the v1.0.0 `yom-sheep` preview ZIP, deactivate that copy first. Do not click Delete in WordPress Admin before backing up your spreadsheet, because the old preview's uninstall script removes plugin datasets. Install `yet-one-more-sheep-1.0.2.zip` after that.
+If you tested the v1.0.0 `yom-sheep` preview ZIP, deactivate that copy first. Do not click Delete in WordPress Admin before backing up your spreadsheet, because the old preview's uninstall script removes plugin datasets. Install `yet-one-more-sheep-1.0.3.zip` after that.
 
 That ZIP is the installable plugin, including workbook import. A repository source archive is not that file and does not contain `vendor/`.
 
